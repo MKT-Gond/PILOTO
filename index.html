@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Gondopar | Soluções e mobiliários especiais</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --vermelho: #d80019;
+            --branco: #ffffff;
+            --preto: #202020;
+            --cinza: #f5f5f5;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--branco);
+            color: var(--preto);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background: white;
+            padding: 25px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #eeeeee;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            color: var(--vermelho);
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--preto);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: var(--vermelho);
+        }
+
+        .botao {
+            display: inline-block;
+            background: var(--vermelho);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        nav .botao {
+            color: white;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            padding: 80px 8%;
+            background: var(--cinza);
+        }
+
+        .hero-conteudo {
+            max-width: 800px;
+        }
+
+        .hero span {
+            color: var(--vermelho);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 5vw, 76px);
+            line-height: 1.08;
+            margin: 25px 0;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.7;
+            color: #666666;
+            max-width: 600px;
+            margin-bottom: 35px;
+        }
+
+        section {
+            padding: 90px 8%;
+        }
+
+        section h2 {
+            font-size: 36px;
+            margin-bottom: 35px;
+        }
+
+        .produtos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .produto {
+            background: var(--cinza);
+            padding: 50px 30px;
+            min-height: 200px;
+            border-radius: 6px;
+        }
+
+        .produto h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .produto p {
+            color: #666666;
+            line-height: 1.6;
+        }
+
+        .catalogo {
+            background: #202020;
+            color: white;
+        }
+
+        .catalogo p {
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .institucional p,
+        .projetos p {
+            color: #666666;
+            line-height: 1.8;
+            max-width: 800px;
+        }
+
+        .contato {
+            background: var(--vermelho);
+            color: white;
+        }
+
+        .contato p {
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        footer {
+            background: #171717;
+            color: white;
+            padding: 40px 8%;
+        }
+
+        footer p {
+            color: #aaaaaa;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 850px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                min-height: 65vh;
+            }
+
+            .produtos {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 60px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">GONDOPAR</div>
+
+        <nav>
+            <a href="#inicio">Início</a>
+            <a href="#empresa">Sobre nós</a>
+            <a href="#produtos">Produtos</a>
+            <a href="#projetos">Projetos</a>
+            <a href="#catalogo">Catálogo 360°</a>
+            <a href="#contato" class="botao">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="inicio">
+            <div class="hero-conteudo">
+                <span>DESIGN · INOVAÇÃO · FUNCIONALIDADE</span>
+
+                <h1>Soluções e mobiliários especiais.</h1>
+
+                <p>
+                    Desenvolvemos soluções que transformam
+                    espaços comerciais, valorizam produtos
+                    e proporcionam novas experiências.
+                </p>
+
+                <a href="#produtos" class="botao">
+                    Conheça nossas soluções
+                </a>
+            </div>
+        </section>
+
+        <section id="empresa" class="institucional">
+            <h2>Sobre a Gondopar</h2>
+
+            <p>
+                Soluções em mobiliários comerciais que unem
+                design, funcionalidade e inovação para
+                transformar ambientes.
+            </p>
+        </section>
+
+        <section id="produtos">
+            <h2>Nossas soluções</h2>
+
+            <div class="produtos">
+
+                <div class="produto">
+                    <h3>Gôndolas</h3>
+                    <p>Soluções para exposição e organização de produtos.</p>
+                </div>
+
+                <div class="produto">
+                    <h3>Balcões</h3>
+                    <p>Funcionalidade e design para o atendimento.</p>
+                </div>
+
+                <div class="produto">
+                    <h3>Expositores</h3>
+                    <p>Mobiliários que valorizam produtos e marcas.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="catalogo" class="catalogo">
+            <h2>Uma nova forma de explorar nossos produtos.</h2>
+
+            <p>
+                Conheça o catálogo interativo FLEXPRO
+                e visualize nossos mobiliários em 360°.
+            </p>
+
+            <a href="https://mkt-gond.github.io/FLEXPRO/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="botao">
+                Acessar catálogo interativo
+            </a>
+        </section>
+
+        <section id="projetos" class="projetos">
+            <h2>Projetos realizados</h2>
+
+            <p>
+                Conheça os espaços transformados pelas
+                soluções e mobiliários Gondopar.
+            </p>
+        </section>
+
+        <section id="contato" class="contato">
+            <h2>Vamos transformar seu espaço?</h2>
+
+            <p>Entre em contato com nossa equipe comercial.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <strong>GONDOPAR</strong>
+
+        <p>Soluções e mobiliários especiais.</p>
+        <p>Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+</html>
