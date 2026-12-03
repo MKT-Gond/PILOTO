@@ -21,6 +21,7 @@
 
         :root {
             --vermelho: #df101b;
+            --azul: #142d52;
             --branco: #ffffff;
         }
 
@@ -146,7 +147,7 @@
             pointer-events: none;
         }
 
-        /* LOGO CENTRAL ATUALIZADA */
+        /* LOGO CENTRAL */
 
         .logo-central {
             position: absolute;
@@ -159,11 +160,162 @@
             z-index: 2;
         }
 
-        /* PRÓXIMAS SEÇÕES */
+        /* SEÇÃO DE SEGMENTOS */
+
+        .segmentos {
+            position: relative;
+            width: 100%;
+            padding: 30px 5% 90px;
+            background: #ffffff;
+            text-align: center;
+        }
+
+        .segmentos-titulo {
+            font-size: clamp(28px, 3vw, 46px);
+            color: var(--azul);
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .segmentos-subtitulo {
+            color: #777777;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 45px;
+        }
+
+        .segmentos-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* CARDS */
+
+        .segmento-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 260px;
+            padding: 40px 15px 30px;
+            background: #f8f8f8;
+            border: 1px solid #eeeeee;
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--azul);
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease,
+                background 0.3s ease;
+        }
+
+        .segmento-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            border-color: #dddddd;
+            background: #ffffff;
+        }
+
+        .segmento-card:focus-visible {
+            outline: 3px solid var(--azul);
+            outline-offset: 4px;
+        }
+
+        .segmento-icone {
+            height: 85px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: var(--vermelho);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .segmento-card:hover .segmento-icone {
+            transform: scale(1.10);
+        }
+
+        .segmento-nome {
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .segmento-card:hover .segmento-nome {
+            color: var(--vermelho);
+        }
+
+        .segmento-link {
+            font-size: 13px;
+            color: var(--vermelho);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .em-breve {
+            font-size: 12px;
+            color: #999999;
+        }
+
+        .segmento-card.inativo {
+            cursor: default;
+        }
+
+        /* DESTAQUE SELF CHECKOUT */
+
+        .novidade {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: var(--vermelho);
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 6px 10px;
+            border-radius: 4px;
+        }
+
+        .self-checkout {
+            border-color: rgba(223,16,27,0.25);
+        }
+
+        /* ESPAÇO PARA PRÓXIMAS SEÇÕES */
 
         .conteudo {
-            min-height: 600px;
+            min-height: 200px;
             background: white;
+        }
+
+        /* TABLETS */
+
+        @media (max-width: 1100px) {
+
+            .segmentos-grid {
+                gap: 12px;
+            }
+
+            .segmento-card {
+                min-height: 230px;
+            }
+
+            .segmento-nome {
+                font-size: 16px;
+            }
+
+            .segmento-icone {
+                font-size: 40px;
+            }
+
         }
 
         /* VERSÃO MOBILE */
@@ -213,8 +365,41 @@
                 width: 32%;
             }
 
+            .segmentos {
+                padding: 20px 5% 50px;
+            }
+
+            .segmentos-subtitulo {
+                font-size: 14px;
+                margin-bottom: 30px;
+            }
+
+            .segmentos-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .segmento-card {
+                min-height: 190px;
+                padding: 35px 10px 20px;
+            }
+
+            .segmento-icone {
+                height: 60px;
+                font-size: 36px;
+                margin-bottom: 12px;
+            }
+
+            .segmento-nome {
+                font-size: 16px;
+            }
+
+            .self-checkout {
+                grid-column: 1 / -1;
+            }
+
             .conteudo {
-                min-height: 400px;
+                min-height: 100px;
             }
 
         }
@@ -223,6 +408,8 @@
 </head>
 
 <body>
+
+    <!-- BARRA SUPERIOR -->
 
     <header class="barra-superior">
 
@@ -277,6 +464,8 @@
 
     <main>
 
+        <!-- BANNER PRINCIPAL -->
+
         <section class="banner">
 
             <img
@@ -291,9 +480,123 @@
 
         </section>
 
-        <section class="conteudo">
+        <!-- ESCOLHA SEU SEGMENTO -->
+
+        <section class="segmentos" id="segmentos">
+
+            <h1 class="segmentos-titulo">
+                Escolha seu segmento
+            </h1>
+
+            <p class="segmentos-subtitulo">
+                Soluções desenvolvidas para cada tipo de negócio.
+            </p>
+
+            <div class="segmentos-grid">
+
+                <!-- FARMÁCIA -->
+
+                <a class="segmento-card"
+                   href="https://mkt-gond.github.io/FLEXPRO/index.html">
+
+                    <div class="segmento-icone">
+                        <i class="fa-solid fa-capsules"></i>
+                    </div>
+
+                    <h2 class="segmento-nome">
+                        Farmácia
+                    </h2>
+
+                    <span class="segmento-link">
+                        Explorar
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+
+                </a>
+
+                <!-- MERCADO -->
+
+                <div class="segmento-card inativo">
+
+                    <div class="segmento-icone">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+
+                    <h2 class="segmento-nome">
+                        Mercado
+                    </h2>
+
+                    <span class="em-breve">
+                        Em breve
+                    </span>
+
+                </div>
+
+                <!-- HOME CENTER -->
+
+                <div class="segmento-card inativo">
+
+                    <div class="segmento-icone">
+                        <i class="fa-solid fa-hammer"></i>
+                    </div>
+
+                    <h2 class="segmento-nome">
+                        Home Center
+                    </h2>
+
+                    <span class="em-breve">
+                        Em breve
+                    </span>
+
+                </div>
+
+                <!-- VARIEDADES -->
+
+                <div class="segmento-card inativo">
+
+                    <div class="segmento-icone">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+
+                    <h2 class="segmento-nome">
+                        Variedades
+                    </h2>
+
+                    <span class="em-breve">
+                        Em breve
+                    </span>
+
+                </div>
+
+                <!-- SELF CHECKOUT -->
+
+                <div class="segmento-card inativo self-checkout">
+
+                    <span class="novidade">
+                        NOVIDADE
+                    </span>
+
+                    <div class="segmento-icone">
+                        <i class="fa-solid fa-cash-register"></i>
+                    </div>
+
+                    <h2 class="segmento-nome">
+                        Self Checkout
+                    </h2>
+
+                    <span class="em-breve">
+                        Em breve
+                    </span>
+
+                </div>
+
+            </div>
 
         </section>
+
+        <!-- PRÓXIMAS SEÇÕES -->
+
+        <section class="conteudo"></section>
 
     </main>
 
