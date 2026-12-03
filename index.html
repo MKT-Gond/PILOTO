@@ -6,9 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
 
-    <title>Gondopar | Soluções e mobiliários especiais</title>
+    <title>Gondopar | Site Institucional</title>
+
+    <!-- Ícones -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
+
         * {
             margin: 0;
             padding: 0;
@@ -16,311 +21,300 @@
         }
 
         :root {
-            --vermelho: #d80019;
+            --vermelho: #df101b;
             --branco: #ffffff;
-            --preto: #202020;
-            --cinza: #f5f5f5;
-        }
-
-        body {
-            font-family: Arial, Helvetica, sans-serif;
-            background: var(--branco);
-            color: var(--preto);
         }
 
         html {
             scroll-behavior: smooth;
         }
 
-        header {
-            background: white;
-            padding: 25px 6%;
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            color: #222222;
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           BARRA SUPERIOR
+        ========================= */
+
+        .barra-superior {
+            width: 100%;
+            min-height: 44px;
+            background: var(--vermelho);
+            color: white;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid #eeeeee;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+            padding: 8px 2.5%;
+            gap: 20px;
         }
 
-        .logo {
-            color: var(--vermelho);
-            font-size: 30px;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        nav {
+        .redes-sociais {
             display: flex;
             align-items: center;
-            gap: 30px;
+            gap: 24px;
         }
 
-        nav a {
-            color: var(--preto);
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        nav a:hover {
-            color: var(--vermelho);
-        }
-
-        .botao {
-            display: inline-block;
-            background: var(--vermelho);
-            color: white;
-            padding: 16px 28px;
-            border-radius: 5px;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        nav .botao {
-            color: white;
-        }
-
-        .hero {
-            min-height: 75vh;
+        .redes-sociais a,
+        .telefone {
             display: flex;
             align-items: center;
-            padding: 80px 8%;
-            background: var(--cinza);
-        }
-
-        .hero-conteudo {
-            max-width: 800px;
-        }
-
-        .hero span {
-            color: var(--vermelho);
+            gap: 8px;
+            color: white;
+            text-decoration: none;
             font-size: 13px;
-            font-weight: bold;
-            letter-spacing: 3px;
+            font-weight: 600;
+            white-space: nowrap;
         }
 
-        .hero h1 {
-            font-size: clamp(42px, 5vw, 76px);
-            line-height: 1.08;
-            margin: 25px 0;
-            letter-spacing: -2px;
+        .redes-sociais i {
+            font-size: 19px;
         }
 
-        .hero p {
-            font-size: 20px;
-            line-height: 1.7;
-            color: #666666;
-            max-width: 600px;
-            margin-bottom: 35px;
+        .telefone i {
+            font-size: 15px;
         }
 
-        section {
-            padding: 90px 8%;
+        .redes-sociais a:hover {
+            opacity: 0.75;
         }
 
-        section h2 {
-            font-size: 36px;
-            margin-bottom: 35px;
+        /* =========================
+           CAMPO DE PESQUISA
+        ========================= */
+
+        .pesquisa {
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
-        .produtos {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 25px;
+        .pesquisa i {
+            font-size: 16px;
         }
 
-        .produto {
-            background: var(--cinza);
-            padding: 50px 30px;
-            min-height: 200px;
-            border-radius: 6px;
-        }
-
-        .produto h3 {
-            font-size: 24px;
-            margin-bottom: 15px;
-        }
-
-        .produto p {
-            color: #666666;
-            line-height: 1.6;
-        }
-
-        .catalogo {
-            background: #202020;
+        .pesquisa input {
+            width: 180px;
+            height: 27px;
+            padding: 4px 10px;
+            background: transparent;
+            border: 1px solid white;
+            border-radius: 5px;
             color: white;
+            outline: none;
+            font-size: 13px;
         }
 
-        .catalogo p {
-            line-height: 1.8;
-            margin-bottom: 25px;
-        }
-
-        .institucional p,
-        .projetos p {
-            color: #666666;
-            line-height: 1.8;
-            max-width: 800px;
-        }
-
-        .contato {
-            background: var(--vermelho);
+        .pesquisa input::placeholder {
             color: white;
+            opacity: 1;
         }
 
-        .contato p {
-            font-size: 18px;
-            line-height: 1.8;
+        /* =========================
+           BANNER PRINCIPAL
+        ========================= */
+
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 62vw;
+            max-height: 1100px;
+            overflow: hidden;
+            background: white;
         }
 
-        footer {
-            background: #171717;
-            color: white;
-            padding: 40px 8%;
+        .banner-imagem {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
         }
 
-        footer p {
-            color: #aaaaaa;
-            margin-top: 15px;
-            font-size: 14px;
+        /* Transparência branca e degradê */
+
+        .banner::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0.30) 0%,
+                rgba(255,255,255,0.25) 35%,
+                rgba(255,255,255,0.35) 60%,
+                rgba(255,255,255,0.85) 88%,
+                #ffffff 100%
+            );
+            z-index: 1;
+            pointer-events: none;
         }
 
-        @media (max-width: 850px) {
-            header {
-                flex-direction: column;
-                gap: 20px;
-            }
+        /* =========================
+           LOGO CENTRAL
+        ========================= */
 
-            nav {
+        .logo-central {
+            position: absolute;
+            top: 7%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30%;
+            max-width: 580px;
+            height: auto;
+            z-index: 2;
+        }
+
+        /* =========================
+           PRÓXIMAS SEÇÕES
+        ========================= */
+
+        .conteudo {
+            min-height: 600px;
+            background: white;
+        }
+
+        /* =========================
+           VERSÃO MOBILE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            .barra-superior {
+                padding: 10px 4%;
+                gap: 12px;
                 flex-wrap: wrap;
                 justify-content: center;
-                gap: 15px;
             }
 
-            .hero {
-                min-height: 65vh;
+            .redes-sociais {
+                gap: 18px;
             }
 
-            .produtos {
-                grid-template-columns: 1fr;
+            .redes-sociais a,
+            .telefone {
+                font-size: 11px;
             }
 
-            section {
-                padding: 60px 6%;
+            .redes-sociais i {
+                font-size: 16px;
             }
+
+            .linkedin-texto {
+                display: none;
+            }
+
+            .pesquisa input {
+                width: 140px;
+                height: 25px;
+            }
+
+            .banner {
+                height: 75vw;
+                min-height: 320px;
+            }
+
+            .banner-imagem {
+                object-position: center top;
+            }
+
+            .logo-central {
+                top: 7%;
+                width: 38%;
+            }
+
+            .conteudo {
+                min-height: 400px;
+            }
+
         }
+
     </style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">GONDOPAR</div>
+    <!-- BARRA SUPERIOR -->
 
-        <nav>
-            <a href="#inicio">Início</a>
-            <a href="#empresa">Sobre nós</a>
-            <a href="#produtos">Produtos</a>
-            <a href="#projetos">Projetos</a>
-            <a href="#catalogo">Catálogo 360°</a>
-            <a href="#contato" class="botao">Contato</a>
-        </nav>
+    <header class="barra-superior">
+
+        <div class="redes-sociais">
+
+            <a href="https://www.linkedin.com/in/gondopar"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="LinkedIn Gondopar">
+
+                <i class="fa-brands fa-linkedin"></i>
+
+                <span class="linkedin-texto">
+                    https://www.linkedin.com/in/gondopar
+                </span>
+
+            </a>
+
+            <a href="https://www.instagram.com/gondopar/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram Gondopar">
+
+                <i class="fa-brands fa-instagram"></i>
+
+                <span>Gondopar</span>
+
+            </a>
+
+            <span class="telefone">
+
+                <i class="fa-solid fa-phone"></i>
+
+                <span>(41) xxxx-xxxx</span>
+
+            </span>
+
+        </div>
+
+        <div class="pesquisa">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="search"
+                placeholder="Pesquisar..."
+                aria-label="Pesquisar no site">
+
+        </div>
+
     </header>
+
+    <!-- BANNER PRINCIPAL -->
 
     <main>
 
-        <section class="hero" id="inicio">
-            <div class="hero-conteudo">
-                <span>DESIGN · INOVAÇÃO · FUNCIONALIDADE</span>
+        <section class="banner">
 
-                <h1>Soluções e mobiliários especiais.</h1>
+            <img
+                class="banner-imagem"
+                src="imagens/Banner%20inicial%20site.png"
+                alt="Ambientação de farmácia com mobiliários Gondopar">
 
-                <p>
-                    Desenvolvemos soluções que transformam
-                    espaços comerciais, valorizam produtos
-                    e proporcionam novas experiências.
-                </p>
+            <img
+                class="logo-central"
+                src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
+                alt="Gondopar - Gôndolas e mobiliários especiais">
 
-                <a href="#produtos" class="botao">
-                    Conheça nossas soluções
-                </a>
-            </div>
         </section>
 
-        <section id="empresa" class="institucional">
-            <h2>Sobre a Gondopar</h2>
+        <!-- ESPAÇO PARA AS PRÓXIMAS SEÇÕES -->
 
-            <p>
-                Soluções em mobiliários comerciais que unem
-                design, funcionalidade e inovação para
-                transformar ambientes.
-            </p>
-        </section>
+        <section class="conteudo">
 
-        <section id="produtos">
-            <h2>Nossas soluções</h2>
-
-            <div class="produtos">
-
-                <div class="produto">
-                    <h3>Gôndolas</h3>
-                    <p>Soluções para exposição e organização de produtos.</p>
-                </div>
-
-                <div class="produto">
-                    <h3>Balcões</h3>
-                    <p>Funcionalidade e design para o atendimento.</p>
-                </div>
-
-                <div class="produto">
-                    <h3>Expositores</h3>
-                    <p>Mobiliários que valorizam produtos e marcas.</p>
-                </div>
-
-            </div>
-        </section>
-
-        <section id="catalogo" class="catalogo">
-            <h2>Uma nova forma de explorar nossos produtos.</h2>
-
-            <p>
-                Conheça o catálogo interativo FLEXPRO
-                e visualize nossos mobiliários em 360°.
-            </p>
-
-            <a href="https://mkt-gond.github.io/FLEXPRO/"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="botao">
-                Acessar catálogo interativo
-            </a>
-        </section>
-
-        <section id="projetos" class="projetos">
-            <h2>Projetos realizados</h2>
-
-            <p>
-                Conheça os espaços transformados pelas
-                soluções e mobiliários Gondopar.
-            </p>
-        </section>
-
-        <section id="contato" class="contato">
-            <h2>Vamos transformar seu espaço?</h2>
-
-            <p>Entre em contato com nossa equipe comercial.</p>
         </section>
 
     </main>
-
-    <footer>
-        <strong>GONDOPAR</strong>
-
-        <p>Soluções e mobiliários especiais.</p>
-        <p>Todos os direitos reservados.</p>
-    </footer>
 
 </body>
 </html>
