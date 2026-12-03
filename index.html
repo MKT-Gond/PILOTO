@@ -23,6 +23,7 @@
             --vermelho: #df101b;
             --azul: #142d52;
             --branco: #ffffff;
+            --cinza: #f7f7f7;
         }
 
         html {
@@ -31,12 +32,14 @@
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: #ffffff;
+            background: white;
             color: #222222;
             overflow-x: hidden;
         }
 
-        /* BARRA SUPERIOR */
+        /* =========================
+           BARRA SUPERIOR
+        ========================= */
 
         .barra-superior {
             width: 100%;
@@ -80,8 +83,6 @@
             opacity: 0.75;
         }
 
-        /* CAMPO DE PESQUISA */
-
         .pesquisa {
             display: flex;
             align-items: center;
@@ -109,7 +110,9 @@
             opacity: 1;
         }
 
-        /* BANNER PRINCIPAL */
+        /* =========================
+           BANNER PRINCIPAL
+        ========================= */
 
         .banner {
             position: relative;
@@ -129,8 +132,6 @@
             object-position: center top;
         }
 
-        /* TRANSPARÊNCIA E DEGRADÊ */
-
         .banner::after {
             content: "";
             position: absolute;
@@ -147,8 +148,6 @@
             pointer-events: none;
         }
 
-        /* LOGO CENTRAL */
-
         .logo-central {
             position: absolute;
             top: 3%;
@@ -160,13 +159,15 @@
             z-index: 2;
         }
 
-        /* SEÇÃO DE SEGMENTOS */
+        /* =========================
+           SEGMENTOS
+        ========================= */
 
         .segmentos {
             position: relative;
             width: 100%;
             padding: 30px 5% 90px;
-            background: #ffffff;
+            background: white;
             text-align: center;
         }
 
@@ -193,8 +194,6 @@
             margin: 0 auto;
         }
 
-        /* CARDS */
-
         .segmento-card {
             position: relative;
             display: flex;
@@ -208,18 +207,14 @@
             border-radius: 12px;
             text-decoration: none;
             color: var(--azul);
-            transition:
-                transform 0.3s ease,
-                box-shadow 0.3s ease,
-                border-color 0.3s ease,
-                background 0.3s ease;
+            transition: 0.3s ease;
         }
 
         .segmento-card:hover {
             transform: translateY(-7px);
             box-shadow: 0 12px 30px rgba(0,0,0,0.08);
             border-color: #dddddd;
-            background: #ffffff;
+            background: white;
         }
 
         .segmento-card:focus-visible {
@@ -270,14 +265,12 @@
             cursor: default;
         }
 
-        /* DESTAQUE SELF CHECKOUT */
-
         .novidade {
             position: absolute;
             top: 14px;
             right: 14px;
             background: var(--vermelho);
-            color: #ffffff;
+            color: white;
             font-size: 9px;
             font-weight: 700;
             letter-spacing: 1px;
@@ -289,14 +282,306 @@
             border-color: rgba(223,16,27,0.25);
         }
 
-        /* ESPAÇO PARA PRÓXIMAS SEÇÕES */
+        /* =========================
+           PADRÃO INSTITUCIONAL
+        ========================= */
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .etiqueta {
+            display: block;
+            color: var(--vermelho);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .titulo-institucional {
+            font-size: clamp(28px, 3.2vw, 48px);
+            line-height: 1.15;
+            letter-spacing: -1px;
+            color: var(--azul);
+            margin-bottom: 25px;
+        }
+
+        .cabecalho-secao {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 50px;
+        }
+
+        .cabecalho-secao p {
+            font-size: 17px;
+            color: #666666;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           SOBRE A GONDOPAR
+        ========================= */
+
+        .sobre {
+            padding: 100px 7%;
+            background: #f7f7f7;
+        }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .sobre-texto p {
+            font-size: 17px;
+            line-height: 1.85;
+            color: #555555;
+            margin-bottom: 20px;
+        }
+
+        .sobre-texto strong {
+            color: var(--azul);
+        }
+
+        /* ESPAÇO RESERVADO PARA VÍDEO */
+
+        .video-reservado {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            background: #e8e8e8;
+            border: 1px dashed #cccccc;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: #888888;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .video-reservado i {
+            font-size: 48px;
+            color: #999999;
+        }
+
+        .video-reservado span {
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .video-reservado small {
+            font-size: 12px;
+        }
+
+        /* =========================
+           LINHA DO TEMPO
+        ========================= */
+
+        .historia {
+            position: relative;
+            overflow: hidden;
+            padding: 90px 5%;
+            background: linear-gradient(
+                120deg,
+                #ffffff,
+                #f3f3f4,
+                #e9e9ec
+            );
+        }
+
+        /* Grafismo geométrico de fundo */
+
+        .historia::before {
+            content: "";
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            border: 65px solid rgba(20,45,82,0.025);
+            transform: rotate(45deg);
+            right: -80px;
+            top: -180px;
+            pointer-events: none;
+        }
+
+        .historia .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .linha-tempo {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+
+        .linha-tempo::before {
+            content: "";
+            position: absolute;
+            top: 120px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: var(--vermelho);
+        }
+
+        .etapa {
+            position: relative;
+            z-index: 1;
+        }
+
+        .etapa-icone {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            font-size: 35px;
+            color: var(--vermelho);
+            transition: transform 0.3s ease;
+        }
+
+        .etapa:hover .etapa-icone {
+            transform: translateY(-5px);
+        }
+
+        .etapa h3 {
+            color: var(--azul);
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .etapa p {
+            max-width: 230px;
+            margin: 0 auto;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--azul);
+        }
+
+        /* =========================
+           NOSSOS DIFERENCIAIS
+        ========================= */
+
+        .diferenciais {
+            padding: 100px 7%;
+            background: white;
+        }
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 35px;
+        }
+
+        .diferencial {
+            background: white;
+            border: 1px solid #eeeeee;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s ease;
+        }
+
+        .diferencial:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.07);
+        }
+
+        .foto-reservada {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            background: #eeeeee;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: #999999;
+        }
+
+        .foto-reservada i {
+            font-size: 48px;
+        }
+
+        .foto-reservada span {
+            font-size: 13px;
+        }
+
+        .diferencial-texto {
+            padding: 30px;
+        }
+
+        .diferencial-texto h3 {
+            color: var(--azul);
+            font-size: 23px;
+            line-height: 1.3;
+            margin-bottom: 18px;
+        }
+
+        .diferencial-texto p {
+            color: #666666;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           POSICIONAMENTO DA MARCA
+        ========================= */
+
+        .manifesto {
+            padding: 80px 8%;
+            background: var(--azul);
+            text-align: center;
+            color: white;
+        }
+
+        .manifesto .etiqueta {
+            color: #ffffff;
+            opacity: 0.8;
+        }
+
+        .manifesto h2 {
+            font-size: clamp(32px, 4vw, 55px);
+            letter-spacing: -1px;
+            margin-bottom: 25px;
+        }
+
+        .manifesto p {
+            max-width: 850px;
+            margin: 0 auto;
+            font-size: 18px;
+            line-height: 1.85;
+            color: #e0e5ec;
+        }
+
+        .manifesto-linha {
+            width: 65px;
+            height: 3px;
+            background: var(--vermelho);
+            margin: 30px auto 0;
+        }
+
+        /* PRÓXIMAS SEÇÕES */
 
         .conteudo {
             min-height: 200px;
             background: white;
         }
 
-        /* TABLETS */
+        /* =========================
+           TABLETS
+        ========================= */
 
         @media (max-width: 1100px) {
 
@@ -316,9 +601,31 @@
                 font-size: 40px;
             }
 
+            .sobre-grid {
+                gap: 35px;
+            }
+
+            .linha-tempo {
+                gap: 15px;
+            }
+
+            .etapa h3 {
+                font-size: 14px;
+            }
+
+            .diferenciais-grid {
+                gap: 20px;
+            }
+
+            .diferencial-texto {
+                padding: 22px;
+            }
+
         }
 
-        /* VERSÃO MOBILE */
+        /* =========================
+           VERSÃO MOBILE
+        ========================= */
 
         @media (max-width: 768px) {
 
@@ -398,10 +705,111 @@
                 grid-column: 1 / -1;
             }
 
+            .sobre,
+            .historia,
+            .diferenciais {
+                padding: 60px 6%;
+            }
+
+            .sobre-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .sobre-texto p {
+                font-size: 15px;
+            }
+
+            .titulo-institucional {
+                font-size: 30px;
+            }
+
+            .etiqueta {
+                font-size: 11px;
+                letter-spacing: 2px;
+            }
+
+            .cabecalho-secao {
+                margin-bottom: 35px;
+            }
+
+            .cabecalho-secao p {
+                font-size: 15px;
+            }
+
+            /* Linha do tempo vertical no celular */
+
+            .linha-tempo {
+                grid-template-columns: 1fr;
+                gap: 35px;
+                text-align: left;
+            }
+
+            .linha-tempo::before {
+                top: 30px;
+                bottom: 30px;
+                left: 34px;
+                right: auto;
+                width: 2px;
+                height: auto;
+            }
+
+            .etapa {
+                display: grid;
+                grid-template-columns: 70px 1fr;
+                column-gap: 20px;
+                align-items: center;
+            }
+
+            .etapa-icone {
+                width: 70px;
+                height: 70px;
+                margin: 0;
+                font-size: 27px;
+                background: #ffffff;
+                grid-row: span 2;
+            }
+
+            .etapa h3 {
+                font-size: 15px;
+                margin-bottom: 8px;
+            }
+
+            .etapa p {
+                margin: 0;
+                max-width: none;
+                font-size: 14px;
+            }
+
+            .diferenciais-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .manifesto {
+                padding: 60px 6%;
+            }
+
+            .manifesto p {
+                font-size: 15px;
+            }
+
             .conteudo {
                 min-height: 100px;
             }
 
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
         }
 
     </style>
@@ -434,17 +842,13 @@
                aria-label="Instagram Gondopar">
 
                 <i class="fa-brands fa-instagram"></i>
-
                 <span>Gondopar</span>
 
             </a>
 
             <span class="telefone">
-
                 <i class="fa-solid fa-phone"></i>
-
                 <span>(41) xxxx-xxxx</span>
-
             </span>
 
         </div>
@@ -494,8 +898,6 @@
 
             <div class="segmentos-grid">
 
-                <!-- FARMÁCIA -->
-
                 <a class="segmento-card"
                    href="https://mkt-gond.github.io/FLEXPRO/index.html">
 
@@ -503,9 +905,7 @@
                         <i class="fa-solid fa-capsules"></i>
                     </div>
 
-                    <h2 class="segmento-nome">
-                        Farmácia
-                    </h2>
+                    <h2 class="segmento-nome">Farmácia</h2>
 
                     <span class="segmento-link">
                         Explorar
@@ -514,25 +914,16 @@
 
                 </a>
 
-                <!-- MERCADO -->
-
                 <div class="segmento-card inativo">
 
                     <div class="segmento-icone">
                         <i class="fa-solid fa-cart-shopping"></i>
                     </div>
 
-                    <h2 class="segmento-nome">
-                        Mercado
-                    </h2>
-
-                    <span class="em-breve">
-                        Em breve
-                    </span>
+                    <h2 class="segmento-nome">Mercado</h2>
+                    <span class="em-breve">Em breve</span>
 
                 </div>
-
-                <!-- HOME CENTER -->
 
                 <div class="segmento-card inativo">
 
@@ -540,17 +931,10 @@
                         <i class="fa-solid fa-hammer"></i>
                     </div>
 
-                    <h2 class="segmento-nome">
-                        Home Center
-                    </h2>
-
-                    <span class="em-breve">
-                        Em breve
-                    </span>
+                    <h2 class="segmento-nome">Home Center</h2>
+                    <span class="em-breve">Em breve</span>
 
                 </div>
-
-                <!-- VARIEDADES -->
 
                 <div class="segmento-card inativo">
 
@@ -558,35 +942,21 @@
                         <i class="fa-solid fa-store"></i>
                     </div>
 
-                    <h2 class="segmento-nome">
-                        Variedades
-                    </h2>
-
-                    <span class="em-breve">
-                        Em breve
-                    </span>
+                    <h2 class="segmento-nome">Variedades</h2>
+                    <span class="em-breve">Em breve</span>
 
                 </div>
 
-                <!-- SELF CHECKOUT -->
-
                 <div class="segmento-card inativo self-checkout">
 
-                    <span class="novidade">
-                        NOVIDADE
-                    </span>
+                    <span class="novidade">NOVIDADE</span>
 
                     <div class="segmento-icone">
                         <i class="fa-solid fa-cash-register"></i>
                     </div>
 
-                    <h2 class="segmento-nome">
-                        Self Checkout
-                    </h2>
-
-                    <span class="em-breve">
-                        Em breve
-                    </span>
+                    <h2 class="segmento-nome">Self Checkout</h2>
+                    <span class="em-breve">Em breve</span>
 
                 </div>
 
@@ -594,7 +964,321 @@
 
         </section>
 
-        <!-- PRÓXIMAS SEÇÕES -->
+        <!-- SOBRE A GONDOPAR -->
+
+        <section class="sobre" id="empresa">
+
+            <div class="container sobre-grid">
+
+                <div class="sobre-texto">
+
+                    <span class="etiqueta">
+                        SOBRE A GONDOPAR
+                    </span>
+
+                    <h2 class="titulo-institucional">
+                        Mais do que mobiliários,
+                        parceiros do seu crescimento.
+                    </h2>
+
+                    <p>
+                        A Gondopar é uma indústria especializada
+                        no desenvolvimento e na fabricação de
+                        gôndolas e mobiliários comerciais especiais,
+                        atendendo projetos em todo o território nacional.
+                    </p>
+
+                    <p>
+                        Com estrutura fabril própria, tecnologia
+                        de produção e uma equipe especializada em
+                        Retail Farma, desenvolvemos soluções que
+                        unem durabilidade, funcionalidade e uma
+                        experiência de compra mais atrativa.
+                    </p>
+
+                    <p>
+                        Nosso compromisso é transformar projetos
+                        em ambientes comerciais eficientes,
+                        organizados e preparados para gerar resultados.
+                    </p>
+
+                    <p>
+                        <strong>
+                            Entendemos o seu negócio e transformamos
+                            necessidades em soluções que geram valor.
+                        </strong>
+                    </p>
+
+                </div>
+
+                <!-- FUTURO VÍDEO OU CARROSSEL -->
+
+                <div class="video-reservado">
+
+                    <i class="fa-solid fa-film"></i>
+
+                    <span>Vídeo institucional</span>
+
+                    <small>
+                        Espaço reservado para conteúdo audiovisual
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NOSSA HISTÓRIA -->
+
+        <section class="historia" id="historia">
+
+            <div class="container">
+
+                <div class="cabecalho-secao">
+
+                    <span class="etiqueta">
+                        NOSSA TRAJETÓRIA
+                    </span>
+
+                    <h2 class="titulo-institucional">
+                        Uma história de evolução
+                    </h2>
+
+                </div>
+
+                <div class="linha-tempo">
+
+                    <!-- FUNDAÇÃO -->
+
+                    <article class="etapa">
+
+                        <div class="etapa-icone">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+
+                        <h3>FUNDAÇÃO</h3>
+
+                        <p>
+                            Início de uma trajetória movida
+                            por propósito e trabalho.
+                        </p>
+
+                    </article>
+
+                    <!-- EXPANSÃO -->
+
+                    <article class="etapa">
+
+                        <div class="etapa-icone">
+                            <i class="fa-solid fa-arrows-up-down-left-right"></i>
+                        </div>
+
+                        <h3>EXPANSÃO</h3>
+
+                        <p>
+                            Investimento em estrutura e tecnologia
+                            para aumentar nossa capacidade produtiva.
+                        </p>
+
+                    </article>
+
+                    <!-- NOVOS MERCADOS -->
+
+                    <article class="etapa">
+
+                        <div class="etapa-icone">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                        <h3>NOVOS MERCADOS</h3>
+
+                        <p>
+                            Conquistamos novos clientes e ampliamos
+                            nossa atuação em diversos segmentos.
+                        </p>
+
+                    </article>
+
+                    <!-- INOVAÇÃO -->
+
+                    <article class="etapa">
+
+                        <div class="etapa-icone">
+                            <i class="fa-solid fa-lightbulb"></i>
+                        </div>
+
+                        <h3>INOVAÇÃO</h3>
+
+                        <p>
+                            Desenvolvimento de novas soluções e
+                            projetos personalizados, sempre com
+                            foco no cliente.
+                        </p>
+
+                    </article>
+
+                    <!-- HOJE -->
+
+                    <article class="etapa">
+
+                        <div class="etapa-icone">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+
+                        <h3>HOJE</h3>
+
+                        <p>
+                            Uma empresa sólida, reconhecida pela
+                            qualidade, confiança e por transformar
+                            projetos em resultados.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- NOSSOS DIFERENCIAIS -->
+
+        <section class="diferenciais" id="diferenciais">
+
+            <div class="container">
+
+                <div class="cabecalho-secao">
+
+                    <span class="etiqueta">
+                        NOSSA ESSÊNCIA
+                    </span>
+
+                    <h2 class="titulo-institucional">
+                        Tecnologia, processos e pessoas.
+                    </h2>
+
+                    <p>
+                        Trabalhando juntos para entregar
+                        a qualidade Gondopar.
+                    </p>
+
+                </div>
+
+                <div class="diferenciais-grid">
+
+                    <!-- ESTRUTURA FABRIL -->
+
+                    <article class="diferencial">
+
+                        <div class="foto-reservada">
+
+                            <i class="fa-solid fa-industry"></i>
+
+                            <span>Foto da estrutura fabril</span>
+
+                        </div>
+
+                        <div class="diferencial-texto">
+
+                            <h3>Estrutura e tecnologia</h3>
+
+                            <p>
+                                Com estrutura fabril própria e
+                                equipamentos modernos, garantimos
+                                eficiência, precisão e alto padrão
+                                de acabamento em nossos produtos.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- EQUIPE -->
+
+                    <article class="diferencial">
+
+                        <div class="foto-reservada">
+
+                            <i class="fa-solid fa-people-group"></i>
+
+                            <span>Foto da equipe</span>
+
+                        </div>
+
+                        <div class="diferencial-texto">
+
+                            <h3>Pessoas que fazem a diferença</h3>
+
+                            <p>
+                                Nossa equipe é o coração da Gondopar.
+                                São profissionais qualificados,
+                                comprometidos e orgulhosos em fazer
+                                parte de uma história que transforma
+                                espaços em grandes resultados.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- PROJETOS E ENGENHARIA -->
+
+                    <article class="diferencial">
+
+                        <div class="foto-reservada">
+
+                            <i class="fa-solid fa-compass-drafting"></i>
+
+                            <span>Foto de projetos e engenharia</span>
+
+                        </div>
+
+                        <div class="diferencial-texto">
+
+                            <h3>Projetos e engenharia</h3>
+
+                            <p>
+                                Trabalhamos lado a lado com cada
+                                cliente para entender suas necessidades.
+                                Nossa engenharia desenvolve soluções
+                                que unem funcionalidade, estética
+                                e viabilidade técnica.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- POSICIONAMENTO DA MARCA -->
+
+        <section class="manifesto">
+
+            <span class="etiqueta">
+                NOSSO COMPROMISSO
+            </span>
+
+            <h2>Da ideia à solução.</h2>
+
+            <p>
+                Integramos funcionalidade, design e durabilidade
+                para entregar soluções que se adaptam às
+                necessidades de cada espaço, contribuem para
+                uma melhor experiência de compra e transformam
+                projetos em resultados.
+            </p>
+
+            <div class="manifesto-linha"></div>
+
+        </section>
+
+        <!-- ESPAÇO PARA AS PRÓXIMAS SEÇÕES -->
 
         <section class="conteudo"></section>
 
