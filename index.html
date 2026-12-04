@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -10,13 +9,10 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
-
 :root {
     --vermelho: #df101b;
     --azul: #142d52;
@@ -810,7 +806,6 @@ input:focus-visible {
 /* RESPONSIVIDADE */
 
 @media(max-width: 1100px) {
-
     .container {
         width: 90%;
     }
@@ -830,11 +825,9 @@ input:focus-visible {
     .presenca-grid {
         padding: 40px;
     }
-
 }
 
 @media(max-width: 768px) {
-
     .topbar {
         padding: 10px 4%;
         gap: 10px;
@@ -1010,11 +1003,9 @@ input:focus-visible {
     .whatsapp-tooltip {
         display: none;
     }
-
 }
 
 @media(prefers-reduced-motion: reduce) {
-
     html {
         scroll-behavior: auto;
     }
@@ -1028,9 +1019,7 @@ input:focus-visible {
         opacity: 1;
         transform: none;
     }
-
 }
-
 </style>
 </head>
 
@@ -1039,9 +1028,7 @@ input:focus-visible {
 <!-- BARRA SUPERIOR -->
 
 <header class="topbar" id="inicio">
-
     <div class="top-links">
-
         <a href="https://www.linkedin.com/company/gondopar-g%C3%B4ndolas-e-mobili%C3%A1rios-especiais/"
            target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-linkedin"></i>
@@ -1060,11 +1047,9 @@ input:focus-visible {
             <i class="fa-solid fa-globe"></i>
             Site oficial
         </a>
-
     </div>
 
     <form class="busca" id="formBusca" role="search">
-
         <input type="search"
                id="campoBusca"
                placeholder="Pesquisar"
@@ -1078,615 +1063,428 @@ input:focus-visible {
         <div class="resultados-busca"
              id="resultadosBusca"
              aria-live="polite"></div>
-
     </form>
-
 </header>
 
 <main>
 
-<!-- BANNER -->
+    <!-- BANNER -->
 
-<section class="banner" aria-label="Apresentação Gondopar">
+    <section class="banner" aria-label="Apresentação Gondopar">
+        <img class="banner-imagem"
+             src="imagens/Banner%20inicial%20site.png"
+             alt="Ambientação de mobiliários comerciais Gondopar">
 
-    <img class="banner-imagem"
-         src="imagens/Banner%20inicial%20site.png"
-         alt="Ambientação de mobiliários comerciais Gondopar">
+        <div class="banner-degrade"></div>
 
-    <div class="banner-degrade"></div>
+        <img class="banner-logo"
+             src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
+             alt="Gondopar">
+    </section>
 
-    <img class="banner-logo"
-         src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
-         alt="Gondopar">
+    <!-- SEGMENTOS -->
 
-</section>
+    <section class="segmentos" id="segmentos">
+        <div class="container">
+            <div class="cabecalho-secao reveal">
+                <span class="sobretitulo">Nossas soluções</span>
+                <h2>Escolha seu segmento</h2>
+                <p>
+                    Diferentes mercados, soluções desenvolvidas
+                    para cada tipo de negócio.
+                </p>
+            </div>
 
-<!-- SEGMENTOS -->
+            <div class="segmentos-grid reveal">
+                <a class="segmento ativo"
+                   href="https://mkt-gond.github.io/FLEXPRO/index.html">
+                    <i class="fa-solid fa-pills segmento-icone"></i>
+                    <h3>Farmácia</h3>
+                    <p>
+                        Mobiliários e soluções especializadas
+                        para o varejo farmacêutico.
+                    </p>
+                    <div class="segmento-rodape">
+                        Conheça as soluções
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </div>
+                </a>
 
-<section class="segmentos" id="segmentos">
+                <article class="segmento">
+                    <i class="fa-solid fa-cart-shopping segmento-icone"></i>
+                    <h3>Mercado</h3>
+                    <p>
+                        Soluções para organização e exposição
+                        no varejo alimentar.
+                    </p>
+                    <div class="segmento-rodape">
+                        Em breve
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </article>
 
-    <div class="container">
+                <article class="segmento">
+                    <i class="fa-solid fa-hammer segmento-icone"></i>
+                    <h3>Home Center</h3>
+                    <p>
+                        Estruturas funcionais para diferentes
+                        categorias de produtos.
+                    </p>
+                    <div class="segmento-rodape">
+                        Em breve
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </article>
 
-        <div class="cabecalho-secao reveal">
+                <article class="segmento">
+                    <i class="fa-solid fa-store segmento-icone"></i>
+                    <h3>Variedades</h3>
+                    <p>
+                        Versatilidade para diferentes
+                        formatos de comércio.
+                    </p>
+                    <div class="segmento-rodape">
+                        Em breve
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </article>
 
-            <span class="sobretitulo">Nossas soluções</span>
-
-            <h2>Escolha seu segmento</h2>
-
-            <p>
-                Diferentes mercados, soluções desenvolvidas
-                para cada tipo de negócio.
-            </p>
-
+                <article class="segmento">
+                    <span class="novidade">NOVIDADE</span>
+                    <i class="fa-solid fa-barcode segmento-icone"></i>
+                    <h3>Self Checkout</h3>
+                    <p>
+                        Soluções que acompanham a evolução
+                        da experiência de compra.
+                    </p>
+                    <div class="segmento-rodape">
+                        Em breve
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </article>
+            </div>
         </div>
+    </section>
 
-        <div class="segmentos-grid reveal">
+    <!-- SOBRE -->
 
-            <a class="segmento ativo"
-               href="https://mkt-gond.github.io/FLEXPRO/index.html">
-
-                <i class="fa-solid fa-pills segmento-icone"></i>
-
-                <h3>Farmácia</h3>
+    <section class="sobre" id="sobre">
+        <div class="container sobre-grid">
+            <div class="reveal">
+                <span class="sobretitulo">Sobre a Gondopar</span>
+                <h2>Uma indústria que transforma espaços.</h2>
 
                 <p>
-                    Mobiliários e soluções especializadas
-                    para o varejo farmacêutico.
+                    A Gondopar é uma indústria especializada
+                    no desenvolvimento e na fabricação de
+                    gôndolas e mobiliários comerciais especiais,
+                    atendendo projetos em todo o território nacional.
                 </p>
 
-                <div class="segmento-rodape">
-                    Conheça as soluções
-                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                <p>
+                    Com estrutura fabril própria, tecnologia
+                    de produção e uma equipe especializada,
+                    desenvolvemos soluções que unem durabilidade,
+                    funcionalidade e design.
+                </p>
+
+                <p>
+                    Nosso compromisso é compreender as necessidades
+                    de cada mercado e transformar projetos em
+                    ambientes comerciais eficientes e preparados
+                    para evoluir.
+                </p>
+
+                <div class="frase-destaque">
+                    Entendemos o seu negócio e transformamos
+                    necessidades em soluções que geram valor.
+                </div>
+            </div>
+
+            <div class="reveal">
+                <div class="video-placeholder">
+                    <i class="fa-solid fa-film"></i>
+                    <span>Vídeo institucional</span>
+                    <small>Espaço reservado para conteúdo audiovisual</small>
                 </div>
 
+                <div class="legenda">
+                    <span>Conheça a Gondopar</span>
+                    <span>Institucional</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSSA TRAJETÓRIA -->
+
+    <section class="historia" id="historia">
+        <div class="container">
+            <div class="cabecalho-secao reveal">
+                <span class="sobretitulo">Nossa trajetória</span>
+                <h2>Uma história de evolução.</h2>
+                <p>
+                    Uma trajetória construída com trabalho,
+                    conhecimento e compromisso com nossos clientes.
+                </p>
+            </div>
+
+            <div class="timeline reveal">
+                <article class="timeline-item">
+                    <div class="timeline-icone">
+                        <i class="fa-solid fa-flag"></i>
+                    </div>
+                    <h3>Fundação</h3>
+                    <p>
+                        Início de uma trajetória movida
+                        por propósito e trabalho.
+                    </p>
+                </article>
+
+                <article class="timeline-item">
+                    <div class="timeline-icone">
+                        <i class="fa-solid fa-industry"></i>
+                    </div>
+                    <h3>Expansão</h3>
+                    <p>
+                        Investimento em estrutura e tecnologia
+                        para ampliar nossa capacidade produtiva.
+                    </p>
+                </article>
+
+                <article class="timeline-item">
+                    <div class="timeline-icone">
+                        <i class="fa-solid fa-globe"></i>
+                    </div>
+                    <h3>Novos mercados</h3>
+                    <p>
+                        Ampliação da nossa atuação e conquista
+                        de clientes em diferentes segmentos.
+                    </p>
+                </article>
+
+                <article class="timeline-item">
+                    <div class="timeline-icone">
+                        <i class="fa-regular fa-lightbulb"></i>
+                    </div>
+                    <h3>Inovação</h3>
+                    <p>
+                        Desenvolvimento de novas soluções
+                        e projetos personalizados.
+                    </p>
+                </article>
+
+                <article class="timeline-item">
+                    <div class="timeline-icone">
+                        <i class="fa-solid fa-arrow-trend-up"></i>
+                    </div>
+                    <h3>Hoje</h3>
+                    <p>
+                        Uma empresa sólida, comprometida
+                        com qualidade, confiança e evolução.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFERENCIAIS -->
+
+    <section class="diferenciais" id="estrutura">
+        <div class="container">
+            <div class="cabecalho-secao reveal">
+                <span class="sobretitulo">Nossa essência</span>
+                <h2>Tecnologia, processos e pessoas.</h2>
+                <p>
+                    O conhecimento e a dedicação que estão
+                    por trás de cada solução Gondopar.
+                </p>
+            </div>
+
+            <div class="diferenciais-grid">
+                <article class="diferencial reveal">
+                    <div class="diferencial-imagem">
+                        <i class="fa-solid fa-industry"></i>
+                        <span>Foto da estrutura fabril</span>
+                    </div>
+
+                    <div class="diferencial-texto">
+                        <span class="diferencial-numero">01</span>
+                        <h3>Estrutura e tecnologia</h3>
+                        <p>
+                            Com estrutura fabril própria e
+                            equipamentos modernos, buscamos
+                            eficiência, precisão e alto padrão
+                            de acabamento em nossos produtos.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="diferencial reveal">
+                    <div class="diferencial-imagem">
+                        <i class="fa-solid fa-people-group"></i>
+                        <span>Foto da equipe</span>
+                    </div>
+
+                    <div class="diferencial-texto">
+                        <span class="diferencial-numero">02</span>
+                        <h3>Pessoas que fazem a diferença</h3>
+                        <p>
+                            Nossa equipe é parte fundamental
+                            da Gondopar. Profissionais que
+                            compartilham conhecimento, experiência
+                            e dedicação em cada etapa do processo.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="diferencial reveal">
+                    <div class="diferencial-imagem">
+                        <i class="fa-solid fa-compass-drafting"></i>
+                        <span>Foto de projetos e engenharia</span>
+                    </div>
+
+                    <div class="diferencial-texto">
+                        <span class="diferencial-numero">03</span>
+                        <h3>Projetos e engenharia</h3>
+                        <p>
+                            Trabalhamos lado a lado com cada
+                            cliente para desenvolver soluções
+                            que unem funcionalidade, estética
+                            e viabilidade técnica.
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPROMISSO -->
+
+    <section class="manifesto" id="compromisso">
+        <div class="container manifesto-conteudo reveal">
+            <span class="sobretitulo">Nosso compromisso</span>
+            <h2>Da ideia à solução.</h2>
+
+            <p>
+                Integramos funcionalidade, design e durabilidade
+                para desenvolver mobiliários que se adaptam
+                às necessidades de cada espaço e contribuem
+                para uma melhor experiência de compra.
+            </p>
+
+            <div class="linha-vermelha"></div>
+        </div>
+    </section>
+
+    <!-- PRESENÇA NACIONAL -->
+
+    <section class="presenca" id="presenca">
+        <div class="container">
+            <div class="presenca-grid reveal">
+                <div>
+                    <span class="sobretitulo">Presença nacional</span>
+                    <h2>Conectando negócios em todo o Brasil.</h2>
+                    <p>
+                        Desenvolvemos soluções para diferentes
+                        mercados, respeitando as particularidades
+                        de cada projeto e acompanhando a evolução
+                        do varejo brasileiro.
+                    </p>
+                </div>
+
+                <div class="presenca-visual">
+                    <i class="fa-solid fa-earth-americas"></i>
+                    <span>Atuação nacional</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ENCERRAMENTO COMERCIAL -->
+
+    <section class="contato" id="contato">
+        <div class="contato-conteudo reveal">
+            <span class="sobretitulo">Vamos transformar seu negócio?</span>
+            <h2>Seu próximo projeto começa aqui.</h2>
+            <p>
+                Conte com a experiência da Gondopar para
+                desenvolver soluções personalizadas
+                para o seu espaço comercial.
+            </p>
+
+            <a class="botao-contato"
+               href="https://wa.me/5541984899144?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Gondopar."
+               target="_blank"
+               rel="noopener noreferrer">
+                Solicite um orçamento
+                <i class="fa-solid fa-arrow-right"></i>
             </a>
-
-            <article class="segmento">
-
-                <i class="fa-solid fa-cart-shopping segmento-icone"></i>
-
-                <h3>Mercado</h3>
-
-                <p>
-                    Soluções para organização e exposição
-                    no varejo alimentar.
-                </p>
-
-                <div class="segmento-rodape">
-                    Em breve
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-
-            </article>
-
-            <article class="segmento">
-
-                <i class="fa-solid fa-hammer segmento-icone"></i>
-
-                <h3>Home Center</h3>
-
-                <p>
-                    Estruturas funcionais para diferentes
-                    categorias de produtos.
-                </p>
-
-                <div class="segmento-rodape">
-                    Em breve
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-
-            </article>
-
-            <article class="segmento">
-
-                <i class="fa-solid fa-store segmento-icone"></i>
-
-                <h3>Variedades</h3>
-
-                <p>
-                    Versatilidade para diferentes
-                    formatos de comércio.
-                </p>
-
-                <div class="segmento-rodape">
-                    Em breve
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-
-            </article>
-
-            <article class="segmento">
-
-                <span class="novidade">NOVIDADE</span>
-
-                <i class="fa-solid fa-barcode segmento-icone"></i>
-
-                <h3>Self Checkout</h3>
-
-                <p>
-                    Soluções que acompanham a evolução
-                    da experiência de compra.
-                </p>
-
-                <div class="segmento-rodape">
-                    Em breve
-                    <i class="fa-solid fa-arrow-right"></i>
-                </div>
-
-            </article>
-
         </div>
-
-    </div>
-
-</section>
-
-<!-- SOBRE -->
-
-<section class="sobre" id="sobre">
-
-    <div class="container sobre-grid">
-
-        <div class="reveal">
-
-            <span class="sobretitulo">Sobre a Gondopar</span>
-
-            <h2>
-                Uma indústria que transforma espaços.
-            </h2>
-
-            <p>
-                A Gondopar é uma indústria especializada
-                no desenvolvimento e na fabricação de
-                gôndolas e mobiliários comerciais especiais,
-                atendendo projetos em todo o território nacional.
-            </p>
-
-            <p>
-                Com estrutura fabril própria, tecnologia
-                de produção e uma equipe especializada,
-                desenvolvemos soluções que unem durabilidade,
-                funcionalidade e design.
-            </p>
-
-            <p>
-                Nosso compromisso é compreender as necessidades
-                de cada mercado e transformar projetos em
-                ambientes comerciais eficientes e preparados
-                para evoluir.
-            </p>
-
-            <div class="frase-destaque">
-                Entendemos o seu negócio e transformamos
-                necessidades em soluções que geram valor.
-            </div>
-
-        </div>
-
-        <div class="reveal">
-
-            <div class="video-placeholder">
-
-                <i class="fa-solid fa-film"></i>
-
-                <span>Vídeo institucional</span>
-
-                <small>
-                    Espaço reservado para conteúdo audiovisual
-                </small>
-
-            </div>
-
-            <div class="legenda">
-                <span>Conheça a Gondopar</span>
-                <span>Institucional</span>
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- NOSSA TRAJETÓRIA -->
-
-<section class="historia" id="historia">
-
-    <div class="container">
-
-        <div class="cabecalho-secao reveal">
-
-            <span class="sobretitulo">Nossa trajetória</span>
-
-            <h2>Uma história de evolução.</h2>
-
-            <p>
-                Uma trajetória construída com trabalho,
-                conhecimento e compromisso com nossos clientes.
-            </p>
-
-        </div>
-
-        <div class="timeline reveal">
-
-            <article class="timeline-item">
-
-                <div class="timeline-icone">
-                    <i class="fa-solid fa-flag"></i>
-                </div>
-
-                <h3>Fundação</h3>
-
-                <p>
-                    Início de uma trajetória movida
-                    por propósito e trabalho.
-                </p>
-
-            </article>
-
-            <article class="timeline-item">
-
-                <div class="timeline-icone">
-                    <i class="fa-solid fa-industry"></i>
-                </div>
-
-                <h3>Expansão</h3>
-
-                <p>
-                    Investimento em estrutura e tecnologia
-                    para ampliar nossa capacidade produtiva.
-                </p>
-
-            </article>
-
-            <article class="timeline-item">
-
-                <div class="timeline-icone">
-                    <i class="fa-solid fa-globe"></i>
-                </div>
-
-                <h3>Novos mercados</h3>
-
-                <p>
-                    Ampliação da nossa atuação e conquista
-                    de clientes em diferentes segmentos.
-                </p>
-
-            </article>
-
-            <article class="timeline-item">
-
-                <div class="timeline-icone">
-                    <i class="fa-regular fa-lightbulb"></i>
-                </div>
-
-                <h3>Inovação</h3>
-
-                <p>
-                    Desenvolvimento de novas soluções
-                    e projetos personalizados.
-                </p>
-
-            </article>
-
-            <article class="timeline-item">
-
-                <div class="timeline-icone">
-                    <i class="fa-solid fa-arrow-trend-up"></i>
-                </div>
-
-                <h3>Hoje</h3>
-
-                <p>
-                    Uma empresa sólida, comprometida
-                    com qualidade, confiança e evolução.
-                </p>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- DIFERENCIAIS -->
-
-<section class="diferenciais" id="estrutura">
-
-    <div class="container">
-
-        <div class="cabecalho-secao reveal">
-
-            <span class="sobretitulo">Nossa essência</span>
-
-            <h2>Tecnologia, processos e pessoas.</h2>
-
-            <p>
-                O conhecimento e a dedicação que estão
-                por trás de cada solução Gondopar.
-            </p>
-
-        </div>
-
-        <div class="diferenciais-grid">
-
-            <article class="diferencial reveal">
-
-                <div class="diferencial-imagem">
-                    <i class="fa-solid fa-industry"></i>
-                    <span>Foto da estrutura fabril</span>
-                </div>
-
-                <div class="diferencial-texto">
-
-                    <span class="diferencial-numero">01</span>
-
-                    <h3>Estrutura e tecnologia</h3>
-
-                    <p>
-                        Com estrutura fabril própria e
-                        equipamentos modernos, buscamos
-                        eficiência, precisão e alto padrão
-                        de acabamento em nossos produtos.
-                    </p>
-
-                </div>
-
-            </article>
-
-            <article class="diferencial reveal">
-
-                <div class="diferencial-imagem">
-                    <i class="fa-solid fa-people-group"></i>
-                    <span>Foto da equipe</span>
-                </div>
-
-                <div class="diferencial-texto">
-
-                    <span class="diferencial-numero">02</span>
-
-                    <h3>Pessoas que fazem a diferença</h3>
-
-                    <p>
-                        Nossa equipe é parte fundamental
-                        da Gondopar. Profissionais que
-                        compartilham conhecimento, experiência
-                        e dedicação em cada etapa do processo.
-                    </p>
-
-                </div>
-
-            </article>
-
-            <article class="diferencial reveal">
-
-                <div class="diferencial-imagem">
-                    <i class="fa-solid fa-compass-drafting"></i>
-                    <span>Foto de projetos e engenharia</span>
-                </div>
-
-                <div class="diferencial-texto">
-
-                    <span class="diferencial-numero">03</span>
-
-                    <h3>Projetos e engenharia</h3>
-
-                    <p>
-                        Trabalhamos lado a lado com cada
-                        cliente para desenvolver soluções
-                        que unem funcionalidade, estética
-                        e viabilidade técnica.
-                    </p>
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- COMPROMISSO -->
-
-<section class="manifesto" id="compromisso">
-
-    <div class="container manifesto-conteudo reveal">
-
-        <span class="sobretitulo">Nosso compromisso</span>
-
-        <h2>Da ideia à solução.</h2>
-
-        <p>
-            Integramos funcionalidade, design e durabilidade
-            para desenvolver mobiliários que se adaptam
-            às necessidades de cada espaço e contribuem
-            para uma melhor experiência de compra.
-        </p>
-
-        <div class="linha-vermelha"></div>
-
-    </div>
-
-</section>
-
-<!-- PRESENÇA NACIONAL -->
-
-<section class="presenca" id="presenca">
-
-    <div class="container">
-
-        <div class="presenca-grid reveal">
-
-            <div>
-
-                <span class="sobretitulo">Presença nacional</span>
-
-                <h2>
-                    Conectando negócios em todo o Brasil.
-                </h2>
-
-                <p>
-                    Desenvolvemos soluções para diferentes
-                    mercados, respeitando as particularidades
-                    de cada projeto e acompanhando a evolução
-                    do varejo brasileiro.
-                </p>
-
-            </div>
-
-            <div class="presenca-visual">
-
-                <i class="fa-solid fa-earth-americas"></i>
-
-                <span>Atuação nacional</span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ENCERRAMENTO COMERCIAL -->
-
-<section class="contato" id="contato">
-
-    <div class="contato-conteudo reveal">
-
-        <span class="sobretitulo">
-            Vamos transformar seu negócio?
-        </span>
-
-        <h2>Seu próximo projeto começa aqui.</h2>
-
-        <p>
-            Conte com a experiência da Gondopar para
-            desenvolver soluções personalizadas
-            para o seu espaço comercial.
-        </p>
-
-        <a class="botao-contato"
-           href="https://wa.me/5541984899144?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Gondopar."
-           target="_blank"
-           rel="noopener noreferrer">
-
-            Solicite um orçamento
-
-            <i class="fa-solid fa-arrow-right"></i>
-
-        </a>
-
-    </div>
-
-</section>
+    </section>
 
 </main>
 
 <!-- RODAPÉ -->
 
 <footer>
-
     <div class="container">
-
         <div class="footer-grid">
-
             <div>
-
                 <a href="#inicio">
-
                     <img class="footer-logo"
                          src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
                          alt="Gondopar">
-
                 </a>
-
-                <p>
-                    Soluções e mobiliários especiais.
-                </p>
-
             </div>
 
             <div>
-
                 <h3>Institucional</h3>
-
                 <div class="footer-links">
-
                     <a href="#sobre">Sobre nós</a>
-
                     <a href="#historia">Nossa trajetória</a>
-
                     <a href="#estrutura">Nossa estrutura</a>
-
                     <a href="#presenca">Presença nacional</a>
-
                 </div>
-
             </div>
 
             <div>
-
                 <h3>Segmentos</h3>
-
                 <div class="footer-links">
-
-                    <a href="https://mkt-gond.github.io/FLEXPRO/index.html">
-                        Farmácia
-                    </a>
-
+                    <a href="https://mkt-gond.github.io/FLEXPRO/index.html">Farmácia</a>
                     <span>Mercado</span>
-
                     <span>Home Center</span>
-
                     <span>Variedades</span>
-
                     <span>Self Checkout</span>
-
                 </div>
-
             </div>
 
             <div>
-
                 <h3>Conecte-se</h3>
-
                 <div class="footer-social">
-
                     <a href="https://www.instagram.com/gondopar/"
                        target="_blank"
                        rel="noopener noreferrer"
                        aria-label="Instagram">
-
                         <i class="fa-brands fa-instagram"></i>
-
                     </a>
 
                     <a href="https://www.linkedin.com/company/gondopar-g%C3%B4ndolas-e-mobili%C3%A1rios-especiais/"
                        target="_blank"
                        rel="noopener noreferrer"
                        aria-label="LinkedIn">
-
                         <i class="fa-brands fa-linkedin-in"></i>
-
                     </a>
 
                     <a href="https://wa.me/5541984899144"
                        target="_blank"
                        rel="noopener noreferrer"
                        aria-label="WhatsApp">
-
                         <i class="fa-brands fa-whatsapp"></i>
-
                     </a>
-
                 </div>
 
                 <div class="footer-links" style="margin-top:22px">
-
                     <a href="#contato">Fale conosco</a>
 
                     <a href="https://www.gondopar.com.br/"
@@ -1694,15 +1492,11 @@ input:focus-visible {
                        rel="noopener noreferrer">
                         Site oficial
                     </a>
-
                 </div>
-
             </div>
-
         </div>
 
         <div class="footer-final">
-
             <span>
                 © <span id="ano"></span> Gondopar.
                 Todos os direitos reservados.
@@ -1712,11 +1506,8 @@ input:focus-visible {
                 Voltar ao topo
                 <i class="fa-solid fa-arrow-up"></i>
             </a>
-
         </div>
-
     </div>
-
 </footer>
 
 <!-- WHATSAPP FLUTUANTE -->
@@ -1726,43 +1517,28 @@ input:focus-visible {
    target="_blank"
    rel="noopener noreferrer"
    aria-label="Fale com a Gondopar pelo WhatsApp">
-
     <i class="fa-brands fa-whatsapp"></i>
-
-    <span class="whatsapp-tooltip">
-        Fale com a Gondopar
-    </span>
-
+    <span class="whatsapp-tooltip">Fale com a Gondopar</span>
 </a>
 
 <script>
-
 /* ANO AUTOMÁTICO */
 
-document.getElementById('ano').textContent =
-    new Date().getFullYear();
+document.getElementById('ano').textContent = new Date().getFullYear();
 
 /* ANIMAÇÕES AO ROLAR */
 
 if ('IntersectionObserver' in window) {
-
     document.documentElement.classList.add('js');
 
     const observer = new IntersectionObserver(
         (entries) => {
-
             entries.forEach(entry => {
-
                 if (entry.isIntersecting) {
-
                     entry.target.classList.add('visivel');
-
                     observer.unobserve(entry.target);
-
                 }
-
             });
-
         },
         {
             threshold: 0.08
@@ -1770,180 +1546,129 @@ if ('IntersectionObserver' in window) {
     );
 
     document.querySelectorAll('.reveal').forEach(elemento => {
-
         observer.observe(elemento);
-
     });
-
 }
 
 /* PESQUISA INTERNA */
 
 const paginas = [
-
     {
         nome: 'Farmácia — FLEXPRO',
         termos: 'farmacia dermo gondolas balcao catalogo produtos',
         url: 'https://mkt-gond.github.io/FLEXPRO/index.html'
     },
-
     {
         nome: 'Mercado',
         termos: 'mercado supermercado alimentar',
         url: '#segmentos'
     },
-
     {
         nome: 'Home Center',
         termos: 'home center ferramentas construcao',
         url: '#segmentos'
     },
-
     {
         nome: 'Variedades',
         termos: 'variedades comercio loja',
         url: '#segmentos'
     },
-
     {
         nome: 'Self Checkout',
         termos: 'self checkout caixa tecnologia',
         url: '#segmentos'
     },
-
     {
         nome: 'Sobre a Gondopar',
         termos: 'empresa gondopar institucional quem somos',
         url: '#sobre'
     },
-
     {
         nome: 'Nossa trajetória',
         termos: 'historia fundacao expansao',
         url: '#historia'
     },
-
     {
         nome: 'Estrutura industrial',
         termos: 'industria fabrica equipe engenharia projetos',
         url: '#estrutura'
     },
-
     {
         nome: 'Presença nacional',
         termos: 'brasil nacional atendimento',
         url: '#presenca'
     },
-
     {
         nome: 'Contato e orçamento',
         termos: 'contato telefone whatsapp orcamento comercial',
         url: '#contato'
     }
-
 ];
 
 const campoBusca = document.getElementById('campoBusca');
-
 const resultadosBusca = document.getElementById('resultadosBusca');
-
 const formBusca = document.getElementById('formBusca');
 
 function normalizar(texto) {
-
     return texto.toLowerCase()
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '');
-
 }
 
 function pesquisar() {
-
     const termo = normalizar(campoBusca.value.trim());
 
     resultadosBusca.replaceChildren();
 
     if (!termo) {
-
         resultadosBusca.style.display = 'none';
-
         return;
-
     }
 
     const encontrados = paginas.filter(pagina =>
-
-        normalizar(pagina.nome + ' ' + pagina.termos)
-            .includes(termo)
-
+        normalizar(pagina.nome + ' ' + pagina.termos).includes(termo)
     );
 
     if (encontrados.length === 0) {
-
         const aviso = document.createElement('span');
-
         aviso.textContent = 'Nenhum resultado encontrado.';
-
         resultadosBusca.appendChild(aviso);
-
     } else {
-
         encontrados.forEach(pagina => {
-
             const link = document.createElement('a');
-
             link.href = pagina.url;
-
             link.textContent = pagina.nome;
 
             link.addEventListener('click', () => {
-
                 resultadosBusca.style.display = 'none';
-
                 campoBusca.value = '';
-
             });
 
             resultadosBusca.appendChild(link);
-
         });
-
     }
 
     resultadosBusca.style.display = 'block';
-
 }
 
 campoBusca.addEventListener('input', pesquisar);
 
 formBusca.addEventListener('submit', evento => {
-
     evento.preventDefault();
-
     pesquisar();
-
 });
 
 document.addEventListener('click', evento => {
-
     if (!formBusca.contains(evento.target)) {
-
         resultadosBusca.style.display = 'none';
-
     }
-
 });
 
 document.addEventListener('keydown', evento => {
-
     if (evento.key === 'Escape') {
-
         resultadosBusca.style.display = 'none';
-
     }
-
 });
-
 </script>
 
 </body>
