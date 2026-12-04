@@ -1,1675 +1,1459 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-
-<title>Gondopar | Soluções e mobiliários especiais</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-<style>
-:root {
-    --vermelho: #df101b;
-    --azul: #142d52;
-    --azul-escuro: #0c1c35;
-    --cinza: #f5f6f8;
-    --texto: #555b64;
-    --branco: #ffffff;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 30px;
-}
-
-body {
-    font-family: 'Montserrat', Arial, sans-serif;
-    color: var(--azul);
-    background: #fff;
-    overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-}
-
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button, input {
-    font-family: inherit;
-}
-
-img {
-    max-width: 100%;
-    display: block;
-}
-
-.container {
-    width: 88%;
-    max-width: 1400px;
-    margin: 0 auto;
-}
-
-section {
-    scroll-margin-top: 30px;
-}
-
-.sobretitulo {
-    display: block;
-    color: var(--vermelho);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2.8px;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-}
-
-h2 {
-    font-size: clamp(28px, 3.1vw, 46px);
-    font-weight: 700;
-    letter-spacing: -1.6px;
-    line-height: 1.2;
-}
-
-p {
-    font-size: 15px;
-    line-height: 1.9;
-    color: var(--texto);
-}
-
-.cabecalho-secao {
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto 55px;
-}
-
-.cabecalho-secao p {
-    margin-top: 18px;
-}
-
-/* BARRA SUPERIOR */
-
-.topbar {
-    background: var(--vermelho);
-    min-height: 44px;
-    padding: 8px 2.5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    color: white;
-}
-
-.top-links {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
-
-.top-links a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 500;
-    transition: opacity .2s;
-}
-
-.top-links a:hover {
-    opacity: .75;
-}
-
-.top-links i {
-    font-size: 18px;
-}
-
-.busca {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border: 1px solid rgba(255,255,255,.55);
-    border-radius: 4px;
-    padding: 7px 12px;
-}
-
-.busca input {
-    background: transparent;
-    border: none;
-    outline: none;
-    color: white;
-    width: 150px;
-    font-size: 12px;
-}
-
-.busca input::placeholder {
-    color: rgba(255,255,255,.85);
-}
-
-.busca button {
-    border: none;
-    background: none;
-    color: white;
-    cursor: pointer;
-}
-
-.resultados-busca {
-    display: none;
-    position: absolute;
-    right: 0;
-    top: calc(100% + 10px);
-    width: 260px;
-    background: white;
-    color: var(--azul);
-    box-shadow: 0 10px 30px rgba(0,0,0,.12);
-    border-radius: 6px;
-    z-index: 100;
-    overflow: hidden;
-}
-
-.resultados-busca a,
-.resultados-busca span {
-    display: block;
-    padding: 14px 18px;
-    font-size: 13px;
-    border-bottom: 1px solid #eee;
-}
-
-.resultados-busca a:hover {
-    background: var(--cinza);
-}
-
-/* BANNER ORIGINAL */
-
-.banner {
-    position: relative;
-    width: 100%;
-    height: 62vw;
-    max-height: 1100px;
-    overflow: hidden;
-    background: white;
-}
-
-.banner-imagem {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-}
-
-.banner-degrade {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(255,255,255,.30) 0%,
-        rgba(255,255,255,.25) 35%,
-        rgba(255,255,255,.35) 60%,
-        rgba(255,255,255,.85) 88%,
-        #ffffff 100%
-    );
-}
-
-.banner-logo {
-    position: absolute;
-    z-index: 2;
-    top: 3%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 25%;
-    max-width: 480px;
-}
-
-/* SEGMENTOS */
-
-.segmentos {
-    padding: 10px 0 110px;
-    background: white;
-}
-
-.segmentos-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0,1fr));
-    gap: 20px;
-}
-
-.segmento {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 280px;
-    padding: 34px 24px 24px;
-    background: var(--cinza);
-    border: 1px solid #edf0f3;
-    border-radius: 6px;
-    transition: transform .35s, background .35s, box-shadow .35s;
-}
-
-.segmento.ativo:hover {
-    transform: translateY(-7px);
-    background: #fff;
-    box-shadow: 0 16px 40px rgba(20,45,82,.09);
-}
-
-.segmento-icone {
-    font-size: 37px;
-    color: var(--azul);
-    margin: 10px 0 35px;
-}
-
-.segmento h3 {
-    font-size: clamp(15px,1.4vw,20px);
-    font-weight: 700;
-    letter-spacing: -.5px;
-    margin-bottom: 12px;
-}
-
-.segmento p {
-    font-size: 12px;
-    line-height: 1.7;
-    margin-bottom: 24px;
-}
-
-.segmento-rodape {
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid #dce1e7;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 5px;
-    font-size: 10px;
-    font-weight: 600;
-    color: #7b828b;
-}
-
-.segmento.ativo .segmento-rodape {
-    color: var(--vermelho);
-}
-
-.segmento-rodape i {
-    font-size: 15px;
-}
-
-.novidade {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    font-size: 8px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: var(--vermelho);
-}
-
-/* SOBRE A EMPRESA */
-
-.sobre {
-    padding: 115px 0;
-    background: var(--cinza);
-}
-
-.sobre-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8%;
-    align-items: center;
-}
-
-.sobre h2 {
-    margin-bottom: 28px;
-}
-
-.sobre p {
-    margin-bottom: 18px;
-}
-
-.frase-destaque {
-    margin-top: 28px;
-    border-left: 3px solid var(--vermelho);
-    padding-left: 22px;
-    font-size: 15px;
-    font-weight: 600;
-    line-height: 1.8;
-}
-
-.video-placeholder {
-    position: relative;
-    aspect-ratio: 16/11;
-    background: linear-gradient(145deg,#e5e8ed,#d5dae2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    text-align: center;
-    padding: 30px;
-    border-radius: 4px;
-}
-
-.video-placeholder i {
-    font-size: 40px;
-    color: #8b97a8;
-}
-
-.video-placeholder span {
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.video-placeholder small {
-    font-size: 11px;
-    color: #687383;
-}
-
-.legenda {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 15px;
-    font-size: 10px;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
-    color: #79818d;
-}
-
-/* HISTÓRIA */
-
-.historia {
-    padding: 110px 0;
-    background: white;
-}
-
-.timeline {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0,1fr));
-    gap: 25px;
-    position: relative;
-    margin-top: 65px;
-}
-
-.timeline::before {
-    content: '';
-    position: absolute;
-    height: 1px;
-    background: #d8dfe8;
-    left: 10%;
-    right: 10%;
-    top: 33px;
-}
-
-.timeline-item {
-    position: relative;
-    text-align: center;
-}
-
-.timeline-icone {
-    width: 68px;
-    height: 68px;
-    border: 1px solid #dce2e9;
-    border-radius: 50%;
-    background: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 28px;
-    color: var(--vermelho);
-    font-size: 23px;
-    position: relative;
-    z-index: 1;
-}
-
-.timeline-item:last-child .timeline-icone {
-    background: var(--azul);
-    border-color: var(--azul);
-    color: white;
-}
-
-.timeline-item h3 {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .8px;
-    margin-bottom: 12px;
-}
-
-.timeline-item p {
-    font-size: 12px;
-    line-height: 1.8;
-}
-
-/* ESTRUTURA INDUSTRIAL */
-
-.diferenciais {
-    padding: 110px 0;
-    background: var(--cinza);
-}
-
-.diferenciais-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0,1fr));
-    gap: 35px;
-}
-
-.diferencial-imagem {
-    aspect-ratio: 4/3;
-    background: linear-gradient(145deg,#e5e8ed,#d5dae2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    border-radius: 4px;
-}
-
-.diferencial-imagem i {
-    font-size: 36px;
-    color: #8b97a8;
-}
-
-.diferencial-imagem span {
-    color: #687383;
-    font-size: 11px;
-}
-
-.diferencial-texto {
-    padding: 28px 0 0;
-}
-
-.diferencial-numero {
-    display: block;
-    font-size: 11px;
-    color: var(--vermelho);
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
-}
-
-.diferencial h3 {
-    font-size: 21px;
-    letter-spacing: -.6px;
-    line-height: 1.4;
-    margin-bottom: 14px;
-}
-
-.diferencial p {
-    font-size: 13px;
-}
-
-/* COMPROMISSO */
-
-.manifesto {
-    background: white;
-    padding: 100px 0;
-    text-align: center;
-}
-
-.manifesto-conteudo {
-    max-width: 850px;
-    margin: auto;
-}
-
-.manifesto h2 {
-    margin-bottom: 24px;
-}
-
-.manifesto p {
-    font-size: 17px;
-    line-height: 1.9;
-}
-
-.linha-vermelha {
-    width: 45px;
-    height: 3px;
-    background: var(--vermelho);
-    margin: 35px auto 0;
-}
-
-/* PRESENÇA NACIONAL */
-
-.presenca {
-    padding: 75px 0 90px;
-    background: white;
-}
-
-.presenca-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    align-items: center;
-    gap: 8%;
-    padding: 65px;
-    border-top: 1px solid #e3e6eb;
-    border-bottom: 1px solid #e3e6eb;
-}
-
-.presenca h2 {
-    margin-bottom: 22px;
-}
-
-.presenca-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.presenca-visual i {
-    font-size: 100px;
-    color: #d8dfe8;
-}
-
-.presenca-visual span {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-/* ENCERRAMENTO COMERCIAL */
-
-.contato {
-    position: relative;
-    background: var(--azul);
-    color: white;
-    padding: 110px 20px;
-    text-align: center;
-    overflow: hidden;
-}
-
-.contato::before,
-.contato::after {
-    content: '';
-    position: absolute;
-    width: 550px;
-    height: 550px;
-    border: 1px solid rgba(255,255,255,.06);
-    transform: rotate(45deg);
-    pointer-events: none;
-}
-
-.contato::before {
-    left: -350px;
-    top: -300px;
-}
-
-.contato::after {
-    right: -350px;
-    bottom: -300px;
-}
-
-.contato-conteudo {
-    position: relative;
-    z-index: 1;
-    max-width: 850px;
-    margin: auto;
-}
-
-.contato .sobretitulo {
-    color: #e3e8ef;
-    font-size: 10px;
-}
-
-.contato h2 {
-    color: white;
-    font-size: clamp(32px,4vw,56px);
-    margin-bottom: 22px;
-}
-
-.contato p {
-    color: #d9e1ed;
-    max-width: 680px;
-    margin: 0 auto 35px;
-}
-
-.botao-contato {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 22px;
-    background: var(--vermelho);
-    color: white;
-    padding: 18px 30px;
-    border-radius: 5px;
-    font-size: 13px;
-    font-weight: 600;
-    transition: background .3s, transform .3s;
-}
-
-.botao-contato:hover {
-    background: #bd0c16;
-    transform: translateY(-3px);
-}
-
-/* RODAPÉ */
-
-footer {
-    background: var(--azul-escuro);
-    color: white;
-    padding: 65px 0 25px;
-}
-
-.footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 40px;
-    padding-bottom: 45px;
-}
-
-.footer-logo {
-    width: 190px;
-    filter: brightness(0) invert(1);
-    margin-bottom: 20px;
-}
-
-footer p {
-    color: #aab6c8;
-    font-size: 12px;
-}
-
-footer h3 {
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 22px;
-}
-
-.footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
-
-.footer-links a,
-.footer-links span {
-    font-size: 12px;
-    color: #aab6c8;
-}
-
-.footer-links a:hover {
-    color: white;
-}
-
-.footer-social {
-    display: flex;
-    gap: 12px;
-}
-
-.footer-social a {
-    width: 38px;
-    height: 38px;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    transition: background .25s;
-}
-
-.footer-social a:hover {
-    background: var(--vermelho);
-    border-color: var(--vermelho);
-}
-
-.footer-final {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    border-top: 1px solid rgba(255,255,255,.12);
-    padding-top: 25px;
-}
-
-.footer-final span,
-.footer-final a {
-    font-size: 10px;
-    color: #aab6c8;
-}
-
-/* WHATSAPP */
-
-.whatsapp {
-    position: fixed;
-    right: 28px;
-    bottom: 28px;
-    width: 62px;
-    height: 62px;
-    border-radius: 50%;
-    background: #25d366;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 33px;
-    z-index: 999;
-    box-shadow: 0 5px 20px rgba(0,0,0,.17);
-    transition: transform .25s;
-}
-
-.whatsapp:hover {
-    transform: scale(1.07);
-}
-
-.whatsapp-tooltip {
-    position: absolute;
-    right: 75px;
-    background: white;
-    color: var(--azul);
-    padding: 12px 18px;
-    border-radius: 5px;
-    font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
-    box-shadow: 0 5px 20px rgba(0,0,0,.1);
-    opacity: 0;
-    visibility: hidden;
-    transition: .25s;
-}
-
-.whatsapp:hover .whatsapp-tooltip {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* ANIMAÇÕES DISCRETAS */
-
-.js .reveal {
-    opacity: 0;
-    transform: translateY(18px);
-    transition: opacity .75s ease, transform .75s ease;
-}
-
-.js .reveal.visivel {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible {
-    outline: 2px solid #ec9a37;
-    outline-offset: 4px;
-}
-
-/* RESPONSIVIDADE */
-
-@media(max-width: 1100px) {
-    .container {
-        width: 90%;
-    }
-
-    .segmentos-grid {
-        gap: 12px;
-    }
-
-    .segmento {
-        padding: 25px 16px 18px;
-    }
-
-    .sobre-grid {
-        gap: 5%;
-    }
-
-    .presenca-grid {
-        padding: 40px;
-    }
-}
-
-@media(max-width: 768px) {
-    .topbar {
-        padding: 10px 4%;
-        gap: 10px;
-    }
-
-    .top-links {
-        gap: 14px;
-    }
-
-    .top-links a {
-        font-size: 10px;
-    }
-
-    .top-links i {
-        font-size: 16px;
-    }
-
-    .top-links .site-oficial {
-        display: none;
-    }
-
-    .busca {
-        padding: 6px 9px;
-    }
-
-    .busca input {
-        width: 70px;
-        font-size: 10px;
-    }
-
-    .banner {
-        height: 75vw;
-        min-height: 320px;
-    }
-
-    .banner-logo {
-        width: 32%;
-        top: 3%;
-    }
-
-    h2 {
-        letter-spacing: -.9px;
-    }
-
-    .segmentos {
-        padding: 15px 0 65px;
-    }
-
-    .cabecalho-secao {
-        margin-bottom: 32px;
-    }
-
-    .segmentos-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-        gap: 12px;
-    }
-
-    .segmento {
-        min-height: 230px;
-        padding: 22px 18px 18px;
-    }
-
-    .segmento-icone {
-        font-size: 30px;
-        margin: 5px 0 22px;
-    }
-
-    .segmento:last-child {
-        grid-column: 1/-1;
-        min-height: 200px;
-    }
-
-    .sobre,
-    .historia,
-    .diferenciais,
-    .manifesto {
-        padding: 65px 0;
-    }
-
-    .sobre-grid,
-    .presenca-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .timeline {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        margin-top: 40px;
-    }
-
-    .timeline::before {
-        top: 30px;
-        bottom: 30px;
-        left: 28px;
-        right: auto;
-        width: 1px;
-        height: auto;
-    }
-
-    .timeline-item {
-        display: grid;
-        grid-template-columns: 56px 1fr;
-        column-gap: 20px;
-        text-align: left;
-    }
-
-    .timeline-icone {
-        width: 56px;
-        height: 56px;
-        font-size: 20px;
-        margin: 0;
-        grid-row: span 2;
-    }
-
-    .timeline-item h3 {
-        margin-top: 5px;
-        margin-bottom: 8px;
-    }
-
-    .diferenciais-grid {
-        grid-template-columns: 1fr;
-        gap: 45px;
-    }
-
-    .diferencial-texto {
-        padding-top: 20px;
-    }
-
-    .manifesto p {
-        font-size: 15px;
-    }
-
-    .presenca {
-        padding: 0 0 65px;
-    }
-
-    .presenca-grid {
-        padding: 40px 10px;
-    }
-
-    .presenca-visual i {
-        font-size: 75px;
-    }
-
-    .contato {
-        padding: 75px 22px;
-    }
-
-    .footer-grid {
-        grid-template-columns: repeat(2,minmax(0,1fr));
-        gap: 35px 20px;
-    }
-
-    .footer-logo {
-        width: 150px;
-    }
-
-    .footer-final {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .whatsapp {
-        width: 54px;
-        height: 54px;
-        font-size: 29px;
-        bottom: 18px;
-        right: 18px;
-    }
-
-    .whatsapp-tooltip {
-        display: none;
-    }
-}
-
-@media(prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-    }
-
-    .js .reveal {
-        opacity: 1;
-        transform: none;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Gondopar | Soluções e mobiliários especiais</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        :root {
+            --vermelho: #df101b;
+            --azul: #142d52;
+            --azul-escuro: #0c1c35;
+            --cinza: #f5f6f8;
+            --texto: #555b64;
+            --branco: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 30px;
+        }
+
+        body {
+            font-family: 'Montserrat', Arial, sans-serif;
+            color: var(--azul);
+            background: #fff;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button, input {
+            font-family: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        section {
+            scroll-margin-top: 30px;
+        }
+
+        .sobretitulo {
+            display: block;
+            color: var(--vermelho);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2.8px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        h2 {
+            font-size: clamp(28px, 3.1vw, 46px);
+            font-weight: 700;
+            letter-spacing: -1.6px;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--texto);
+        }
+
+        .cabecalho-secao {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 55px;
+        }
+
+        .cabecalho-secao p {
+            margin-top: 18px;
+        }
+
+        /* Barra superior e pesquisa */
+
+        .topbar {
+            background: var(--vermelho);
+            min-height: 44px;
+            padding: 8px 2.5%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            color: white;
+        }
+
+        .busca {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255,255,255,.55);
+            border-radius: 4px;
+            padding: 7px 12px;
+        }
+
+        .busca input {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            width: 150px;
+            font-size: 12px;
+        }
+
+        .busca input::placeholder {
+            color: rgba(255,255,255,.85);
+        }
+
+        .busca button {
+            border: none;
+            background: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .resultados-busca {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: calc(100% + 10px);
+            width: 260px;
+            background: white;
+            color: var(--azul);
+            box-shadow: 0 10px 30px rgba(0,0,0,.12);
+            border-radius: 6px;
+            z-index: 100;
+            overflow: hidden;
+        }
+
+        .resultados-busca a,
+        .resultados-busca span {
+            display: block;
+            padding: 14px 18px;
+            font-size: 13px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .resultados-busca a:hover {
+            background: var(--cinza);
+        }
+
+        /* Banner */
+
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 62vw;
+            max-height: 1100px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .banner-imagem {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .banner-degrade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,.30) 0%,
+                rgba(255,255,255,.25) 35%,
+                rgba(255,255,255,.35) 60%,
+                rgba(255,255,255,.85) 88%,
+                #ffffff 100%
+            );
+        }
+
+        .banner-logo {
+            position: absolute;
+            z-index: 2;
+            top: 3%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 25%;
+            max-width: 480px;
+        }
+
+        /* Segmentos */
+
+        .segmentos {
+            padding: 10px 0 110px;
+            background: white;
+        }
+
+        .segmentos-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0,1fr));
+            gap: 20px;
+        }
+
+        .segmento {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 280px;
+            padding: 34px 24px 24px;
+            background: var(--cinza);
+            border: 1px solid #edf0f3;
+            border-radius: 6px;
+            transition: transform .35s, background .35s, box-shadow .35s;
+        }
+
+        .segmento.ativo:hover {
+            transform: translateY(-7px);
+            background: #fff;
+            box-shadow: 0 16px 40px rgba(20,45,82,.09);
+        }
+
+        .segmento-icone {
+            font-size: 37px;
+            color: var(--azul);
+            margin: 10px 0 35px;
+        }
+
+        .segmento h3 {
+            font-size: clamp(15px,1.4vw,20px);
+            font-weight: 700;
+            letter-spacing: -.5px;
+            margin-bottom: 12px;
+        }
+
+        .segmento p {
+            font-size: 12px;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .segmento-rodape {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid #dce1e7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 5px;
+            font-size: 10px;
+            font-weight: 600;
+            color: #7b828b;
+        }
+
+        .segmento.ativo .segmento-rodape {
+            color: var(--vermelho);
+        }
+
+        .segmento-rodape i {
+            font-size: 15px;
+        }
+
+        .novidade {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--vermelho);
+        }
+
+        /* Sobre a empresa */
+
+        .sobre {
+            padding: 115px 0;
+            background: var(--cinza);
+        }
+
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8%;
+            align-items: center;
+        }
+
+        .sobre h2 {
+            margin-bottom: 28px;
+        }
+
+        .sobre p {
+            margin-bottom: 18px;
+        }
+
+        .frase-destaque {
+            margin-top: 28px;
+            border-left: 3px solid var(--vermelho);
+            padding-left: 22px;
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.8;
+        }
+
+        .video-placeholder {
+            position: relative;
+            aspect-ratio: 16/11;
+            background: linear-gradient(145deg,#e5e8ed,#d5dae2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            text-align: center;
+            padding: 30px;
+            border-radius: 4px;
+        }
+
+        .video-placeholder i {
+            font-size: 40px;
+            color: #8b97a8;
+        }
+
+        .video-placeholder span {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .video-placeholder small {
+            font-size: 11px;
+            color: #687383;
+        }
+
+        .legenda {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            font-size: 10px;
+            letter-spacing: 1.3px;
+            text-transform: uppercase;
+            color: #79818d;
+        }
+
+        /* História */
+
+        .historia {
+            padding: 110px 0;
+            background: white;
+        }
+
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0,1fr));
+            gap: 25px;
+            position: relative;
+            margin-top: 65px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            height: 1px;
+            background: #d8dfe8;
+            left: 10%;
+            right: 10%;
+            top: 33px;
+        }
+
+        .timeline-item {
+            position: relative;
+            text-align: center;
+        }
+
+        .timeline-icone {
+            width: 68px;
+            height: 68px;
+            border: 1px solid #dce2e9;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 28px;
+            color: var(--vermelho);
+            font-size: 23px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-item:last-child .timeline-icone {
+            background: var(--azul);
+            border-color: var(--azul);
+            color: white;
+        }
+
+        .timeline-item h3 {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-item p {
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* Estrutura industrial */
+
+        .diferenciais {
+            padding: 110px 0;
+            background: var(--cinza);
+        }
+
+        .diferenciais-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 35px;
+        }
+
+        .diferencial-imagem {
+            aspect-ratio: 4/3;
+            background: linear-gradient(145deg,#e5e8ed,#d5dae2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            border-radius: 4px;
+        }
+
+        .diferencial-imagem i {
+            font-size: 36px;
+            color: #8b97a8;
+        }
+
+        .diferencial-imagem span {
+            color: #687383;
+            font-size: 11px;
+        }
+
+        .diferencial-texto {
+            padding: 28px 0 0;
+        }
+
+        .diferencial-numero {
+            display: block;
+            font-size: 11px;
+            color: var(--vermelho);
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .diferencial h3 {
+            font-size: 21px;
+            letter-spacing: -.6px;
+            line-height: 1.4;
+            margin-bottom: 14px;
+        }
+
+        .diferencial p {
+            font-size: 13px;
+        }
+
+        /* Compromisso */
+
+        .manifesto {
+            background: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .manifesto-conteudo {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .manifesto h2 {
+            margin-bottom: 24px;
+        }
+
+        .manifesto p {
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+        .linha-vermelha {
+            width: 45px;
+            height: 3px;
+            background: var(--vermelho);
+            margin: 35px auto 0;
+        }
+
+        /* Presença nacional */
+
+        .presenca {
+            padding: 75px 0 90px;
+            background: white;
+        }
+
+        .presenca-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+            gap: 8%;
+            padding: 65px;
+            border-top: 1px solid #e3e6eb;
+            border-bottom: 1px solid #e3e6eb;
+        }
+
+        .presenca h2 {
+            margin-bottom: 22px;
+        }
+
+        .presenca-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .presenca-visual i {
+            font-size: 100px;
+            color: #d8dfe8;
+        }
+
+        .presenca-visual span {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Contato */
+
+        .contato {
+            position: relative;
+            background: var(--azul);
+            color: white;
+            padding: 110px 20px;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .contato::before,
+        .contato::after {
+            content: '';
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border: 1px solid rgba(255,255,255,.06);
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+
+        .contato::before {
+            left: -350px;
+            top: -300px;
+        }
+
+        .contato::after {
+            right: -350px;
+            bottom: -300px;
+        }
+
+        .contato-conteudo {
+            position: relative;
+            z-index: 1;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .contato .sobretitulo {
+            color: #e3e8ef;
+            font-size: 10px;
+        }
+
+        .contato h2 {
+            color: white;
+            font-size: clamp(32px,4vw,56px);
+            margin-bottom: 22px;
+        }
+
+        .contato p {
+            color: #d9e1ed;
+            max-width: 680px;
+            margin: 0 auto 35px;
+        }
+
+        .botao-contato {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            background: var(--vermelho);
+            color: white;
+            padding: 18px 30px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background .3s, transform .3s;
+        }
+
+        .botao-contato:hover {
+            background: #bd0c16;
+            transform: translateY(-3px);
+        }
+
+        /* Rodapé */
+
+        footer {
+            background: var(--azul-escuro);
+            color: white;
+            padding: 65px 0 25px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 45px;
+        }
+
+        .footer-logo {
+            width: 190px;
+            filter: brightness(0) invert(1);
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            color: #aab6c8;
+            font-size: 12px;
+        }
+
+        footer h3 {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 22px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .footer-links a,
+        .footer-links span {
+            font-size: 12px;
+            color: #aab6c8;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: background .25s;
+        }
+
+        .footer-social a:hover {
+            background: var(--vermelho);
+            border-color: var(--vermelho);
+        }
+
+        .footer-final {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding-top: 25px;
+        }
+
+        .footer-final span,
+        .footer-final a {
+            font-size: 10px;
+            color: #aab6c8;
+        }
+
+        /* WhatsApp */
+
+        .whatsapp {
+            position: fixed;
+            right: 28px;
+            bottom: 28px;
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: #25d366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 33px;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(0,0,0,.17);
+            transition: transform .25s;
+        }
+
+        .whatsapp:hover {
+            transform: scale(1.07);
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 75px;
+            background: white;
+            color: var(--azul);
+            padding: 12px 18px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            box-shadow: 0 5px 20px rgba(0,0,0,.1);
+            opacity: 0;
+            visibility: hidden;
+            transition: .25s;
+        }
+
+        .whatsapp:hover .whatsapp-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Animações e foco */
+
+        .js .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .75s ease, transform .75s ease;
+        }
+
+        .js .reveal.visivel {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 2px solid #ec9a37;
+            outline-offset: 4px;
+        }
+
+        /* Responsividade */
+
+        @media (max-width: 1100px) {
+            .container { width: 90%; }
+            .segmentos-grid { gap: 12px; }
+            .segmento { padding: 25px 16px 18px; }
+            .sobre-grid { gap: 5%; }
+            .presenca-grid { padding: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .topbar { padding: 10px 4%; }
+            .busca { padding: 6px 9px; }
+
+            .busca input {
+                width: 70px;
+                font-size: 10px;
+            }
+
+            .banner {
+                height: 75vw;
+                min-height: 320px;
+            }
+
+            .banner-logo {
+                width: 32%;
+                top: 3%;
+            }
+
+            h2 { letter-spacing: -.9px; }
+            .segmentos { padding: 15px 0 65px; }
+            .cabecalho-secao { margin-bottom: 32px; }
+
+            .segmentos-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 12px;
+            }
+
+            .segmento {
+                min-height: 230px;
+                padding: 22px 18px 18px;
+            }
+
+            .segmento-icone {
+                font-size: 30px;
+                margin: 5px 0 22px;
+            }
+
+            .segmento:last-child {
+                grid-column: 1/-1;
+                min-height: 200px;
+            }
+
+            .sobre,
+            .historia,
+            .diferenciais,
+            .manifesto {
+                padding: 65px 0;
+            }
+
+            .sobre-grid,
+            .presenca-grid {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .timeline {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin-top: 40px;
+            }
+
+            .timeline::before {
+                top: 30px;
+                bottom: 30px;
+                left: 28px;
+                right: auto;
+                width: 1px;
+                height: auto;
+            }
+
+            .timeline-item {
+                display: grid;
+                grid-template-columns: 56px 1fr;
+                column-gap: 20px;
+                text-align: left;
+            }
+
+            .timeline-icone {
+                width: 56px;
+                height: 56px;
+                font-size: 20px;
+                margin: 0;
+                grid-row: span 2;
+            }
+
+            .timeline-item h3 {
+                margin-top: 5px;
+                margin-bottom: 8px;
+            }
+
+            .diferenciais-grid {
+                grid-template-columns: 1fr;
+                gap: 45px;
+            }
+
+            .diferencial-texto { padding-top: 20px; }
+            .manifesto p { font-size: 15px; }
+            .presenca { padding: 0 0 65px; }
+            .presenca-grid { padding: 40px 10px; }
+            .presenca-visual i { font-size: 75px; }
+            .contato { padding: 75px 22px; }
+
+            .footer-grid {
+                grid-template-columns: repeat(2,minmax(0,1fr));
+                gap: 35px 20px;
+            }
+
+            .footer-logo { width: 150px; }
+
+            .footer-final {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .whatsapp {
+                width: 54px;
+                height: 54px;
+                font-size: 29px;
+                bottom: 18px;
+                right: 18px;
+            }
+
+            .whatsapp-tooltip { display: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+
+            *, *::before, *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+
+            .js .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
+    <header class="topbar" id="inicio">
+        <form class="busca" id="formBusca" role="search">
+            <input type="search"
+                   id="campoBusca"
+                   placeholder="Pesquisar"
+                   aria-label="Pesquisar no site"
+                   autocomplete="off">
 
-<!-- BARRA SUPERIOR -->
+            <button type="submit" aria-label="Buscar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
 
-<header class="topbar" id="inicio">
-    <div class="top-links">
-        <a href="https://www.linkedin.com/company/gondopar-g%C3%B4ndolas-e-mobili%C3%A1rios-especiais/"
-           target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-linkedin"></i>
-            Gondopar
-        </a>
+            <div class="resultados-busca" id="resultadosBusca" aria-live="polite"></div>
+        </form>
+    </header>
 
-        <a href="https://www.instagram.com/gondopar/"
-           target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-instagram"></i>
-            Gondopar
-        </a>
+    <main>
+        <section class="banner" aria-label="Apresentação Gondopar">
+            <img class="banner-imagem"
+                 src="imagens/Banner%20inicial%20site.png"
+                 alt="Ambientação de mobiliários comerciais Gondopar">
 
-        <a class="site-oficial"
-           href="https://www.gondopar.com.br/"
-           target="_blank" rel="noopener noreferrer">
-            <i class="fa-solid fa-globe"></i>
-            Site oficial
-        </a>
-    </div>
+            <div class="banner-degrade"></div>
 
-    <form class="busca" id="formBusca" role="search">
-        <input type="search"
-               id="campoBusca"
-               placeholder="Pesquisar"
-               aria-label="Pesquisar no site"
-               autocomplete="off">
+            <img class="banner-logo"
+                 src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
+                 alt="Gondopar">
+        </section>
 
-        <button type="submit" aria-label="Buscar">
-            <i class="fa-solid fa-magnifying-glass"></i>
-        </button>
+        <section class="segmentos" id="segmentos">
+            <div class="container">
+                <div class="cabecalho-secao reveal">
+                    <span class="sobretitulo">Nossas soluções</span>
+                    <h2>Escolha seu segmento</h2>
+                    <p>Diferentes mercados, soluções desenvolvidas para cada tipo de negócio.</p>
+                </div>
 
-        <div class="resultados-busca"
-             id="resultadosBusca"
-             aria-live="polite"></div>
-    </form>
-</header>
+                <div class="segmentos-grid reveal">
+                    <a class="segmento ativo" href="https://mkt-gond.github.io/FLEXPRO/index.html">
+                        <i class="fa-solid fa-pills segmento-icone"></i>
+                        <h3>Farmácia</h3>
+                        <p>Mobiliários e soluções especializadas para o varejo farmacêutico.</p>
+                        <div class="segmento-rodape">
+                            Conheça as soluções
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </div>
+                    </a>
 
-<main>
+                    <article class="segmento">
+                        <i class="fa-solid fa-cart-shopping segmento-icone"></i>
+                        <h3>Mercado</h3>
+                        <p>Soluções para organização e exposição no varejo alimentar.</p>
+                        <div class="segmento-rodape">
+                            Em breve
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </article>
 
-    <!-- BANNER -->
+                    <article class="segmento">
+                        <i class="fa-solid fa-hammer segmento-icone"></i>
+                        <h3>Home Center</h3>
+                        <p>Estruturas funcionais para diferentes categorias de produtos.</p>
+                        <div class="segmento-rodape">
+                            Em breve
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </article>
 
-    <section class="banner" aria-label="Apresentação Gondopar">
-        <img class="banner-imagem"
-             src="imagens/Banner%20inicial%20site.png"
-             alt="Ambientação de mobiliários comerciais Gondopar">
+                    <article class="segmento">
+                        <i class="fa-solid fa-store segmento-icone"></i>
+                        <h3>Variedades</h3>
+                        <p>Versatilidade para diferentes formatos de comércio.</p>
+                        <div class="segmento-rodape">
+                            Em breve
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </article>
 
-        <div class="banner-degrade"></div>
-
-        <img class="banner-logo"
-             src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
-             alt="Gondopar">
-    </section>
-
-    <!-- SEGMENTOS -->
-
-    <section class="segmentos" id="segmentos">
-        <div class="container">
-            <div class="cabecalho-secao reveal">
-                <span class="sobretitulo">Nossas soluções</span>
-                <h2>Escolha seu segmento</h2>
-                <p>
-                    Diferentes mercados, soluções desenvolvidas
-                    para cada tipo de negócio.
-                </p>
+                    <article class="segmento">
+                        <span class="novidade">NOVIDADE</span>
+                        <i class="fa-solid fa-barcode segmento-icone"></i>
+                        <h3>Self Checkout</h3>
+                        <p>Soluções que acompanham a evolução da experiência de compra.</p>
+                        <div class="segmento-rodape">
+                            Em breve
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                    </article>
+                </div>
             </div>
+        </section>
 
-            <div class="segmentos-grid reveal">
-                <a class="segmento ativo"
-                   href="https://mkt-gond.github.io/FLEXPRO/index.html">
-                    <i class="fa-solid fa-pills segmento-icone"></i>
-                    <h3>Farmácia</h3>
+        <section class="sobre" id="sobre">
+            <div class="container sobre-grid">
+                <div class="reveal">
+                    <span class="sobretitulo">Sobre a Gondopar</span>
+                    <h2>Uma indústria que transforma espaços.</h2>
+
                     <p>
-                        Mobiliários e soluções especializadas
-                        para o varejo farmacêutico.
+                        A Gondopar é uma indústria especializada no desenvolvimento e na
+                        fabricação de gôndolas e mobiliários comerciais especiais, atendendo
+                        projetos em todo o território nacional.
                     </p>
-                    <div class="segmento-rodape">
-                        Conheça as soluções
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
+                    <p>
+                        Com estrutura fabril própria, tecnologia de produção e uma equipe
+                        especializada, desenvolvemos soluções que unem durabilidade,
+                        funcionalidade e design.
+                    </p>
+
+                    <p>
+                        Nosso compromisso é compreender as necessidades de cada mercado e
+                        transformar projetos em ambientes comerciais eficientes e preparados
+                        para evoluir.
+                    </p>
+
+                    <div class="frase-destaque">
+                        Entendemos o seu negócio e transformamos necessidades em soluções
+                        que geram valor.
                     </div>
+                </div>
+
+                <div class="reveal">
+                    <div class="video-placeholder">
+                        <i class="fa-solid fa-film"></i>
+                        <span>Vídeo institucional</span>
+                        <small>Espaço reservado para conteúdo audiovisual</small>
+                    </div>
+
+                    <div class="legenda">
+                        <span>Conheça a Gondopar</span>
+                        <span>Institucional</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="historia" id="historia">
+            <div class="container">
+                <div class="cabecalho-secao reveal">
+                    <span class="sobretitulo">Nossa trajetória</span>
+                    <h2>Uma história de evolução.</h2>
+                    <p>Uma trajetória construída com trabalho, conhecimento e compromisso com nossos clientes.</p>
+                </div>
+
+                <div class="timeline reveal">
+                    <article class="timeline-item">
+                        <div class="timeline-icone"><i class="fa-solid fa-flag"></i></div>
+                        <h3>Fundação</h3>
+                        <p>Início de uma trajetória movida por propósito e trabalho.</p>
+                    </article>
+
+                    <article class="timeline-item">
+                        <div class="timeline-icone"><i class="fa-solid fa-industry"></i></div>
+                        <h3>Expansão</h3>
+                        <p>Investimento em estrutura e tecnologia para ampliar nossa capacidade produtiva.</p>
+                    </article>
+
+                    <article class="timeline-item">
+                        <div class="timeline-icone"><i class="fa-solid fa-globe"></i></div>
+                        <h3>Novos mercados</h3>
+                        <p>Ampliação da nossa atuação e conquista de clientes em diferentes segmentos.</p>
+                    </article>
+
+                    <article class="timeline-item">
+                        <div class="timeline-icone"><i class="fa-regular fa-lightbulb"></i></div>
+                        <h3>Inovação</h3>
+                        <p>Desenvolvimento de novas soluções e projetos personalizados.</p>
+                    </article>
+
+                    <article class="timeline-item">
+                        <div class="timeline-icone"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <h3>Hoje</h3>
+                        <p>Uma empresa sólida, comprometida com qualidade, confiança e evolução.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="diferenciais" id="estrutura">
+            <div class="container">
+                <div class="cabecalho-secao reveal">
+                    <span class="sobretitulo">Nossa essência</span>
+                    <h2>Tecnologia, processos e pessoas.</h2>
+                    <p>O conhecimento e a dedicação que estão por trás de cada solução Gondopar.</p>
+                </div>
+
+                <div class="diferenciais-grid">
+                    <article class="diferencial reveal">
+                        <div class="diferencial-imagem">
+                            <i class="fa-solid fa-industry"></i>
+                            <span>Foto da estrutura fabril</span>
+                        </div>
+
+                        <div class="diferencial-texto">
+                            <span class="diferencial-numero">01</span>
+                            <h3>Estrutura e tecnologia</h3>
+                            <p>
+                                Com estrutura fabril própria e equipamentos modernos,
+                                buscamos eficiência, precisão e alto padrão de acabamento
+                                em nossos produtos.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="diferencial reveal">
+                        <div class="diferencial-imagem">
+                            <i class="fa-solid fa-people-group"></i>
+                            <span>Foto da equipe</span>
+                        </div>
+
+                        <div class="diferencial-texto">
+                            <span class="diferencial-numero">02</span>
+                            <h3>Pessoas que fazem a diferença</h3>
+                            <p>
+                                Nossa equipe é parte fundamental da Gondopar. Profissionais
+                                que compartilham conhecimento, experiência e dedicação em
+                                cada etapa do processo.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="diferencial reveal">
+                        <div class="diferencial-imagem">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                            <span>Foto de projetos e engenharia</span>
+                        </div>
+
+                        <div class="diferencial-texto">
+                            <span class="diferencial-numero">03</span>
+                            <h3>Projetos e engenharia</h3>
+                            <p>
+                                Trabalhamos lado a lado com cada cliente para desenvolver
+                                soluções que unem funcionalidade, estética e viabilidade técnica.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="manifesto" id="compromisso">
+            <div class="container manifesto-conteudo reveal">
+                <span class="sobretitulo">Nosso compromisso</span>
+                <h2>Da ideia à solução.</h2>
+                <p>
+                    Integramos funcionalidade, design e durabilidade para desenvolver
+                    mobiliários que se adaptam às necessidades de cada espaço e contribuem
+                    para uma melhor experiência de compra.
+                </p>
+                <div class="linha-vermelha"></div>
+            </div>
+        </section>
+
+        <section class="presenca" id="presenca">
+            <div class="container">
+                <div class="presenca-grid reveal">
+                    <div>
+                        <span class="sobretitulo">Presença nacional</span>
+                        <h2>Conectando negócios em todo o Brasil.</h2>
+                        <p>
+                            Desenvolvemos soluções para diferentes mercados, respeitando
+                            as particularidades de cada projeto e acompanhando a evolução
+                            do varejo brasileiro.
+                        </p>
+                    </div>
+
+                    <div class="presenca-visual">
+                        <i class="fa-solid fa-earth-americas"></i>
+                        <span>Atuação nacional</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contato" id="contato">
+            <div class="contato-conteudo reveal">
+                <span class="sobretitulo">Vamos transformar seu negócio?</span>
+                <h2>Seu próximo projeto começa aqui.</h2>
+                <p>
+                    Conte com a experiência da Gondopar para desenvolver soluções
+                    personalizadas para o seu espaço comercial.
+                </p>
+
+                <a class="botao-contato"
+                   href="https://wa.me/5541984899144?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Gondopar."
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Solicite um orçamento
+                    <i class="fa-solid fa-arrow-right"></i>
                 </a>
-
-                <article class="segmento">
-                    <i class="fa-solid fa-cart-shopping segmento-icone"></i>
-                    <h3>Mercado</h3>
-                    <p>
-                        Soluções para organização e exposição
-                        no varejo alimentar.
-                    </p>
-                    <div class="segmento-rodape">
-                        Em breve
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </article>
-
-                <article class="segmento">
-                    <i class="fa-solid fa-hammer segmento-icone"></i>
-                    <h3>Home Center</h3>
-                    <p>
-                        Estruturas funcionais para diferentes
-                        categorias de produtos.
-                    </p>
-                    <div class="segmento-rodape">
-                        Em breve
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </article>
-
-                <article class="segmento">
-                    <i class="fa-solid fa-store segmento-icone"></i>
-                    <h3>Variedades</h3>
-                    <p>
-                        Versatilidade para diferentes
-                        formatos de comércio.
-                    </p>
-                    <div class="segmento-rodape">
-                        Em breve
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </article>
-
-                <article class="segmento">
-                    <span class="novidade">NOVIDADE</span>
-                    <i class="fa-solid fa-barcode segmento-icone"></i>
-                    <h3>Self Checkout</h3>
-                    <p>
-                        Soluções que acompanham a evolução
-                        da experiência de compra.
-                    </p>
-                    <div class="segmento-rodape">
-                        Em breve
-                        <i class="fa-solid fa-arrow-right"></i>
-                    </div>
-                </article>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- SOBRE -->
-
-    <section class="sobre" id="sobre">
-        <div class="container sobre-grid">
-            <div class="reveal">
-                <span class="sobretitulo">Sobre a Gondopar</span>
-                <h2>Uma indústria que transforma espaços.</h2>
-
-                <p>
-                    A Gondopar é uma indústria especializada
-                    no desenvolvimento e na fabricação de
-                    gôndolas e mobiliários comerciais especiais,
-                    atendendo projetos em todo o território nacional.
-                </p>
-
-                <p>
-                    Com estrutura fabril própria, tecnologia
-                    de produção e uma equipe especializada,
-                    desenvolvemos soluções que unem durabilidade,
-                    funcionalidade e design.
-                </p>
-
-                <p>
-                    Nosso compromisso é compreender as necessidades
-                    de cada mercado e transformar projetos em
-                    ambientes comerciais eficientes e preparados
-                    para evoluir.
-                </p>
-
-                <div class="frase-destaque">
-                    Entendemos o seu negócio e transformamos
-                    necessidades em soluções que geram valor.
-                </div>
-            </div>
-
-            <div class="reveal">
-                <div class="video-placeholder">
-                    <i class="fa-solid fa-film"></i>
-                    <span>Vídeo institucional</span>
-                    <small>Espaço reservado para conteúdo audiovisual</small>
-                </div>
-
-                <div class="legenda">
-                    <span>Conheça a Gondopar</span>
-                    <span>Institucional</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- NOSSA TRAJETÓRIA -->
-
-    <section class="historia" id="historia">
+    <footer>
         <div class="container">
-            <div class="cabecalho-secao reveal">
-                <span class="sobretitulo">Nossa trajetória</span>
-                <h2>Uma história de evolução.</h2>
-                <p>
-                    Uma trajetória construída com trabalho,
-                    conhecimento e compromisso com nossos clientes.
-                </p>
-            </div>
-
-            <div class="timeline reveal">
-                <article class="timeline-item">
-                    <div class="timeline-icone">
-                        <i class="fa-solid fa-flag"></i>
-                    </div>
-                    <h3>Fundação</h3>
-                    <p>
-                        Início de uma trajetória movida
-                        por propósito e trabalho.
-                    </p>
-                </article>
-
-                <article class="timeline-item">
-                    <div class="timeline-icone">
-                        <i class="fa-solid fa-industry"></i>
-                    </div>
-                    <h3>Expansão</h3>
-                    <p>
-                        Investimento em estrutura e tecnologia
-                        para ampliar nossa capacidade produtiva.
-                    </p>
-                </article>
-
-                <article class="timeline-item">
-                    <div class="timeline-icone">
-                        <i class="fa-solid fa-globe"></i>
-                    </div>
-                    <h3>Novos mercados</h3>
-                    <p>
-                        Ampliação da nossa atuação e conquista
-                        de clientes em diferentes segmentos.
-                    </p>
-                </article>
-
-                <article class="timeline-item">
-                    <div class="timeline-icone">
-                        <i class="fa-regular fa-lightbulb"></i>
-                    </div>
-                    <h3>Inovação</h3>
-                    <p>
-                        Desenvolvimento de novas soluções
-                        e projetos personalizados.
-                    </p>
-                </article>
-
-                <article class="timeline-item">
-                    <div class="timeline-icone">
-                        <i class="fa-solid fa-arrow-trend-up"></i>
-                    </div>
-                    <h3>Hoje</h3>
-                    <p>
-                        Uma empresa sólida, comprometida
-                        com qualidade, confiança e evolução.
-                    </p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- DIFERENCIAIS -->
-
-    <section class="diferenciais" id="estrutura">
-        <div class="container">
-            <div class="cabecalho-secao reveal">
-                <span class="sobretitulo">Nossa essência</span>
-                <h2>Tecnologia, processos e pessoas.</h2>
-                <p>
-                    O conhecimento e a dedicação que estão
-                    por trás de cada solução Gondopar.
-                </p>
-            </div>
-
-            <div class="diferenciais-grid">
-                <article class="diferencial reveal">
-                    <div class="diferencial-imagem">
-                        <i class="fa-solid fa-industry"></i>
-                        <span>Foto da estrutura fabril</span>
-                    </div>
-
-                    <div class="diferencial-texto">
-                        <span class="diferencial-numero">01</span>
-                        <h3>Estrutura e tecnologia</h3>
-                        <p>
-                            Com estrutura fabril própria e
-                            equipamentos modernos, buscamos
-                            eficiência, precisão e alto padrão
-                            de acabamento em nossos produtos.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="diferencial reveal">
-                    <div class="diferencial-imagem">
-                        <i class="fa-solid fa-people-group"></i>
-                        <span>Foto da equipe</span>
-                    </div>
-
-                    <div class="diferencial-texto">
-                        <span class="diferencial-numero">02</span>
-                        <h3>Pessoas que fazem a diferença</h3>
-                        <p>
-                            Nossa equipe é parte fundamental
-                            da Gondopar. Profissionais que
-                            compartilham conhecimento, experiência
-                            e dedicação em cada etapa do processo.
-                        </p>
-                    </div>
-                </article>
-
-                <article class="diferencial reveal">
-                    <div class="diferencial-imagem">
-                        <i class="fa-solid fa-compass-drafting"></i>
-                        <span>Foto de projetos e engenharia</span>
-                    </div>
-
-                    <div class="diferencial-texto">
-                        <span class="diferencial-numero">03</span>
-                        <h3>Projetos e engenharia</h3>
-                        <p>
-                            Trabalhamos lado a lado com cada
-                            cliente para desenvolver soluções
-                            que unem funcionalidade, estética
-                            e viabilidade técnica.
-                        </p>
-                    </div>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- COMPROMISSO -->
-
-    <section class="manifesto" id="compromisso">
-        <div class="container manifesto-conteudo reveal">
-            <span class="sobretitulo">Nosso compromisso</span>
-            <h2>Da ideia à solução.</h2>
-
-            <p>
-                Integramos funcionalidade, design e durabilidade
-                para desenvolver mobiliários que se adaptam
-                às necessidades de cada espaço e contribuem
-                para uma melhor experiência de compra.
-            </p>
-
-            <div class="linha-vermelha"></div>
-        </div>
-    </section>
-
-    <!-- PRESENÇA NACIONAL -->
-
-    <section class="presenca" id="presenca">
-        <div class="container">
-            <div class="presenca-grid reveal">
+            <div class="footer-grid">
                 <div>
-                    <span class="sobretitulo">Presença nacional</span>
-                    <h2>Conectando negócios em todo o Brasil.</h2>
-                    <p>
-                        Desenvolvemos soluções para diferentes
-                        mercados, respeitando as particularidades
-                        de cada projeto e acompanhando a evolução
-                        do varejo brasileiro.
-                    </p>
+                    <a href="#inicio">
+                        <img class="footer-logo"
+                             src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
+                             alt="Gondopar">
+                    </a>
                 </div>
 
-                <div class="presenca-visual">
-                    <i class="fa-solid fa-earth-americas"></i>
-                    <span>Atuação nacional</span>
+                <div>
+                    <h3>Institucional</h3>
+                    <div class="footer-links">
+                        <a href="#sobre">Sobre nós</a>
+                        <a href="#historia">Nossa trajetória</a>
+                        <a href="#estrutura">Nossa estrutura</a>
+                        <a href="#presenca">Presença nacional</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Segmentos</h3>
+                    <div class="footer-links">
+                        <a href="https://mkt-gond.github.io/FLEXPRO/index.html">Farmácia</a>
+                        <span>Mercado</span>
+                        <span>Home Center</span>
+                        <span>Variedades</span>
+                        <span>Self Checkout</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h3>Conecte-se</h3>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/gondopar/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Instagram">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/company/gondopar-g%C3%B4ndolas-e-mobili%C3%A1rios-especiais/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://wa.me/5541984899144"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
+
+                    <div class="footer-links" style="margin-top:22px">
+                        <a href="#contato">Fale conosco</a>
+                        <a href="https://www.gondopar.com.br/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Site oficial
+                        </a>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- ENCERRAMENTO COMERCIAL -->
+            <div class="footer-final">
+                <span>© <span id="ano"></span> Gondopar. Todos os direitos reservados.</span>
 
-    <section class="contato" id="contato">
-        <div class="contato-conteudo reveal">
-            <span class="sobretitulo">Vamos transformar seu negócio?</span>
-            <h2>Seu próximo projeto começa aqui.</h2>
-            <p>
-                Conte com a experiência da Gondopar para
-                desenvolver soluções personalizadas
-                para o seu espaço comercial.
-            </p>
-
-            <a class="botao-contato"
-               href="https://wa.me/5541984899144?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Gondopar."
-               target="_blank"
-               rel="noopener noreferrer">
-                Solicite um orçamento
-                <i class="fa-solid fa-arrow-right"></i>
-            </a>
-        </div>
-    </section>
-
-</main>
-
-<!-- RODAPÉ -->
-
-<footer>
-    <div class="container">
-        <div class="footer-grid">
-            <div>
                 <a href="#inicio">
-                    <img class="footer-logo"
-                         src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
-                         alt="Gondopar">
+                    Voltar ao topo
+                    <i class="fa-solid fa-arrow-up"></i>
                 </a>
             </div>
-
-            <div>
-                <h3>Institucional</h3>
-                <div class="footer-links">
-                    <a href="#sobre">Sobre nós</a>
-                    <a href="#historia">Nossa trajetória</a>
-                    <a href="#estrutura">Nossa estrutura</a>
-                    <a href="#presenca">Presença nacional</a>
-                </div>
-            </div>
-
-            <div>
-                <h3>Segmentos</h3>
-                <div class="footer-links">
-                    <a href="https://mkt-gond.github.io/FLEXPRO/index.html">Farmácia</a>
-                    <span>Mercado</span>
-                    <span>Home Center</span>
-                    <span>Variedades</span>
-                    <span>Self Checkout</span>
-                </div>
-            </div>
-
-            <div>
-                <h3>Conecte-se</h3>
-                <div class="footer-social">
-                    <a href="https://www.instagram.com/gondopar/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="Instagram">
-                        <i class="fa-brands fa-instagram"></i>
-                    </a>
-
-                    <a href="https://www.linkedin.com/company/gondopar-g%C3%B4ndolas-e-mobili%C3%A1rios-especiais/"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-
-                    <a href="https://wa.me/5541984899144"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       aria-label="WhatsApp">
-                        <i class="fa-brands fa-whatsapp"></i>
-                    </a>
-                </div>
-
-                <div class="footer-links" style="margin-top:22px">
-                    <a href="#contato">Fale conosco</a>
-
-                    <a href="https://www.gondopar.com.br/"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                        Site oficial
-                    </a>
-                </div>
-            </div>
         </div>
+    </footer>
 
-        <div class="footer-final">
-            <span>
-                © <span id="ano"></span> Gondopar.
-                Todos os direitos reservados.
-            </span>
+    <a class="whatsapp"
+       href="https://wa.me/5541984899144?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Gondopar."
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Fale com a Gondopar pelo WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Fale com a Gondopar</span>
+    </a>
 
-            <a href="#inicio">
-                Voltar ao topo
-                <i class="fa-solid fa-arrow-up"></i>
-            </a>
-        </div>
-    </div>
-</footer>
+    <script>
+        document.getElementById('ano').textContent = new Date().getFullYear();
 
-<!-- WHATSAPP FLUTUANTE -->
+        if ('IntersectionObserver' in window) {
+            document.documentElement.classList.add('js');
 
-<a class="whatsapp"
-   href="https://wa.me/5541984899144?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Gondopar."
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Fale com a Gondopar pelo WhatsApp">
-    <i class="fa-brands fa-whatsapp"></i>
-    <span class="whatsapp-tooltip">Fale com a Gondopar</span>
-</a>
+            const observer = new IntersectionObserver(
+                entries => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visivel');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.08 }
+            );
 
-<script>
-/* ANO AUTOMÁTICO */
-
-document.getElementById('ano').textContent = new Date().getFullYear();
-
-/* ANIMAÇÕES AO ROLAR */
-
-if ('IntersectionObserver' in window) {
-    document.documentElement.classList.add('js');
-
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visivel');
-                    observer.unobserve(entry.target);
-                }
+            document.querySelectorAll('.reveal').forEach(elemento => {
+                observer.observe(elemento);
             });
-        },
-        {
-            threshold: 0.08
         }
-    );
 
-    document.querySelectorAll('.reveal').forEach(elemento => {
-        observer.observe(elemento);
-    });
-}
+        const paginas = [
+            {
+                nome: 'Farmácia — FLEXPRO',
+                termos: 'farmacia dermo gondolas balcao catalogo produtos',
+                url: 'https://mkt-gond.github.io/FLEXPRO/index.html'
+            },
+            {
+                nome: 'Mercado',
+                termos: 'mercado supermercado alimentar',
+                url: '#segmentos'
+            },
+            {
+                nome: 'Home Center',
+                termos: 'home center ferramentas construcao',
+                url: '#segmentos'
+            },
+            {
+                nome: 'Variedades',
+                termos: 'variedades comercio loja',
+                url: '#segmentos'
+            },
+            {
+                nome: 'Self Checkout',
+                termos: 'self checkout caixa tecnologia',
+                url: '#segmentos'
+            },
+            {
+                nome: 'Sobre a Gondopar',
+                termos: 'empresa gondopar institucional quem somos',
+                url: '#sobre'
+            },
+            {
+                nome: 'Nossa trajetória',
+                termos: 'historia fundacao expansao',
+                url: '#historia'
+            },
+            {
+                nome: 'Estrutura industrial',
+                termos: 'industria fabrica equipe engenharia projetos',
+                url: '#estrutura'
+            },
+            {
+                nome: 'Presença nacional',
+                termos: 'brasil nacional atendimento',
+                url: '#presenca'
+            },
+            {
+                nome: 'Contato e orçamento',
+                termos: 'contato telefone whatsapp orcamento comercial',
+                url: '#contato'
+            }
+        ];
 
-/* PESQUISA INTERNA */
+        const campoBusca = document.getElementById('campoBusca');
+        const resultadosBusca = document.getElementById('resultadosBusca');
+        const formBusca = document.getElementById('formBusca');
 
-const paginas = [
-    {
-        nome: 'Farmácia — FLEXPRO',
-        termos: 'farmacia dermo gondolas balcao catalogo produtos',
-        url: 'https://mkt-gond.github.io/FLEXPRO/index.html'
-    },
-    {
-        nome: 'Mercado',
-        termos: 'mercado supermercado alimentar',
-        url: '#segmentos'
-    },
-    {
-        nome: 'Home Center',
-        termos: 'home center ferramentas construcao',
-        url: '#segmentos'
-    },
-    {
-        nome: 'Variedades',
-        termos: 'variedades comercio loja',
-        url: '#segmentos'
-    },
-    {
-        nome: 'Self Checkout',
-        termos: 'self checkout caixa tecnologia',
-        url: '#segmentos'
-    },
-    {
-        nome: 'Sobre a Gondopar',
-        termos: 'empresa gondopar institucional quem somos',
-        url: '#sobre'
-    },
-    {
-        nome: 'Nossa trajetória',
-        termos: 'historia fundacao expansao',
-        url: '#historia'
-    },
-    {
-        nome: 'Estrutura industrial',
-        termos: 'industria fabrica equipe engenharia projetos',
-        url: '#estrutura'
-    },
-    {
-        nome: 'Presença nacional',
-        termos: 'brasil nacional atendimento',
-        url: '#presenca'
-    },
-    {
-        nome: 'Contato e orçamento',
-        termos: 'contato telefone whatsapp orcamento comercial',
-        url: '#contato'
-    }
-];
+        function normalizar(texto) {
+            return texto.toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+        }
 
-const campoBusca = document.getElementById('campoBusca');
-const resultadosBusca = document.getElementById('resultadosBusca');
-const formBusca = document.getElementById('formBusca');
+        function pesquisar() {
+            const termo = normalizar(campoBusca.value.trim());
+            resultadosBusca.replaceChildren();
 
-function normalizar(texto) {
-    return texto.toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-}
-
-function pesquisar() {
-    const termo = normalizar(campoBusca.value.trim());
-
-    resultadosBusca.replaceChildren();
-
-    if (!termo) {
-        resultadosBusca.style.display = 'none';
-        return;
-    }
-
-    const encontrados = paginas.filter(pagina =>
-        normalizar(pagina.nome + ' ' + pagina.termos).includes(termo)
-    );
-
-    if (encontrados.length === 0) {
-        const aviso = document.createElement('span');
-        aviso.textContent = 'Nenhum resultado encontrado.';
-        resultadosBusca.appendChild(aviso);
-    } else {
-        encontrados.forEach(pagina => {
-            const link = document.createElement('a');
-            link.href = pagina.url;
-            link.textContent = pagina.nome;
-
-            link.addEventListener('click', () => {
+            if (!termo) {
                 resultadosBusca.style.display = 'none';
-                campoBusca.value = '';
-            });
+                return;
+            }
 
-            resultadosBusca.appendChild(link);
+            const encontrados = paginas.filter(pagina =>
+                normalizar(pagina.nome + ' ' + pagina.termos).includes(termo)
+            );
+
+            if (encontrados.length === 0) {
+                const aviso = document.createElement('span');
+                aviso.textContent = 'Nenhum resultado encontrado.';
+                resultadosBusca.appendChild(aviso);
+            } else {
+                encontrados.forEach(pagina => {
+                    const link = document.createElement('a');
+                    link.href = pagina.url;
+                    link.textContent = pagina.nome;
+
+                    link.addEventListener('click', () => {
+                        resultadosBusca.style.display = 'none';
+                        campoBusca.value = '';
+                    });
+
+                    resultadosBusca.appendChild(link);
+                });
+            }
+
+            resultadosBusca.style.display = 'block';
+        }
+
+        campoBusca.addEventListener('input', pesquisar);
+
+        formBusca.addEventListener('submit', evento => {
+            evento.preventDefault();
+            pesquisar();
         });
-    }
 
-    resultadosBusca.style.display = 'block';
-}
+        document.addEventListener('click', evento => {
+            if (!formBusca.contains(evento.target)) {
+                resultadosBusca.style.display = 'none';
+            }
+        });
 
-campoBusca.addEventListener('input', pesquisar);
-
-formBusca.addEventListener('submit', evento => {
-    evento.preventDefault();
-    pesquisar();
-});
-
-document.addEventListener('click', evento => {
-    if (!formBusca.contains(evento.target)) {
-        resultadosBusca.style.display = 'none';
-    }
-});
-
-document.addEventListener('keydown', evento => {
-    if (evento.key === 'Escape') {
-        resultadosBusca.style.display = 'none';
-    }
-});
-</script>
-
+        document.addEventListener('keydown', evento => {
+            if (evento.key === 'Escape') {
+                resultadosBusca.style.display = 'none';
+            }
+        });
+    </script>
 </body>
 </html>
