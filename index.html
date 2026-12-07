@@ -35,7 +35,7 @@
         body {
             font-family: 'Montserrat', Arial, sans-serif;
             color: var(--azul);
-            background: #fff;
+            background: white;
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
         }
@@ -97,45 +97,78 @@
             margin-top: 18px;
         }
 
-        /* Barra superior e pesquisa */
+        /* Banner e pesquisa */
 
-        .topbar {
-            background: var(--vermelho);
-            min-height: 44px;
-            padding: 8px 2.5%;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            color: white;
+        .banner {
+            position: relative;
+            width: 100%;
+            height: 52.16vw;
+            max-height: 760px;
+            background: white;
+        }
+
+        .banner-imagem {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        .banner-degrade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,.22) 0%,
+                transparent 34%,
+                transparent 80%,
+                #ffffff 100%
+            );
+        }
+
+        .banner-logo {
+            position: absolute;
+            z-index: 2;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: clamp(108px, 14vw, 200px);
         }
 
         .busca {
-            position: relative;
+            position: absolute;
+            z-index: 3;
+            top: 20px;
+            right: 2.5%;
             display: flex;
             align-items: center;
-            gap: 10px;
-            border: 1px solid rgba(255,255,255,.55);
-            border-radius: 4px;
-            padding: 7px 12px;
+            gap: 8px;
+            min-height: 36px;
+            border: 1px solid #e1e5eb;
+            border-radius: 999px;
+            padding: 0 12px;
+            background: white;
+            color: var(--azul);
         }
 
         .busca input {
             background: transparent;
             border: none;
-            outline: none;
-            color: white;
-            width: 150px;
+            color: inherit;
+            width: 94px;
             font-size: 12px;
         }
 
         .busca input::placeholder {
-            color: rgba(255,255,255,.85);
+            color: var(--texto);
         }
 
         .busca button {
             border: none;
             background: none;
-            color: white;
+            color: inherit;
             cursor: pointer;
         }
 
@@ -144,7 +177,7 @@
             position: absolute;
             right: 0;
             top: calc(100% + 10px);
-            width: 260px;
+            width: min(260px, 88vw);
             background: white;
             color: var(--azul);
             box-shadow: 0 10px 30px rgba(0,0,0,.12);
@@ -165,47 +198,29 @@
             background: var(--cinza);
         }
 
-        /* Banner */
-
-        .banner {
-            position: relative;
-            width: 100%;
-            height: 62vw;
-            max-height: 1100px;
-            overflow: hidden;
-            background: white;
-        }
-
-        .banner-imagem {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-        }
-
-        .banner-degrade {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to bottom,
-                rgba(255,255,255,.30) 0%,
-                rgba(255,255,255,.25) 35%,
-                rgba(255,255,255,.35) 60%,
-                rgba(255,255,255,.85) 88%,
-                #ffffff 100%
-            );
-        }
-
-        .banner-logo {
+        .banner-segmentos {
             position: absolute;
             z-index: 2;
-            top: 3%;
             left: 50%;
+            bottom: clamp(16px, 1.5vw, 24px);
             transform: translateX(-50%);
-            width: 25%;
-            max-width: 480px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 44px;
+            padding: 10px 20px;
+            border: 1px solid #e3e6eb;
+            border-radius: 999px;
+            background: var(--azul);
+            color: white;
+            box-shadow: 0 6px 20px rgba(20,45,82,.12);
+            font-size: clamp(12px, 1.2vw, 15px);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .banner-segmentos:hover {
+            background: var(--azul-escuro);
         }
 
         /* Segmentos */
@@ -235,7 +250,7 @@
 
         .segmento.ativo:hover {
             transform: translateY(-7px);
-            background: #fff;
+            background: white;
             box-shadow: 0 16px 40px rgba(20,45,82,.09);
         }
 
@@ -246,7 +261,7 @@
         }
 
         .segmento h3 {
-            font-size: clamp(15px,1.4vw,20px);
+            font-size: clamp(15px, 1.4vw, 20px);
             font-weight: 700;
             letter-spacing: -.5px;
             margin-bottom: 12px;
@@ -323,7 +338,7 @@
         .video-placeholder {
             position: relative;
             aspect-ratio: 16/11;
-            background: linear-gradient(145deg,#e5e8ed,#d5dae2);
+            background: linear-gradient(145deg, #e5e8ed, #d5dae2);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -360,7 +375,7 @@
             color: #79818d;
         }
 
-        /* História */
+        /* Trajetória */
 
         .historia {
             padding: 110px 0;
@@ -440,7 +455,7 @@
 
         .diferencial-imagem {
             aspect-ratio: 4/3;
-            background: linear-gradient(145deg,#e5e8ed,#d5dae2);
+            background: linear-gradient(145deg, #e5e8ed, #d5dae2);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -599,7 +614,7 @@
 
         .contato h2 {
             color: white;
-            font-size: clamp(32px,4vw,56px);
+            font-size: clamp(32px, 4vw, 56px);
             margin-bottom: 22px;
         }
 
@@ -778,41 +793,58 @@
             outline-offset: 4px;
         }
 
-        /* Responsividade */
-
         @media (max-width: 1100px) {
-            .container { width: 90%; }
-            .segmentos-grid { gap: 12px; }
-            .segmento { padding: 25px 16px 18px; }
-            .sobre-grid { gap: 5%; }
-            .presenca-grid { padding: 40px; }
+            .container {
+                width: 90%;
+            }
+
+            .segmentos-grid {
+                gap: 12px;
+            }
+
+            .segmento {
+                padding: 25px 16px 18px;
+            }
+
+            .sobre-grid {
+                gap: 5%;
+            }
+
+            .presenca-grid {
+                padding: 40px;
+            }
         }
 
         @media (max-width: 768px) {
-            .topbar { padding: 10px 4%; }
-            .busca { padding: 6px 9px; }
+            .busca {
+                top: 12px;
+                right: 12px;
+                padding: 0 8px;
+            }
 
             .busca input {
-                width: 70px;
-                font-size: 10px;
+                width: 58px;
+                font-size: 11px;
             }
 
             .banner {
-                height: 75vw;
-                min-height: 320px;
+                min-height: 270px;
             }
 
-            .banner-logo {
-                width: 32%;
-                top: 3%;
+            h2 {
+                letter-spacing: -.9px;
             }
 
-            h2 { letter-spacing: -.9px; }
-            .segmentos { padding: 15px 0 65px; }
-            .cabecalho-secao { margin-bottom: 32px; }
+            .segmentos {
+                padding: 15px 0 65px;
+            }
+
+            .cabecalho-secao {
+                margin-bottom: 32px;
+            }
 
             .segmentos-grid {
-                grid-template-columns: repeat(2,minmax(0,1fr));
+                grid-template-columns: repeat(2, minmax(0,1fr));
                 gap: 12px;
             }
 
@@ -884,19 +916,38 @@
                 gap: 45px;
             }
 
-            .diferencial-texto { padding-top: 20px; }
-            .manifesto p { font-size: 15px; }
-            .presenca { padding: 0 0 65px; }
-            .presenca-grid { padding: 40px 10px; }
-            .presenca-visual i { font-size: 75px; }
-            .contato { padding: 75px 22px; }
+            .diferencial-texto {
+                padding-top: 20px;
+            }
+
+            .manifesto p {
+                font-size: 15px;
+            }
+
+            .presenca {
+                padding: 0 0 65px;
+            }
+
+            .presenca-grid {
+                padding: 40px 10px;
+            }
+
+            .presenca-visual i {
+                font-size: 75px;
+            }
+
+            .contato {
+                padding: 75px 22px;
+            }
 
             .footer-grid {
-                grid-template-columns: repeat(2,minmax(0,1fr));
+                grid-template-columns: repeat(2, minmax(0,1fr));
                 gap: 35px 20px;
             }
 
-            .footer-logo { width: 150px; }
+            .footer-logo {
+                width: 150px;
+            }
 
             .footer-final {
                 flex-direction: column;
@@ -912,11 +963,15 @@
                 right: 18px;
             }
 
-            .whatsapp-tooltip { display: none; }
+            .whatsapp-tooltip {
+                display: none;
+            }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
+            html {
+                scroll-behavior: auto;
+            }
 
             *, *::before, *::after {
                 transition: none !important;
@@ -932,7 +987,17 @@
 </head>
 
 <body>
-    <header class="topbar" id="inicio">
+    <header class="banner" id="inicio" aria-label="Apresentação Gondopar">
+        <img class="banner-imagem"
+             src="imagens/Banner%20inicial%20site.png"
+             alt="Ambientação de mobiliários comerciais Gondopar">
+
+        <div class="banner-degrade"></div>
+
+        <img class="banner-logo"
+             src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
+             alt="Gondopar">
+
         <form class="busca" id="formBusca" role="search">
             <input type="search"
                    id="campoBusca"
@@ -941,31 +1006,23 @@
                    autocomplete="off">
 
             <button type="submit" aria-label="Buscar">
-                <i class="fa-solid fa-magnifying-glass"></i>
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             </button>
 
             <div class="resultados-busca" id="resultadosBusca" aria-live="polite"></div>
         </form>
+
+        <a class="banner-segmentos" href="#segmentos">
+            Escolha seu segmento
+            <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        </a>
     </header>
 
     <main>
-        <section class="banner" aria-label="Apresentação Gondopar">
-            <img class="banner-imagem"
-                 src="imagens/Banner%20inicial%20site.png"
-                 alt="Ambientação de mobiliários comerciais Gondopar">
-
-            <div class="banner-degrade"></div>
-
-            <img class="banner-logo"
-                 src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
-                 alt="Gondopar">
-        </section>
-
         <section class="segmentos" id="segmentos">
             <div class="container">
                 <div class="cabecalho-secao reveal">
-                    <span class="sobretitulo">Nossas soluções</span>
-                    <h2>Escolha seu segmento</h2>
+                    <h2>Nossos segmentos</h2>
                     <p>Diferentes mercados, soluções desenvolvidas para cada tipo de negócio.</p>
                 </div>
 
@@ -1261,6 +1318,7 @@
 
                 <div>
                     <h3>Conecte-se</h3>
+
                     <div class="footer-social">
                         <a href="https://www.instagram.com/gondopar/"
                            target="_blank"
@@ -1286,6 +1344,7 @@
 
                     <div class="footer-links" style="margin-top:22px">
                         <a href="#contato">Fale conosco</a>
+
                         <a href="https://www.gondopar.com.br/"
                            target="_blank"
                            rel="noopener noreferrer">
