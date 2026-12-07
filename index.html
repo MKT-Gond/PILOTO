@@ -20,34 +20,19 @@
     --texto: #555b64;
 }
 
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 30px;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 30px; }
 body {
     background: white;
     color: var(--azul);
     font-family: 'Montserrat', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
-
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
 img { display: block; max-width: 100%; }
 section { scroll-margin-top: 30px; }
-
-.container {
-    width: 88%;
-    max-width: 1400px;
-    margin: 0 auto;
-}
+.container { width: 88%; max-width: 1400px; margin: 0 auto; }
 
 .sobretitulo {
     display: block;
@@ -66,41 +51,20 @@ h2 {
     line-height: 1.2;
 }
 
-p {
-    color: var(--texto);
-    font-size: 15px;
-    line-height: 1.9;
-}
-
-.cabecalho-secao {
-    max-width: 800px;
-    margin: 0 auto 55px;
-    text-align: center;
-}
-
+p { color: var(--texto); font-size: 15px; line-height: 1.9; }
+.cabecalho-secao { max-width: 800px; margin: 0 auto 55px; text-align: center; }
 .cabecalho-secao p { margin-top: 18px; }
 
 /* Banner e pesquisa */
 
-.banner {
-    position: relative;
-    height: 52.16vw;
-    max-height: 760px;
-}
-
-.banner-imagem,
-.banner-degrade {
+.banner { position: relative; height: 52.16vw; max-height: 760px; }
+.banner-imagem, .banner-degrade {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
 }
-
-.banner-imagem {
-    object-fit: cover;
-    object-position: center top;
-}
-
+.banner-imagem { object-fit: cover; object-position: center top; }
 .banner-degrade {
     background: linear-gradient(
         to bottom,
@@ -119,59 +83,6 @@ p {
     width: min(26vw, 360px);
     transform: translateX(-50%);
 }
-
-.busca {
-    position: absolute;
-    z-index: 3;
-    top: 20px;
-    right: 2.5%;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 36px;
-    padding: 0 12px;
-    border: 1px solid #e1e5eb;
-    border-radius: 999px;
-    background: white;
-}
-
-.busca input {
-    width: 94px;
-    border: none;
-    background: transparent;
-    color: inherit;
-    font-size: 12px;
-}
-
-.busca input::placeholder { color: var(--texto); }
-
-.busca button {
-    border: none;
-    background: none;
-    color: inherit;
-    cursor: pointer;
-}
-
-.resultados-busca {
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    width: min(260px, 88vw);
-    overflow: hidden;
-    border-radius: 6px;
-    background: white;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
-}
-
-.resultados-busca a,
-.resultados-busca span {
-    display: block;
-    padding: 14px 18px;
-    border-bottom: 1px solid #eee;
-    font-size: 13px;
-}
-
-.resultados-busca a:hover { background: var(--cinza); }
 
 .banner-segmentos {
     position: absolute;
@@ -193,19 +104,16 @@ p {
     font-weight: 700;
     white-space: nowrap;
 }
-
 .banner-segmentos:hover { background: var(--azul-escuro); }
 
 /* Segmentos */
 
 .segmentos { padding: 10px 0 110px; }
-
 .segmentos-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 20px;
 }
-
 .segmento {
     position: relative;
     display: flex;
@@ -217,30 +125,18 @@ p {
     background: var(--cinza);
     transition: transform .35s, background .35s, box-shadow .35s;
 }
-
 .segmento.ativo:hover {
     transform: translateY(-7px);
     background: white;
     box-shadow: 0 16px 40px rgba(20, 45, 82, .09);
 }
-
-.segmento-icone {
-    margin: 10px 0 35px;
-    font-size: 37px;
-}
-
+.segmento-icone { margin: 10px 0 35px; font-size: 37px; }
 .segmento h3 {
     margin-bottom: 12px;
     font-size: clamp(15px, 1.4vw, 20px);
     letter-spacing: -.5px;
 }
-
-.segmento p {
-    margin-bottom: 24px;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
+.segmento p { margin-bottom: 24px; font-size: 12px; line-height: 1.7; }
 .segmento-rodape {
     display: flex;
     align-items: center;
@@ -253,10 +149,8 @@ p {
     font-size: 10px;
     font-weight: 600;
 }
-
 .segmento.ativo .segmento-rodape { color: var(--vermelho); }
 .segmento-rodape i { font-size: 15px; }
-
 .novidade {
     position: absolute;
     top: 14px;
@@ -269,21 +163,15 @@ p {
 
 /* Sobre a empresa */
 
-.sobre {
-    padding: 115px 0;
-    background: var(--cinza);
-}
-
+.sobre { padding: 115px 0; background: var(--cinza); }
 .sobre-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 8%;
 }
-
 .sobre h2 { margin-bottom: 28px; }
 .sobre p { margin-bottom: 18px; }
-
 .frase-destaque {
     margin-top: 28px;
     padding-left: 22px;
@@ -292,19 +180,15 @@ p {
     font-weight: 600;
     line-height: 1.8;
 }
-
-.foto-fachada,
-.diferencial-imagem {
+.foto-fachada, .diferencial-imagem {
     width: 100%;
     border-radius: 4px;
     background: #e5e8ed;
     object-fit: cover;
     object-position: center;
 }
-
 .foto-fachada { aspect-ratio: 16 / 11; }
 .diferencial-imagem { aspect-ratio: 4 / 3; }
-
 .legenda {
     display: flex;
     justify-content: space-between;
@@ -319,7 +203,6 @@ p {
 /* Trajetória */
 
 .historia { padding: 110px 0; }
-
 .timeline {
     position: relative;
     display: grid;
@@ -327,7 +210,6 @@ p {
     gap: 25px;
     margin-top: 65px;
 }
-
 .timeline::before {
     position: absolute;
     top: 33px;
@@ -337,12 +219,7 @@ p {
     background: #d8dfe8;
     content: '';
 }
-
-.timeline-item {
-    position: relative;
-    text-align: center;
-}
-
+.timeline-item { position: relative; text-align: center; }
 .timeline-icone {
     position: relative;
     z-index: 1;
@@ -357,40 +234,28 @@ p {
     color: var(--vermelho);
     font-size: 23px;
 }
-
 .timeline-item:last-child .timeline-icone {
     border-color: var(--azul);
     background: var(--azul);
     color: white;
 }
-
 .timeline-item h3 {
     margin-bottom: 12px;
     font-size: 13px;
     letter-spacing: .8px;
     text-transform: uppercase;
 }
-
-.timeline-item p {
-    font-size: 12px;
-    line-height: 1.8;
-}
+.timeline-item p { font-size: 12px; line-height: 1.8; }
 
 /* Estrutura e vídeos */
 
-.diferenciais {
-    padding: 110px 0;
-    background: var(--cinza);
-}
-
+.diferenciais { padding: 110px 0; background: var(--cinza); }
 .diferenciais-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 35px;
 }
-
 .diferencial-texto { padding-top: 28px; }
-
 .diferencial-numero {
     display: block;
     margin-bottom: 12px;
@@ -399,34 +264,25 @@ p {
     font-weight: 700;
     letter-spacing: 2px;
 }
-
 .diferencial h3 {
     margin-bottom: 14px;
     font-size: 21px;
     letter-spacing: -.6px;
     line-height: 1.4;
 }
-
 .diferencial p { font-size: 13px; }
 
-.processos {
-    margin-top: 65px;
-    padding-top: 36px;
-    border-top: 1px solid #dce2e9;
-}
-
+.processos { margin-top: 65px; padding-top: 36px; border-top: 1px solid #dce2e9; }
 .processos h3 {
     margin-bottom: 24px;
     font-size: clamp(22px, 2.5vw, 32px);
     letter-spacing: -.7px;
 }
-
 .processos-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
 }
-
 .processo-video {
     display: block;
     width: 100%;
@@ -436,7 +292,6 @@ p {
     cursor: pointer;
     text-align: left;
 }
-
 .processo-capa {
     position: relative;
     display: block;
@@ -445,16 +300,13 @@ p {
     border-radius: 6px;
     background: var(--azul);
 }
-
 .processo-capa img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform .35s;
 }
-
 .processo-video:hover img { transform: scale(1.05); }
-
 .processo-play {
     position: absolute;
     top: 50%;
@@ -470,9 +322,7 @@ p {
     color: white;
     font-size: 14px;
 }
-
 .processo-video:hover .processo-play { background: var(--vermelho); }
-
 .processo-titulo {
     display: block;
     margin-top: 12px;
@@ -493,9 +343,7 @@ p {
     background: var(--azul-escuro);
     color: white;
 }
-
 .video-dialog::backdrop { background: rgba(8, 17, 32, .8); }
-
 .video-dialog-cabecalho {
     display: flex;
     align-items: center;
@@ -503,12 +351,7 @@ p {
     gap: 16px;
     margin-bottom: 12px;
 }
-
-.video-dialog-cabecalho h2 {
-    font-size: clamp(17px, 2.5vw, 24px);
-    letter-spacing: -.3px;
-}
-
+.video-dialog-cabecalho h2 { font-size: clamp(17px, 2.5vw, 24px); letter-spacing: -.3px; }
 .video-fechar {
     width: 44px;
     height: 44px;
@@ -518,7 +361,6 @@ p {
     color: white;
     cursor: pointer;
 }
-
 .video-dialog video {
     display: block;
     width: 100%;
@@ -526,63 +368,59 @@ p {
     border-radius: 4px;
     background: black;
 }
-
-.video-aviso {
-    margin-top: 12px;
-    color: white;
-    font-size: 13px;
-}
+.video-aviso { margin-top: 12px; color: white; font-size: 13px; }
 
 /* Compromisso e presença nacional */
 
-.manifesto {
-    padding: 100px 0;
-    text-align: center;
-}
-
-.manifesto-conteudo {
-    max-width: 850px;
-    margin: auto;
-}
-
+.manifesto { padding: 100px 0; text-align: center; }
+.manifesto-conteudo { max-width: 850px; margin: auto; }
 .manifesto h2 { margin-bottom: 24px; }
 .manifesto p { font-size: 17px; }
+.linha-vermelha { width: 45px; height: 3px; margin: 35px auto 0; background: var(--vermelho); }
 
-.linha-vermelha {
-    width: 45px;
-    height: 3px;
-    margin: 35px auto 0;
-    background: var(--vermelho);
-}
-
-.presenca { padding: 75px 0 90px; }
-
+.presenca { padding: 75px 0 90px; background: white; }
 .presenca-grid {
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: center;
     gap: 8%;
     padding: 65px;
     border-top: 1px solid #e3e6eb;
     border-bottom: 1px solid #e3e6eb;
 }
-
 .presenca h2 { margin-bottom: 22px; }
 
 .presenca-visual {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
     gap: 20px;
+    text-align: center;
 }
 
-.presenca-visual i {
-    color: #d8dfe8;
-    font-size: 100px;
+.presenca-mapa {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    background: white;
 }
 
-.presenca-visual span {
+.presenca-mapa img {
+    width: 100%;
+    height: auto;
+}
+
+.presenca-mapa::after {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(to right, white, transparent 13%, transparent 87%, white),
+        linear-gradient(to bottom, white, transparent 13%, transparent 87%, white);
+    content: '';
+    pointer-events: none;
+}
+
+.presenca-visual figcaption {
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -591,17 +429,12 @@ p {
 
 /* Clientes */
 
-.clientes {
-    padding: 24px 0;
-    background: var(--cinza);
-}
-
+.clientes { padding: 24px 0; background: var(--cinza); }
 .clientes-painel {
     padding: 36px clamp(18px, 4vw, 50px) 30px;
     border-radius: 10px;
     background: white;
 }
-
 .clientes-cabecalho {
     display: flex;
     align-items: center;
@@ -610,20 +443,13 @@ p {
     padding-bottom: 20px;
     border-bottom: 1px solid #e9edf2;
 }
-
 .clientes-cabecalho h2 {
     padding-left: 14px;
     border-left: 4px solid var(--vermelho);
     font-size: clamp(23px, 2.6vw, 36px);
     letter-spacing: -.8px;
 }
-
-.clientes-setas {
-    display: flex;
-    flex-shrink: 0;
-    gap: 8px;
-}
-
+.clientes-setas { display: flex; flex-shrink: 0; gap: 8px; }
 .clientes-setas button {
     display: grid;
     place-items: center;
@@ -636,17 +462,12 @@ p {
     font-size: 13px;
     cursor: pointer;
 }
-
 .clientes-setas button:hover:not(:disabled) {
     border-color: var(--azul);
     background: var(--azul);
     color: white;
 }
-
-.clientes-setas button:disabled {
-    opacity: .4;
-    cursor: default;
-}
+.clientes-setas button:disabled { opacity: .4; cursor: default; }
 
 .clientes-lista {
     display: grid;
@@ -659,9 +480,7 @@ p {
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
 }
-
 .clientes-lista::-webkit-scrollbar { display: none; }
-
 .cliente {
     display: grid;
     place-items: center;
@@ -671,32 +490,15 @@ p {
     text-align: center;
     scroll-snap-align: start;
 }
-
-.cliente img {
-    width: 100%;
-    height: 66px;
-    object-fit: contain;
-}
-
-.cliente-nome {
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.clientes-progresso {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 10px;
-}
-
+.cliente img { width: 100%; height: 66px; object-fit: contain; }
+.cliente-nome { font-size: 12px; font-weight: 600; }
+.clientes-progresso { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
 .clientes-progresso span {
     width: 14px;
     height: 3px;
     border-radius: 999px;
     background: #dce2eb;
 }
-
 .clientes-progresso .ativo { background: var(--vermelho); }
 
 /* Contato */
@@ -709,9 +511,7 @@ p {
     color: white;
     text-align: center;
 }
-
-.contato::before,
-.contato::after {
+.contato::before, .contato::after {
     position: absolute;
     width: 550px;
     height: 550px;
@@ -720,33 +520,12 @@ p {
     content: '';
     pointer-events: none;
 }
-
 .contato::before { top: -300px; left: -350px; }
 .contato::after { right: -350px; bottom: -300px; }
-
-.contato-conteudo {
-    position: relative;
-    z-index: 1;
-    max-width: 850px;
-    margin: auto;
-}
-
-.contato .sobretitulo {
-    color: #e3e8ef;
-    font-size: 10px;
-}
-
-.contato h2 {
-    margin-bottom: 22px;
-    font-size: clamp(32px, 4vw, 56px);
-}
-
-.contato p {
-    max-width: 680px;
-    margin: 0 auto 35px;
-    color: #d9e1ed;
-}
-
+.contato-conteudo { position: relative; z-index: 1; max-width: 850px; margin: auto; }
+.contato .sobretitulo { color: #e3e8ef; font-size: 10px; }
+.contato h2 { margin-bottom: 22px; font-size: clamp(32px, 4vw, 56px); }
+.contato p { max-width: 680px; margin: 0 auto 35px; color: #d9e1ed; }
 .botao-contato {
     display: inline-flex;
     align-items: center;
@@ -760,58 +539,23 @@ p {
     font-weight: 600;
     transition: background .3s, transform .3s;
 }
-
-.botao-contato:hover {
-    transform: translateY(-3px);
-    background: #bd0c16;
-}
+.botao-contato:hover { transform: translateY(-3px); background: #bd0c16; }
 
 /* Rodapé e WhatsApp */
 
-footer {
-    padding: 65px 0 25px;
-    background: var(--azul-escuro);
-    color: white;
-}
-
+footer { padding: 65px 0 25px; background: var(--azul-escuro); color: white; }
 .footer-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
     gap: 40px;
     padding-bottom: 45px;
 }
-
-.footer-logo {
-    width: 190px;
-    margin-bottom: 20px;
-    filter: brightness(0) invert(1);
-}
-
-footer h3 {
-    margin-bottom: 22px;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.footer-links {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-}
-
-.footer-links a,
-.footer-links span {
-    color: #aab6c8;
-    font-size: 12px;
-}
-
+.footer-logo { width: 190px; margin-bottom: 20px; filter: brightness(0) invert(1); }
+footer h3 { margin-bottom: 22px; font-size: 13px; font-weight: 600; }
+.footer-links { display: flex; flex-direction: column; gap: 13px; }
+.footer-links a, .footer-links span { color: #aab6c8; font-size: 12px; }
 .footer-links a:hover { color: white; }
-
-.footer-social {
-    display: flex;
-    gap: 12px;
-}
-
+.footer-social { display: flex; gap: 12px; }
 .footer-social a {
     display: grid;
     place-items: center;
@@ -822,11 +566,7 @@ footer h3 {
     font-size: 15px;
     transition: background .25s;
 }
-
-.footer-social a:hover {
-    border-color: var(--vermelho);
-    background: var(--vermelho);
-}
+.footer-social a:hover { border-color: var(--vermelho); background: var(--vermelho); }
 
 .footer-final {
     display: flex;
@@ -855,9 +595,7 @@ footer h3 {
     font-size: 33px;
     transition: transform .25s;
 }
-
 .whatsapp:hover { transform: scale(1.07); }
-
 .whatsapp-tooltip {
     position: absolute;
     right: 75px;
@@ -873,27 +611,16 @@ footer h3 {
     opacity: 0;
     transition: .25s;
 }
-
-.whatsapp:hover .whatsapp-tooltip {
-    visibility: visible;
-    opacity: 1;
-}
+.whatsapp:hover .whatsapp-tooltip { visibility: visible; opacity: 1; }
 
 .js .reveal {
     transform: translateY(18px);
     opacity: 0;
     transition: opacity .75s ease, transform .75s ease;
 }
+.js .reveal.visivel { transform: translateY(0); opacity: 1; }
 
-.js .reveal.visivel {
-    transform: translateY(0);
-    opacity: 1;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-[tabindex]:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
     outline: 2px solid #ec9a37;
     outline-offset: 4px;
 }
@@ -912,13 +639,11 @@ input:focus-visible,
     .busca input { width: 58px; font-size: 11px; }
     .banner { min-height: 270px; }
     .banner-logo { width: min(42vw, 230px); }
-
     h2 { letter-spacing: -.9px; }
     .segmentos { padding: 15px 0 65px; }
     .cabecalho-secao { margin-bottom: 32px; }
 
-    .segmentos-grid,
-    .processos-grid {
+    .segmentos-grid, .processos-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px 12px;
     }
@@ -926,26 +651,10 @@ input:focus-visible,
     .segmento { min-height: 230px; padding: 22px 18px 18px; }
     .segmento-icone { margin: 5px 0 22px; font-size: 30px; }
     .segmento:last-child { grid-column: 1 / -1; min-height: 200px; }
+    .sobre, .historia, .diferenciais, .manifesto { padding: 65px 0; }
+    .sobre-grid, .presenca-grid { grid-template-columns: 1fr; gap: 35px; }
 
-    .sobre,
-    .historia,
-    .diferenciais,
-    .manifesto {
-        padding: 65px 0;
-    }
-
-    .sobre-grid,
-    .presenca-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-    }
-
-    .timeline {
-        grid-template-columns: 1fr;
-        gap: 30px;
-        margin-top: 40px;
-    }
-
+    .timeline { grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
     .timeline::before {
         top: 30px;
         right: auto;
@@ -954,22 +663,13 @@ input:focus-visible,
         width: 1px;
         height: auto;
     }
-
     .timeline-item {
         display: grid;
         grid-template-columns: 56px 1fr;
         column-gap: 20px;
         text-align: left;
     }
-
-    .timeline-icone {
-        grid-row: span 2;
-        width: 56px;
-        height: 56px;
-        margin: 0;
-        font-size: 20px;
-    }
-
+    .timeline-icone { grid-row: span 2; width: 56px; height: 56px; margin: 0; font-size: 20px; }
     .timeline-item h3 { margin-top: 5px; margin-bottom: 8px; }
     .diferenciais-grid { grid-template-columns: 1fr; gap: 45px; }
     .diferencial-texto { padding-top: 20px; }
@@ -977,7 +677,6 @@ input:focus-visible,
     .manifesto p { font-size: 15px; }
     .presenca { padding: 0 0 65px; }
     .presenca-grid { padding: 40px 10px; }
-    .presenca-visual i { font-size: 75px; }
 
     .clientes { padding: 16px 0; }
     .clientes-painel { padding-top: 22px; padding-bottom: 20px; }
@@ -1001,16 +700,11 @@ input:focus-visible,
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-
     *, *::before, *::after {
         transition: none !important;
         animation: none !important;
     }
-
-    .js .reveal {
-        transform: none;
-        opacity: 1;
-    }
+    .js .reveal { transform: none; opacity: 1; }
 }
 </style>
 </head>
@@ -1033,8 +727,7 @@ input:focus-visible,
     </form>
 
     <a class="banner-segmentos" href="#segmentos">
-        Escolha seu segmento
-        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        Escolha seu segmento <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
     </a>
 </header>
 
@@ -1052,8 +745,7 @@ input:focus-visible,
                     <h3>Farmácia</h3>
                     <p>Mobiliários e soluções especializadas para o varejo farmacêutico.</p>
                     <div class="segmento-rodape">
-                        Conheça as soluções
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Conheça as soluções <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </div>
                 </a>
 
@@ -1137,25 +829,21 @@ input:focus-visible,
                     <h3>Fundação</h3>
                     <p>Início de uma trajetória movida por propósito e trabalho.</p>
                 </article>
-
                 <article class="timeline-item">
                     <div class="timeline-icone"><i class="fa-solid fa-industry"></i></div>
                     <h3>Expansão</h3>
                     <p>Investimento em estrutura e tecnologia para ampliar nossa capacidade produtiva.</p>
                 </article>
-
                 <article class="timeline-item">
                     <div class="timeline-icone"><i class="fa-solid fa-globe"></i></div>
                     <h3>Novos mercados</h3>
                     <p>Ampliação da nossa atuação e conquista de clientes em diferentes segmentos.</p>
                 </article>
-
                 <article class="timeline-item">
                     <div class="timeline-icone"><i class="fa-regular fa-lightbulb"></i></div>
                     <h3>Inovação</h3>
                     <p>Desenvolvimento de novas soluções e projetos personalizados.</p>
                 </article>
-
                 <article class="timeline-item">
                     <div class="timeline-icone"><i class="fa-solid fa-arrow-trend-up"></i></div>
                     <h3>Hoje</h3>
@@ -1176,8 +864,7 @@ input:focus-visible,
             <div class="diferenciais-grid">
                 <article class="diferencial reveal">
                     <img class="diferencial-imagem" src="imagens/imagem_tecnologia.png"
-                         alt="Estrutura e tecnologia de produção da Gondopar"
-                         loading="lazy" decoding="async">
+                         alt="Estrutura e tecnologia de produção da Gondopar" loading="lazy" decoding="async">
                     <div class="diferencial-texto">
                         <span class="diferencial-numero">01</span>
                         <h3>Estrutura e tecnologia</h3>
@@ -1218,8 +905,7 @@ input:focus-visible,
             <section class="processos reveal" id="processos" aria-labelledby="tituloProcessos">
                 <h3 id="tituloProcessos">Da engenharia à expedição</h3>
                 <div class="processos-grid">
-                    <button class="processo-video" type="button"
-                            data-video="videos/video_engenharia.mp4"
+                    <button class="processo-video" type="button" data-video="videos/video_engenharia.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
                             <img src="imagens/capa_engenharia.png" alt="" loading="lazy" decoding="async">
@@ -1228,8 +914,7 @@ input:focus-visible,
                         <span class="processo-titulo">Projeto e engenharia</span>
                     </button>
 
-                    <button class="processo-video" type="button"
-                            data-video="videos/video_producao.mp4"
+                    <button class="processo-video" type="button" data-video="videos/video_producao.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
                             <img src="imagens/capa_producao.png" alt="" loading="lazy" decoding="async">
@@ -1238,8 +923,7 @@ input:focus-visible,
                         <span class="processo-titulo">Produção</span>
                     </button>
 
-                    <button class="processo-video" type="button"
-                            data-video="videos/video_acabamento.mp4"
+                    <button class="processo-video" type="button" data-video="videos/video_acabamento.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
                             <img src="imagens/capa_acabamento.png" alt="" loading="lazy" decoding="async">
@@ -1248,8 +932,7 @@ input:focus-visible,
                         <span class="processo-titulo">Acabamento</span>
                     </button>
 
-                    <button class="processo-video" type="button"
-                            data-video="videos/video_expedicao.mp4"
+                    <button class="processo-video" type="button" data-video="videos/video_expedicao.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
                             <img src="imagens/capa_expedicao.png" alt="" loading="lazy" decoding="async">
@@ -1285,10 +968,15 @@ input:focus-visible,
                         particularidades de cada projeto e acompanhando a evolução do varejo brasileiro.
                     </p>
                 </div>
-                <div class="presenca-visual">
-                    <i class="fa-solid fa-earth-americas"></i>
-                    <span>Atuação nacional</span>
-                </div>
+
+                <figure class="presenca-visual">
+                    <div class="presenca-mapa">
+                        <img src="imagens/mapa.png"
+                             alt="Mapa do Brasil que ilustra a presença nacional da Gondopar"
+                             loading="lazy" decoding="async">
+                    </div>
+                    <figcaption>Atuação nacional</figcaption>
+                </figure>
             </div>
         </div>
     </section>
@@ -1327,7 +1015,6 @@ input:focus-visible,
                     <img src="imagens/LOGO_COBASI2,.jpg" data-arquivo-alternativo="imagens/LOGO_COBASI2.jpg"
                          alt="Cobasi" loading="lazy">
                 </li>
-                <li class="cliente"><img src="imagens/LOGO_PETZ.png" alt="Petz" loading="lazy"></li>
                 <li class="cliente"><img src="imagens/LOGO_BALAROTI.png" alt="Balaroti" loading="lazy"></li>
                 <li class="cliente"><img src="imagens/LOGO_DAJU.webp" alt="Daju" loading="lazy"></li>
                 <li class="cliente"><img src="imagens/LOGO_RIHAPPY.webp" alt="Ri Happy" loading="lazy"></li>
@@ -1349,8 +1036,7 @@ input:focus-visible,
             <a class="botao-contato"
                href="https://wa.me/5541984899144?text=Ol%C3%A1%21%20Gostaria%20de%20conhecer%20as%20solu%C3%A7%C3%B5es%20da%20Gondopar."
                target="_blank" rel="noopener noreferrer">
-                Solicite um orçamento
-                <i class="fa-solid fa-arrow-right"></i>
+                Solicite um orçamento <i class="fa-solid fa-arrow-right"></i>
             </a>
         </div>
     </section>
@@ -1361,12 +1047,10 @@ input:focus-visible,
         <div class="footer-grid">
             <div>
                 <a href="#inicio">
-                    <img class="footer-logo"
-                         src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
+                    <img class="footer-logo" src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
                          alt="Gondopar">
                 </a>
             </div>
-
             <div>
                 <h3>Institucional</h3>
                 <div class="footer-links">
@@ -1377,7 +1061,6 @@ input:focus-visible,
                     <a href="#clientes">Nossos clientes</a>
                 </div>
             </div>
-
             <div>
                 <h3>Segmentos</h3>
                 <div class="footer-links">
@@ -1388,7 +1071,6 @@ input:focus-visible,
                     <span>Self Checkout</span>
                 </div>
             </div>
-
             <div>
                 <h3>Conecte-se</h3>
                 <div class="footer-social">
@@ -1405,7 +1087,6 @@ input:focus-visible,
                         <i class="fa-brands fa-whatsapp"></i>
                     </a>
                 </div>
-
                 <div class="footer-links" style="margin-top:22px">
                     <a href="#contato">Fale conosco</a>
                     <a href="https://www.gondopar.com.br/"
@@ -1469,7 +1150,7 @@ const paginas = [
     ['Nossa trajetória', 'historia fundacao expansao', '#historia'],
     ['Estrutura industrial', 'industria fabrica equipe engenharia projetos', '#estrutura'],
     ['Da engenharia à expedição', 'videos etapas processos producao acabamento montagem', '#processos'],
-    ['Presença nacional', 'brasil nacional atendimento', '#presenca'],
+    ['Presença nacional', 'brasil nacional atendimento mapa', '#presenca'],
     ['Nossos clientes', 'clientes marcas logos farmarcas clamed nissei unipreço morifarma callfarma catarinense raia pague menos havan cassol assaí hiperzoo cobasi balaroti daju ri happy kalunga', '#clientes'],
     ['Contato e orçamento', 'contato telefone whatsapp orcamento comercial', '#contato']
 ];
@@ -1513,6 +1194,7 @@ function pesquisar() {
 }
 
 campoBusca.addEventListener('input', pesquisar);
+
 formBusca.addEventListener('submit', evento => {
     evento.preventDefault();
     pesquisar();
