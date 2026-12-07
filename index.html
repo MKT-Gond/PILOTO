@@ -21,9 +21,9 @@
 }
 
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 html {
@@ -32,26 +32,16 @@ html {
 }
 
 body {
-    font-family: 'Montserrat', Arial, sans-serif;
-    color: var(--azul);
     background: white;
-    overflow-x: hidden;
+    color: var(--azul);
+    font-family: 'Montserrat', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-button, input {
-    font: inherit;
-}
-
-img {
-    display: block;
-    max-width: 100%;
-}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+img { display: block; max-width: 100%; }
+section { scroll-margin-top: 30px; }
 
 .container {
     width: 88%;
@@ -59,18 +49,14 @@ img {
     margin: 0 auto;
 }
 
-section {
-    scroll-margin-top: 30px;
-}
-
 .sobretitulo {
     display: block;
+    margin-bottom: 18px;
     color: var(--vermelho);
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2.8px;
     text-transform: uppercase;
-    margin-bottom: 18px;
 }
 
 h2 {
@@ -81,46 +67,44 @@ h2 {
 }
 
 p {
+    color: var(--texto);
     font-size: 15px;
     line-height: 1.9;
-    color: var(--texto);
 }
 
 .cabecalho-secao {
-    text-align: center;
     max-width: 800px;
     margin: 0 auto 55px;
+    text-align: center;
 }
 
-.cabecalho-secao p {
-    margin-top: 18px;
-}
+.cabecalho-secao p { margin-top: 18px; }
 
 /* Banner e pesquisa */
 
 .banner {
     position: relative;
-    width: 100%;
     height: 52.16vw;
     max-height: 760px;
-    background: white;
 }
 
-.banner-imagem {
+.banner-imagem,
+.banner-degrade {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
+}
+
+.banner-imagem {
     object-fit: cover;
     object-position: center top;
 }
 
 .banner-degrade {
-    position: absolute;
-    inset: 0;
     background: linear-gradient(
         to bottom,
-        rgba(255,255,255,.22) 0%,
+        rgba(255, 255, 255, .22) 0%,
         transparent 34%,
         transparent 80%,
         white 100%
@@ -132,8 +116,8 @@ p {
     z-index: 2;
     top: 0;
     left: 50%;
-    transform: translateX(-50%);
     width: min(26vw, 360px);
+    transform: translateX(-50%);
 }
 
 .busca {
@@ -145,11 +129,10 @@ p {
     align-items: center;
     gap: 8px;
     min-height: 36px;
+    padding: 0 12px;
     border: 1px solid #e1e5eb;
     border-radius: 999px;
-    padding: 0 12px;
     background: white;
-    color: var(--azul);
 }
 
 .busca input {
@@ -160,9 +143,7 @@ p {
     font-size: 12px;
 }
 
-.busca input::placeholder {
-    color: var(--texto);
-}
+.busca input::placeholder { color: var(--texto); }
 
 .busca button {
     border: none;
@@ -172,60 +153,52 @@ p {
 }
 
 .resultados-busca {
-    display: none;
     position: absolute;
-    right: 0;
     top: calc(100% + 10px);
+    right: 0;
     width: min(260px, 88vw);
-    background: white;
-    color: var(--azul);
-    box-shadow: 0 10px 30px rgba(0,0,0,.12);
-    border-radius: 6px;
     overflow: hidden;
+    border-radius: 6px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
 }
 
 .resultados-busca a,
 .resultados-busca span {
     display: block;
     padding: 14px 18px;
-    font-size: 13px;
     border-bottom: 1px solid #eee;
+    font-size: 13px;
 }
 
-.resultados-busca a:hover {
-    background: var(--cinza);
-}
+.resultados-busca a:hover { background: var(--cinza); }
 
 .banner-segmentos {
     position: absolute;
     z-index: 2;
-    left: 50%;
     bottom: clamp(16px, 1.5vw, 24px);
-    transform: translateX(-50%);
+    left: 50%;
     display: inline-flex;
     align-items: center;
     gap: 12px;
     min-height: 44px;
     padding: 10px 20px;
+    transform: translateX(-50%);
     border: 1px solid #e3e6eb;
     border-radius: 999px;
     background: var(--azul);
+    box-shadow: 0 6px 20px rgba(20, 45, 82, .12);
     color: white;
-    box-shadow: 0 6px 20px rgba(20,45,82,.12);
     font-size: clamp(12px, 1.2vw, 15px);
     font-weight: 700;
     white-space: nowrap;
 }
 
-.banner-segmentos:hover {
-    background: var(--azul-escuro);
-}
+.banner-segmentos:hover { background: var(--azul-escuro); }
 
 /* Segmentos */
 
-.segmentos {
-    padding: 10px 0 110px;
-}
+.segmentos { padding: 10px 0 110px; }
 
 .segmentos-grid {
     display: grid;
@@ -239,64 +212,59 @@ p {
     flex-direction: column;
     min-height: 280px;
     padding: 34px 24px 24px;
-    background: var(--cinza);
     border: 1px solid #edf0f3;
     border-radius: 6px;
+    background: var(--cinza);
     transition: transform .35s, background .35s, box-shadow .35s;
 }
 
 .segmento.ativo:hover {
     transform: translateY(-7px);
     background: white;
-    box-shadow: 0 16px 40px rgba(20,45,82,.09);
+    box-shadow: 0 16px 40px rgba(20, 45, 82, .09);
 }
 
 .segmento-icone {
-    font-size: 37px;
     margin: 10px 0 35px;
+    font-size: 37px;
 }
 
 .segmento h3 {
+    margin-bottom: 12px;
     font-size: clamp(15px, 1.4vw, 20px);
     letter-spacing: -.5px;
-    margin-bottom: 12px;
 }
 
 .segmento p {
+    margin-bottom: 24px;
     font-size: 12px;
     line-height: 1.7;
-    margin-bottom: 24px;
 }
 
 .segmento-rodape {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
     margin-top: auto;
     padding-top: 16px;
     border-top: 1px solid #dce1e7;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 5px;
+    color: #7b828b;
     font-size: 10px;
     font-weight: 600;
-    color: #7b828b;
 }
 
-.segmento.ativo .segmento-rodape {
-    color: var(--vermelho);
-}
-
-.segmento-rodape i {
-    font-size: 15px;
-}
+.segmento.ativo .segmento-rodape { color: var(--vermelho); }
+.segmento-rodape i { font-size: 15px; }
 
 .novidade {
     position: absolute;
     top: 14px;
     right: 14px;
+    color: var(--vermelho);
     font-size: 8px;
     font-weight: 700;
     letter-spacing: 1px;
-    color: var(--vermelho);
 }
 
 /* Sobre a empresa */
@@ -309,8 +277,8 @@ p {
 .sobre-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8%;
     align-items: center;
+    gap: 8%;
 }
 
 .sobre h2 { margin-bottom: 28px; }
@@ -318,8 +286,8 @@ p {
 
 .frase-destaque {
     margin-top: 28px;
-    border-left: 3px solid var(--vermelho);
     padding-left: 22px;
+    border-left: 3px solid var(--vermelho);
     font-size: 15px;
     font-weight: 600;
     line-height: 1.8;
@@ -328,48 +296,46 @@ p {
 .foto-fachada,
 .diferencial-imagem {
     width: 100%;
-    object-fit: cover;
-    object-position: center;
     border-radius: 4px;
     background: #e5e8ed;
+    object-fit: cover;
+    object-position: center;
 }
 
-.foto-fachada { aspect-ratio: 16/11; }
-.diferencial-imagem { aspect-ratio: 4/3; }
+.foto-fachada { aspect-ratio: 16 / 11; }
+.diferencial-imagem { aspect-ratio: 4 / 3; }
 
 .legenda {
     display: flex;
     justify-content: space-between;
     gap: 10px;
     margin-top: 15px;
+    color: #79818d;
     font-size: 10px;
     letter-spacing: 1.3px;
     text-transform: uppercase;
-    color: #79818d;
 }
 
 /* Trajetória */
 
-.historia {
-    padding: 110px 0;
-}
+.historia { padding: 110px 0; }
 
 .timeline {
+    position: relative;
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 25px;
-    position: relative;
     margin-top: 65px;
 }
 
 .timeline::before {
-    content: '';
     position: absolute;
+    top: 33px;
+    right: 10%;
+    left: 10%;
     height: 1px;
     background: #d8dfe8;
-    left: 10%;
-    right: 10%;
-    top: 33px;
+    content: '';
 }
 
 .timeline-item {
@@ -378,32 +344,31 @@ p {
 }
 
 .timeline-icone {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
     width: 68px;
     height: 68px;
+    margin: 0 auto 28px;
     border: 1px solid #dce2e9;
     border-radius: 50%;
     background: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 28px;
     color: var(--vermelho);
     font-size: 23px;
-    position: relative;
-    z-index: 1;
 }
 
 .timeline-item:last-child .timeline-icone {
-    background: var(--azul);
     border-color: var(--azul);
+    background: var(--azul);
     color: white;
 }
 
 .timeline-item h3 {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: .8px;
     margin-bottom: 12px;
+    font-size: 13px;
+    letter-spacing: .8px;
+    text-transform: uppercase;
 }
 
 .timeline-item p {
@@ -411,7 +376,7 @@ p {
     line-height: 1.8;
 }
 
-/* Estrutura industrial */
+/* Estrutura e vídeos */
 
 .diferenciais {
     padding: 110px 0;
@@ -424,31 +389,25 @@ p {
     gap: 35px;
 }
 
-.diferencial-texto {
-    padding-top: 28px;
-}
+.diferencial-texto { padding-top: 28px; }
 
 .diferencial-numero {
     display: block;
-    font-size: 11px;
+    margin-bottom: 12px;
     color: var(--vermelho);
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-bottom: 12px;
 }
 
 .diferencial h3 {
+    margin-bottom: 14px;
     font-size: 21px;
     letter-spacing: -.6px;
     line-height: 1.4;
-    margin-bottom: 14px;
 }
 
-.diferencial p {
-    font-size: 13px;
-}
-
-/* Vídeos das etapas */
+.diferencial p { font-size: 13px; }
 
 .processos {
     margin-top: 65px;
@@ -471,7 +430,6 @@ p {
 .processo-video {
     display: block;
     width: 100%;
-    padding: 0;
     border: 0;
     background: transparent;
     color: var(--azul);
@@ -482,7 +440,7 @@ p {
 .processo-capa {
     position: relative;
     display: block;
-    aspect-ratio: 16/9;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     border-radius: 6px;
     background: var(--azul);
@@ -495,30 +453,25 @@ p {
     transition: transform .35s;
 }
 
-.processo-video:hover .processo-capa img {
-    transform: scale(1.05);
-}
+.processo-video:hover img { transform: scale(1.05); }
 
 .processo-play {
     position: absolute;
     top: 50%;
     left: 50%;
-    transform: translate(-50%, -50%);
     display: grid;
     place-items: center;
     width: 44px;
     height: 44px;
-    border: 1px solid rgba(255,255,255,.55);
+    transform: translate(-50%, -50%);
+    border: 1px solid rgba(255, 255, 255, .55);
     border-radius: 50%;
-    background: rgba(12,28,53,.82);
+    background: rgba(12, 28, 53, .82);
     color: white;
     font-size: 14px;
-    transition: background .25s;
 }
 
-.processo-video:hover .processo-play {
-    background: var(--vermelho);
-}
+.processo-video:hover .processo-play { background: var(--vermelho); }
 
 .processo-titulo {
     display: block;
@@ -541,9 +494,7 @@ p {
     color: white;
 }
 
-.video-dialog::backdrop {
-    background: rgba(8,17,32,.8);
-}
+.video-dialog::backdrop { background: rgba(8, 17, 32, .8); }
 
 .video-dialog-cabecalho {
     display: flex;
@@ -559,9 +510,9 @@ p {
 }
 
 .video-fechar {
-    flex: 0 0 44px;
+    width: 44px;
     height: 44px;
-    border: 1px solid rgba(255,255,255,.3);
+    border: 1px solid rgba(255, 255, 255, .3);
     border-radius: 50%;
     background: transparent;
     color: white;
@@ -600,13 +551,11 @@ p {
 .linha-vermelha {
     width: 45px;
     height: 3px;
-    background: var(--vermelho);
     margin: 35px auto 0;
+    background: var(--vermelho);
 }
 
-.presenca {
-    padding: 75px 0 90px;
-}
+.presenca { padding: 75px 0 90px; }
 
 .presenca-grid {
     display: grid;
@@ -622,15 +571,15 @@ p {
 
 .presenca-visual {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
     gap: 20px;
 }
 
 .presenca-visual i {
-    font-size: 100px;
     color: #d8dfe8;
+    font-size: 100px;
 }
 
 .presenca-visual span {
@@ -640,29 +589,139 @@ p {
     text-transform: uppercase;
 }
 
+/* Clientes */
+
+.clientes {
+    padding: 24px 0;
+    background: var(--cinza);
+}
+
+.clientes-painel {
+    padding: 36px clamp(18px, 4vw, 50px) 30px;
+    border-radius: 10px;
+    background: white;
+}
+
+.clientes-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e9edf2;
+}
+
+.clientes-cabecalho h2 {
+    padding-left: 14px;
+    border-left: 4px solid var(--vermelho);
+    font-size: clamp(23px, 2.6vw, 36px);
+    letter-spacing: -.8px;
+}
+
+.clientes-setas {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.clientes-setas button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #dce2eb;
+    border-radius: 50%;
+    background: white;
+    color: var(--azul);
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.clientes-setas button:hover:not(:disabled) {
+    border-color: var(--azul);
+    background: var(--azul);
+    color: white;
+}
+
+.clientes-setas button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.clientes-lista {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(100% / 6);
+    align-items: center;
+    margin-top: 15px;
+    overflow-x: auto;
+    list-style: none;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.clientes-lista::-webkit-scrollbar { display: none; }
+
+.cliente {
+    display: grid;
+    place-items: center;
+    min-width: 0;
+    height: 102px;
+    padding: 12px clamp(8px, 1.4vw, 24px);
+    text-align: center;
+    scroll-snap-align: start;
+}
+
+.cliente img {
+    width: 100%;
+    height: 66px;
+    object-fit: contain;
+}
+
+.cliente-nome {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.clientes-progresso {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.clientes-progresso span {
+    width: 14px;
+    height: 3px;
+    border-radius: 999px;
+    background: #dce2eb;
+}
+
+.clientes-progresso .ativo { background: var(--vermelho); }
+
 /* Contato */
 
 .contato {
     position: relative;
+    overflow: hidden;
+    padding: 110px 20px;
     background: var(--azul);
     color: white;
-    padding: 110px 20px;
     text-align: center;
-    overflow: hidden;
 }
 
 .contato::before,
 .contato::after {
-    content: '';
     position: absolute;
     width: 550px;
     height: 550px;
-    border: 1px solid rgba(255,255,255,.06);
     transform: rotate(45deg);
+    border: 1px solid rgba(255, 255, 255, .06);
+    content: '';
     pointer-events: none;
 }
 
-.contato::before { left: -350px; top: -300px; }
+.contato::before { top: -300px; left: -350px; }
 .contato::after { right: -350px; bottom: -300px; }
 
 .contato-conteudo {
@@ -678,15 +737,14 @@ p {
 }
 
 .contato h2 {
-    color: white;
-    font-size: clamp(32px, 4vw, 56px);
     margin-bottom: 22px;
+    font-size: clamp(32px, 4vw, 56px);
 }
 
 .contato p {
-    color: #d9e1ed;
     max-width: 680px;
     margin: 0 auto 35px;
+    color: #d9e1ed;
 }
 
 .botao-contato {
@@ -694,26 +752,26 @@ p {
     align-items: center;
     justify-content: center;
     gap: 22px;
-    background: var(--vermelho);
-    color: white;
     padding: 18px 30px;
     border-radius: 5px;
+    background: var(--vermelho);
+    color: white;
     font-size: 13px;
     font-weight: 600;
     transition: background .3s, transform .3s;
 }
 
 .botao-contato:hover {
-    background: #bd0c16;
     transform: translateY(-3px);
+    background: #bd0c16;
 }
 
-/* Rodapé */
+/* Rodapé e WhatsApp */
 
 footer {
+    padding: 65px 0 25px;
     background: var(--azul-escuro);
     color: white;
-    padding: 65px 0 25px;
 }
 
 .footer-grid {
@@ -725,14 +783,14 @@ footer {
 
 .footer-logo {
     width: 190px;
-    filter: brightness(0) invert(1);
     margin-bottom: 20px;
+    filter: brightness(0) invert(1);
 }
 
 footer h3 {
+    margin-bottom: 22px;
     font-size: 13px;
     font-weight: 600;
-    margin-bottom: 22px;
 }
 
 .footer-links {
@@ -743,8 +801,8 @@ footer h3 {
 
 .footer-links a,
 .footer-links span {
-    font-size: 12px;
     color: #aab6c8;
+    font-size: 12px;
 }
 
 .footer-links a:hover { color: white; }
@@ -755,20 +813,19 @@ footer h3 {
 }
 
 .footer-social a {
+    display: grid;
+    place-items: center;
     width: 38px;
     height: 38px;
-    border: 1px solid rgba(255,255,255,.2);
+    border: 1px solid rgba(255, 255, 255, .2);
     border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     font-size: 15px;
     transition: background .25s;
 }
 
 .footer-social a:hover {
-    background: var(--vermelho);
     border-color: var(--vermelho);
+    background: var(--vermelho);
 }
 
 .footer-final {
@@ -776,33 +833,26 @@ footer h3 {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    border-top: 1px solid rgba(255,255,255,.12);
     padding-top: 25px;
-}
-
-.footer-final span,
-.footer-final a {
-    font-size: 10px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
     color: #aab6c8;
+    font-size: 10px;
 }
-
-/* WhatsApp, animação e foco */
 
 .whatsapp {
     position: fixed;
+    z-index: 999;
     right: 28px;
     bottom: 28px;
+    display: grid;
+    place-items: center;
     width: 62px;
     height: 62px;
     border-radius: 50%;
     background: #25d366;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .17);
     color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     font-size: 33px;
-    z-index: 999;
-    box-shadow: 0 5px 20px rgba(0,0,0,.17);
     transition: transform .25s;
 }
 
@@ -811,38 +861,39 @@ footer h3 {
 .whatsapp-tooltip {
     position: absolute;
     right: 75px;
-    background: white;
-    color: var(--azul);
     padding: 12px 18px;
     border-radius: 5px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, .1);
+    color: var(--azul);
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
-    box-shadow: 0 5px 20px rgba(0,0,0,.1);
-    opacity: 0;
     visibility: hidden;
+    opacity: 0;
     transition: .25s;
 }
 
 .whatsapp:hover .whatsapp-tooltip {
-    opacity: 1;
     visibility: visible;
+    opacity: 1;
 }
 
 .js .reveal {
-    opacity: 0;
     transform: translateY(18px);
+    opacity: 0;
     transition: opacity .75s ease, transform .75s ease;
 }
 
 .js .reveal.visivel {
-    opacity: 1;
     transform: translateY(0);
+    opacity: 1;
 }
 
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+[tabindex]:focus-visible {
     outline: 2px solid #ec9a37;
     outline-offset: 4px;
 }
@@ -853,18 +904,15 @@ input:focus-visible {
     .segmento { padding: 25px 16px 18px; }
     .sobre-grid { gap: 5%; }
     .presenca-grid { padding: 40px; }
+    .clientes-lista { grid-auto-columns: 25%; }
 }
 
 @media (max-width: 768px) {
-    .busca {
-        top: 12px;
-        right: 12px;
-        padding: 0 8px;
-    }
-
+    .busca { top: 12px; right: 12px; padding: 0 8px; }
     .busca input { width: 58px; font-size: 11px; }
     .banner { min-height: 270px; }
     .banner-logo { width: min(42vw, 230px); }
+
     h2 { letter-spacing: -.9px; }
     .segmentos { padding: 15px 0 65px; }
     .cabecalho-secao { margin-bottom: 32px; }
@@ -875,20 +923,9 @@ input:focus-visible {
         gap: 16px 12px;
     }
 
-    .segmento {
-        min-height: 230px;
-        padding: 22px 18px 18px;
-    }
-
-    .segmento-icone {
-        font-size: 30px;
-        margin: 5px 0 22px;
-    }
-
-    .segmento:last-child {
-        grid-column: 1/-1;
-        min-height: 200px;
-    }
+    .segmento { min-height: 230px; padding: 22px 18px 18px; }
+    .segmento-icone { margin: 5px 0 22px; font-size: 30px; }
+    .segmento:last-child { grid-column: 1 / -1; min-height: 200px; }
 
     .sobre,
     .historia,
@@ -911,9 +948,9 @@ input:focus-visible {
 
     .timeline::before {
         top: 30px;
+        right: auto;
         bottom: 30px;
         left: 28px;
-        right: auto;
         width: 1px;
         height: auto;
     }
@@ -926,57 +963,40 @@ input:focus-visible {
     }
 
     .timeline-icone {
+        grid-row: span 2;
         width: 56px;
         height: 56px;
-        font-size: 20px;
         margin: 0;
-        grid-row: span 2;
+        font-size: 20px;
     }
 
-    .timeline-item h3 {
-        margin-top: 5px;
-        margin-bottom: 8px;
-    }
-
-    .diferenciais-grid {
-        grid-template-columns: 1fr;
-        gap: 45px;
-    }
-
+    .timeline-item h3 { margin-top: 5px; margin-bottom: 8px; }
+    .diferenciais-grid { grid-template-columns: 1fr; gap: 45px; }
     .diferencial-texto { padding-top: 20px; }
     .processos { margin-top: 42px; padding-top: 28px; }
     .manifesto p { font-size: 15px; }
     .presenca { padding: 0 0 65px; }
     .presenca-grid { padding: 40px 10px; }
     .presenca-visual i { font-size: 75px; }
+
+    .clientes { padding: 16px 0; }
+    .clientes-painel { padding-top: 22px; padding-bottom: 20px; }
+    .clientes-cabecalho { padding-bottom: 15px; }
+    .clientes-lista { grid-auto-columns: 50%; margin-top: 8px; }
+    .cliente { height: 86px; }
+    .cliente img { height: 56px; }
+
     .contato { padding: 75px 22px; }
-
-    .footer-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 35px 20px;
-    }
-
+    .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px 20px; }
     .footer-logo { width: 150px; }
-
-    .footer-final {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-    }
-
-    .whatsapp {
-        width: 54px;
-        height: 54px;
-        font-size: 29px;
-        bottom: 18px;
-        right: 18px;
-    }
-
+    .footer-final { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .whatsapp { right: 18px; bottom: 18px; width: 54px; height: 54px; font-size: 29px; }
     .whatsapp-tooltip { display: none; }
 }
 
 @media (max-width: 400px) {
     .busca { top: calc(24vw + 8px); }
+    .clientes-setas { gap: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -988,8 +1008,8 @@ input:focus-visible {
     }
 
     .js .reveal {
-        opacity: 1;
         transform: none;
+        opacity: 1;
     }
 }
 </style>
@@ -997,12 +1017,10 @@ input:focus-visible {
 
 <body>
 <header class="banner" id="inicio" aria-label="Apresentação Gondopar">
-    <img class="banner-imagem"
-         src="imagens/Banner%20inicial%20site.png"
+    <img class="banner-imagem" src="imagens/Banner%20inicial%20site.png"
          alt="Ambientação de mobiliários comerciais Gondopar">
     <div class="banner-degrade"></div>
-    <img class="banner-logo"
-         src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
+    <img class="banner-logo" src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
          alt="Gondopar">
 
     <form class="busca" id="formBusca" role="search">
@@ -1011,7 +1029,7 @@ input:focus-visible {
         <button type="submit" aria-label="Buscar">
             <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
         </button>
-        <div class="resultados-busca" id="resultadosBusca" aria-live="polite"></div>
+        <div class="resultados-busca" id="resultadosBusca" aria-live="polite" hidden></div>
     </form>
 
     <a class="banner-segmentos" href="#segmentos">
@@ -1076,7 +1094,6 @@ input:focus-visible {
             <div class="reveal">
                 <span class="sobretitulo">Sobre a Gondopar</span>
                 <h2>Uma indústria que transforma espaços.</h2>
-
                 <p>
                     A Gondopar é uma indústria especializada no desenvolvimento e na fabricação
                     de gôndolas e mobiliários comerciais especiais, atendendo projetos em todo
@@ -1090,7 +1107,6 @@ input:focus-visible {
                     Nosso compromisso é compreender as necessidades de cada mercado e transformar
                     projetos em ambientes comerciais eficientes e preparados para evoluir.
                 </p>
-
                 <div class="frase-destaque">
                     Entendemos o seu negócio e transformamos necessidades em soluções que geram valor.
                 </div>
@@ -1201,16 +1217,13 @@ input:focus-visible {
 
             <section class="processos reveal" id="processos" aria-labelledby="tituloProcessos">
                 <h3 id="tituloProcessos">Da engenharia à expedição</h3>
-
                 <div class="processos-grid">
                     <button class="processo-video" type="button"
                             data-video="videos/video_engenharia.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
                             <img src="imagens/capa_engenharia.png" alt="" loading="lazy" decoding="async">
-                            <span class="processo-play" aria-hidden="true">
-                                <i class="fa-solid fa-play"></i>
-                            </span>
+                            <span class="processo-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
                         </span>
                         <span class="processo-titulo">Projeto e engenharia</span>
                     </button>
@@ -1220,9 +1233,7 @@ input:focus-visible {
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
                             <img src="imagens/capa_producao.png" alt="" loading="lazy" decoding="async">
-                            <span class="processo-play" aria-hidden="true">
-                                <i class="fa-solid fa-play"></i>
-                            </span>
+                            <span class="processo-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
                         </span>
                         <span class="processo-titulo">Produção</span>
                     </button>
@@ -1232,9 +1243,7 @@ input:focus-visible {
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
                             <img src="imagens/capa_acabamento.png" alt="" loading="lazy" decoding="async">
-                            <span class="processo-play" aria-hidden="true">
-                                <i class="fa-solid fa-play"></i>
-                            </span>
+                            <span class="processo-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
                         </span>
                         <span class="processo-titulo">Acabamento</span>
                     </button>
@@ -1244,9 +1253,7 @@ input:focus-visible {
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
                             <img src="imagens/capa_expedicao.png" alt="" loading="lazy" decoding="async">
-                            <span class="processo-play" aria-hidden="true">
-                                <i class="fa-solid fa-play"></i>
-                            </span>
+                            <span class="processo-play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
                         </span>
                         <span class="processo-titulo">Montagem e expedição</span>
                     </button>
@@ -1286,6 +1293,51 @@ input:focus-visible {
         </div>
     </section>
 
+    <section class="clientes" id="clientes" aria-labelledby="tituloClientes">
+        <div class="container clientes-painel">
+            <div class="clientes-cabecalho">
+                <h2 id="tituloClientes">Nossos clientes</h2>
+                <div class="clientes-setas">
+                    <button id="clientesAnterior" type="button" aria-label="Ver clientes anteriores"
+                            aria-controls="listaClientes" disabled>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    </button>
+                    <button id="clientesProximo" type="button" aria-label="Ver próximos clientes"
+                            aria-controls="listaClientes">
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <ul class="clientes-lista" id="listaClientes" aria-labelledby="tituloClientes" tabindex="0">
+                <li class="cliente"><img src="imagens/LOGO_FARMARCAS-02.png" alt="Farmarcas" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_CLAMED.png" alt="Clamed" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_NISSEI.png" alt="Nissei" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_UNIPRE%C3%87O.webp" alt="Unipreço" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_MORIFARMA.png" alt="Morifarma" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_CALLFARMA.png" alt="Callfarma" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_CATARINENSE.png" alt="Catarinense" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_RAIA.png" alt="Raia" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_PAGUE%20MENOS.webp" alt="Pague Menos" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_HAVAN2.webp" alt="Havan" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_CASSOL.jpg" alt="Cassol" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_ASSA%C3%8D.png" alt="Assaí" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_HIPERZOO.png" alt="HiperZoo" loading="lazy"></li>
+                <li class="cliente">
+                    <img src="imagens/LOGO_COBASI2,.jpg" data-arquivo-alternativo="imagens/LOGO_COBASI2.jpg"
+                         alt="Cobasi" loading="lazy">
+                </li>
+                <li class="cliente"><img src="imagens/LOGO_PETZ.png" alt="Petz" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_BALAROTI.png" alt="Balaroti" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_DAJU.webp" alt="Daju" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_RIHAPPY.webp" alt="Ri Happy" loading="lazy"></li>
+                <li class="cliente"><img src="imagens/LOGO_KALUNGA.webp" alt="Kalunga" loading="lazy"></li>
+            </ul>
+
+            <div class="clientes-progresso" id="clientesProgresso" aria-hidden="true"></div>
+        </div>
+    </section>
+
     <section class="contato" id="contato">
         <div class="contato-conteudo reveal">
             <span class="sobretitulo">Vamos transformar seu negócio?</span>
@@ -1322,6 +1374,7 @@ input:focus-visible {
                     <a href="#historia">Nossa trajetória</a>
                     <a href="#estrutura">Nossa estrutura</a>
                     <a href="#presenca">Presença nacional</a>
+                    <a href="#clientes">Nossos clientes</a>
                 </div>
             </div>
 
@@ -1363,10 +1416,7 @@ input:focus-visible {
 
         <div class="footer-final">
             <span>© <span id="ano"></span> Gondopar. Todos os direitos reservados.</span>
-            <a href="#inicio">
-                Voltar ao topo
-                <i class="fa-solid fa-arrow-up"></i>
-            </a>
+            <a href="#inicio">Voltar ao topo <i class="fa-solid fa-arrow-up"></i></a>
         </div>
     </div>
 </footer>
@@ -1388,9 +1438,7 @@ input:focus-visible {
         </form>
     </div>
     <video id="videoEtapa" controls playsinline preload="none" aria-labelledby="tituloVideo"></video>
-    <p class="video-aviso" id="avisoVideo" role="status" hidden>
-        O vídeo não pôde ser carregado.
-    </p>
+    <p class="video-aviso" id="avisoVideo" role="status" hidden>O vídeo não pôde ser carregado.</p>
 </dialog>
 
 <script>
@@ -1399,100 +1447,152 @@ document.getElementById('ano').textContent = new Date().getFullYear();
 if ('IntersectionObserver' in window) {
     document.documentElement.classList.add('js');
 
-    const observer = new IntersectionObserver(
-        entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visivel');
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.08 }
-    );
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visivel');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.08 });
 
-    document.querySelectorAll('.reveal').forEach(elemento => {
-        observer.observe(elemento);
-    });
+    document.querySelectorAll('.reveal').forEach(elemento => observer.observe(elemento));
 }
 
 const paginas = [
-    { nome: 'Farmácia — FLEXPRO', termos: 'farmacia dermo gondolas balcao catalogo produtos', url: 'https://mkt-gond.github.io/FLEXPRO/index.html' },
-    { nome: 'Mercado', termos: 'mercado supermercado alimentar', url: '#segmentos' },
-    { nome: 'Home Center', termos: 'home center ferramentas construcao', url: '#segmentos' },
-    { nome: 'Variedades', termos: 'variedades comercio loja', url: '#segmentos' },
-    { nome: 'Self Checkout', termos: 'self checkout caixa tecnologia', url: '#segmentos' },
-    { nome: 'Sobre a Gondopar', termos: 'empresa gondopar institucional quem somos fachada', url: '#sobre' },
-    { nome: 'Nossa trajetória', termos: 'historia fundacao expansao', url: '#historia' },
-    { nome: 'Estrutura industrial', termos: 'industria fabrica equipe engenharia projetos', url: '#estrutura' },
-    { nome: 'Da engenharia à expedição', termos: 'videos etapas processos producao acabamento montagem', url: '#processos' },
-    { nome: 'Presença nacional', termos: 'brasil nacional atendimento', url: '#presenca' },
-    { nome: 'Contato e orçamento', termos: 'contato telefone whatsapp orcamento comercial', url: '#contato' }
+    ['Farmácia — FLEXPRO', 'farmacia dermo gondolas balcao catalogo produtos', 'https://mkt-gond.github.io/FLEXPRO/index.html'],
+    ['Mercado', 'mercado supermercado alimentar', '#segmentos'],
+    ['Home Center', 'home center ferramentas construcao', '#segmentos'],
+    ['Variedades', 'variedades comercio loja', '#segmentos'],
+    ['Self Checkout', 'self checkout caixa tecnologia', '#segmentos'],
+    ['Sobre a Gondopar', 'empresa gondopar institucional quem somos fachada', '#sobre'],
+    ['Nossa trajetória', 'historia fundacao expansao', '#historia'],
+    ['Estrutura industrial', 'industria fabrica equipe engenharia projetos', '#estrutura'],
+    ['Da engenharia à expedição', 'videos etapas processos producao acabamento montagem', '#processos'],
+    ['Presença nacional', 'brasil nacional atendimento', '#presenca'],
+    ['Nossos clientes', 'clientes marcas logos farmarcas clamed nissei unipreço morifarma callfarma catarinense raia pague menos havan cassol assaí hiperzoo cobasi balaroti daju ri happy kalunga', '#clientes'],
+    ['Contato e orçamento', 'contato telefone whatsapp orcamento comercial', '#contato']
 ];
 
+const formBusca = document.getElementById('formBusca');
 const campoBusca = document.getElementById('campoBusca');
 const resultadosBusca = document.getElementById('resultadosBusca');
-const formBusca = document.getElementById('formBusca');
 
 function normalizar(texto) {
-    return texto.toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
+    return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
 function pesquisar() {
     const termo = normalizar(campoBusca.value.trim());
     resultadosBusca.replaceChildren();
+    resultadosBusca.hidden = !termo;
 
-    if (!termo) {
-        resultadosBusca.style.display = 'none';
+    if (!termo) return;
+
+    const encontrados = paginas.filter(([nome, termos]) =>
+        normalizar(nome + ' ' + termos).includes(termo)
+    );
+
+    if (!encontrados.length) {
+        const aviso = document.createElement('span');
+        aviso.textContent = 'Nenhum resultado encontrado.';
+        resultadosBusca.append(aviso);
         return;
     }
 
-    const encontrados = paginas.filter(pagina =>
-        normalizar(pagina.nome + ' ' + pagina.termos).includes(termo)
-    );
-
-    if (encontrados.length === 0) {
-        const aviso = document.createElement('span');
-        aviso.textContent = 'Nenhum resultado encontrado.';
-        resultadosBusca.appendChild(aviso);
-    } else {
-        encontrados.forEach(pagina => {
-            const link = document.createElement('a');
-            link.href = pagina.url;
-            link.textContent = pagina.nome;
-
-            link.addEventListener('click', () => {
-                resultadosBusca.style.display = 'none';
-                campoBusca.value = '';
-            });
-
-            resultadosBusca.appendChild(link);
+    encontrados.forEach(([nome, , url]) => {
+        const link = document.createElement('a');
+        link.href = url;
+        link.textContent = nome;
+        link.addEventListener('click', () => {
+            resultadosBusca.hidden = true;
+            campoBusca.value = '';
         });
-    }
-
-    resultadosBusca.style.display = 'block';
+        resultadosBusca.append(link);
+    });
 }
 
 campoBusca.addEventListener('input', pesquisar);
-
 formBusca.addEventListener('submit', evento => {
     evento.preventDefault();
     pesquisar();
 });
 
 document.addEventListener('click', evento => {
-    if (!formBusca.contains(evento.target)) {
-        resultadosBusca.style.display = 'none';
-    }
+    if (!formBusca.contains(evento.target)) resultadosBusca.hidden = true;
 });
 
 document.addEventListener('keydown', evento => {
-    if (evento.key === 'Escape') {
-        resultadosBusca.style.display = 'none';
-    }
+    if (evento.key === 'Escape') resultadosBusca.hidden = true;
 });
+
+/* Carrossel de clientes */
+
+const listaClientes = document.getElementById('listaClientes');
+const clientesAnterior = document.getElementById('clientesAnterior');
+const clientesProximo = document.getElementById('clientesProximo');
+const clientesProgresso = document.getElementById('clientesProgresso');
+const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function atualizarClientes() {
+    const largura = listaClientes.clientWidth;
+    if (!largura) return;
+
+    const limite = listaClientes.scrollWidth - largura;
+    const posicao = listaClientes.scrollLeft;
+    const totalGrupos = Math.max(1, Math.ceil((limite - 1) / largura) + 1);
+    const grupoAtual = posicao >= limite - 2
+        ? totalGrupos - 1
+        : Math.round(posicao / largura);
+
+    clientesAnterior.disabled = posicao <= 2;
+    clientesProximo.disabled = posicao >= limite - 2;
+
+    if (clientesProgresso.childElementCount !== totalGrupos) {
+        const marcadores = Array.from({ length: totalGrupos }, () => document.createElement('span'));
+        clientesProgresso.replaceChildren(...marcadores);
+    }
+
+    Array.from(clientesProgresso.children).forEach((marca, indice) => {
+        marca.classList.toggle('ativo', indice === grupoAtual);
+    });
+}
+
+function moverClientes(direcao) {
+    listaClientes.scrollBy({
+        left: direcao * listaClientes.clientWidth,
+        behavior: reduzirMovimento.matches ? 'instant' : 'smooth'
+    });
+}
+
+clientesAnterior.addEventListener('click', () => moverClientes(-1));
+clientesProximo.addEventListener('click', () => moverClientes(1));
+listaClientes.addEventListener('scroll', atualizarClientes, { passive: true });
+window.addEventListener('resize', atualizarClientes);
+
+listaClientes.querySelectorAll('img').forEach(imagem => {
+    function tratarLogoIndisponivel() {
+        const arquivoAlternativo = imagem.dataset.arquivoAlternativo;
+
+        if (arquivoAlternativo) {
+            delete imagem.dataset.arquivoAlternativo;
+            imagem.src = arquivoAlternativo;
+            return;
+        }
+
+        const nome = document.createElement('span');
+        nome.className = 'cliente-nome';
+        nome.textContent = imagem.alt;
+        imagem.replaceWith(nome);
+    }
+
+    imagem.addEventListener('error', tratarLogoIndisponivel);
+    if (imagem.complete && !imagem.naturalWidth) tratarLogoIndisponivel();
+});
+
+atualizarClientes();
+
+/* Reprodução dos vídeos */
 
 const videoDialog = document.getElementById('videoDialog');
 const videoEtapa = document.getElementById('videoEtapa');
@@ -1507,15 +1607,13 @@ document.querySelectorAll('.processo-video').forEach(botao => {
         videoDialog.showModal();
 
         videoEtapa.play().catch(() => {
-            // Os controles do player ficam disponíveis se o navegador exigir outro toque.
+            // O player fica disponível para reprodução manual.
         });
     });
 });
 
 videoEtapa.addEventListener('error', () => {
-    if (videoDialog.open && videoEtapa.hasAttribute('src')) {
-        avisoVideo.hidden = false;
-    }
+    if (videoDialog.open && videoEtapa.hasAttribute('src')) avisoVideo.hidden = false;
 });
 
 videoDialog.addEventListener('close', () => {
