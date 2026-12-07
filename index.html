@@ -1,989 +1,942 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="robots" content="noindex, nofollow">
-    <title>Gondopar | Soluções e mobiliários especiais</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <style>
-        :root {
-            --vermelho: #df101b;
-            --azul: #142d52;
-            --azul-escuro: #0c1c35;
-            --cinza: #f5f6f8;
-            --texto: #555b64;
-            --branco: #ffffff;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 30px;
-        }
-
-        body {
-            font-family: 'Montserrat', Arial, sans-serif;
-            color: var(--azul);
-            background: white;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        button, input {
-            font-family: inherit;
-        }
-
-        img {
-            max-width: 100%;
-            display: block;
-        }
-
-        .container {
-            width: 88%;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        section {
-            scroll-margin-top: 30px;
-        }
-
-        .sobretitulo {
-            display: block;
-            color: var(--vermelho);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2.8px;
-            text-transform: uppercase;
-            margin-bottom: 18px;
-        }
-
-        h2 {
-            font-size: clamp(28px, 3.1vw, 46px);
-            font-weight: 700;
-            letter-spacing: -1.6px;
-            line-height: 1.2;
-        }
-
-        p {
-            font-size: 15px;
-            line-height: 1.9;
-            color: var(--texto);
-        }
-
-        .cabecalho-secao {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto 55px;
-        }
-
-        .cabecalho-secao p {
-            margin-top: 18px;
-        }
-
-        /* Banner e pesquisa */
-
-        .banner {
-            position: relative;
-            width: 100%;
-            height: 52.16vw;
-            max-height: 760px;
-            background: white;
-        }
-
-        .banner-imagem {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center top;
-        }
-
-        .banner-degrade {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(
-                to bottom,
-                rgba(255,255,255,.22) 0%,
-                transparent 34%,
-                transparent 80%,
-                #ffffff 100%
-            );
-        }
-
-        .banner-logo {
-            position: absolute;
-            z-index: 2;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            width: clamp(108px, 14vw, 200px);
-        }
-
-        .busca {
-            position: absolute;
-            z-index: 3;
-            top: 20px;
-            right: 2.5%;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-height: 36px;
-            border: 1px solid #e1e5eb;
-            border-radius: 999px;
-            padding: 0 12px;
-            background: white;
-            color: var(--azul);
-        }
-
-        .busca input {
-            background: transparent;
-            border: none;
-            color: inherit;
-            width: 94px;
-            font-size: 12px;
-        }
-
-        .busca input::placeholder {
-            color: var(--texto);
-        }
-
-        .busca button {
-            border: none;
-            background: none;
-            color: inherit;
-            cursor: pointer;
-        }
-
-        .resultados-busca {
-            display: none;
-            position: absolute;
-            right: 0;
-            top: calc(100% + 10px);
-            width: min(260px, 88vw);
-            background: white;
-            color: var(--azul);
-            box-shadow: 0 10px 30px rgba(0,0,0,.12);
-            border-radius: 6px;
-            z-index: 100;
-            overflow: hidden;
-        }
-
-        .resultados-busca a,
-        .resultados-busca span {
-            display: block;
-            padding: 14px 18px;
-            font-size: 13px;
-            border-bottom: 1px solid #eee;
-        }
-
-        .resultados-busca a:hover {
-            background: var(--cinza);
-        }
-
-        .banner-segmentos {
-            position: absolute;
-            z-index: 2;
-            left: 50%;
-            bottom: clamp(16px, 1.5vw, 24px);
-            transform: translateX(-50%);
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            min-height: 44px;
-            padding: 10px 20px;
-            border: 1px solid #e3e6eb;
-            border-radius: 999px;
-            background: var(--azul);
-            color: white;
-            box-shadow: 0 6px 20px rgba(20,45,82,.12);
-            font-size: clamp(12px, 1.2vw, 15px);
-            font-weight: 700;
-            white-space: nowrap;
-        }
-
-        .banner-segmentos:hover {
-            background: var(--azul-escuro);
-        }
-
-        /* Segmentos */
-
-        .segmentos {
-            padding: 10px 0 110px;
-            background: white;
-        }
-
-        .segmentos-grid {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0,1fr));
-            gap: 20px;
-        }
-
-        .segmento {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            min-height: 280px;
-            padding: 34px 24px 24px;
-            background: var(--cinza);
-            border: 1px solid #edf0f3;
-            border-radius: 6px;
-            transition: transform .35s, background .35s, box-shadow .35s;
-        }
-
-        .segmento.ativo:hover {
-            transform: translateY(-7px);
-            background: white;
-            box-shadow: 0 16px 40px rgba(20,45,82,.09);
-        }
-
-        .segmento-icone {
-            font-size: 37px;
-            color: var(--azul);
-            margin: 10px 0 35px;
-        }
-
-        .segmento h3 {
-            font-size: clamp(15px, 1.4vw, 20px);
-            font-weight: 700;
-            letter-spacing: -.5px;
-            margin-bottom: 12px;
-        }
-
-        .segmento p {
-            font-size: 12px;
-            line-height: 1.7;
-            margin-bottom: 24px;
-        }
-
-        .segmento-rodape {
-            margin-top: auto;
-            padding-top: 16px;
-            border-top: 1px solid #dce1e7;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 5px;
-            font-size: 10px;
-            font-weight: 600;
-            color: #7b828b;
-        }
-
-        .segmento.ativo .segmento-rodape {
-            color: var(--vermelho);
-        }
-
-        .segmento-rodape i {
-            font-size: 15px;
-        }
-
-        .novidade {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            font-size: 8px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            color: var(--vermelho);
-        }
-
-        /* Sobre a empresa */
-
-        .sobre {
-            padding: 115px 0;
-            background: var(--cinza);
-        }
-
-        .sobre-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8%;
-            align-items: center;
-        }
-
-        .sobre h2 {
-            margin-bottom: 28px;
-        }
-
-        .sobre p {
-            margin-bottom: 18px;
-        }
-
-        .frase-destaque {
-            margin-top: 28px;
-            border-left: 3px solid var(--vermelho);
-            padding-left: 22px;
-            font-size: 15px;
-            font-weight: 600;
-            line-height: 1.8;
-        }
-
-        .video-placeholder {
-            position: relative;
-            aspect-ratio: 16/11;
-            background: linear-gradient(145deg, #e5e8ed, #d5dae2);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 14px;
-            text-align: center;
-            padding: 30px;
-            border-radius: 4px;
-        }
-
-        .video-placeholder i {
-            font-size: 40px;
-            color: #8b97a8;
-        }
-
-        .video-placeholder span {
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .video-placeholder small {
-            font-size: 11px;
-            color: #687383;
-        }
-
-        .legenda {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-top: 15px;
-            font-size: 10px;
-            letter-spacing: 1.3px;
-            text-transform: uppercase;
-            color: #79818d;
-        }
-
-        /* Trajetória */
-
-        .historia {
-            padding: 110px 0;
-            background: white;
-        }
-
-        .timeline {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0,1fr));
-            gap: 25px;
-            position: relative;
-            margin-top: 65px;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            height: 1px;
-            background: #d8dfe8;
-            left: 10%;
-            right: 10%;
-            top: 33px;
-        }
-
-        .timeline-item {
-            position: relative;
-            text-align: center;
-        }
-
-        .timeline-icone {
-            width: 68px;
-            height: 68px;
-            border: 1px solid #dce2e9;
-            border-radius: 50%;
-            background: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 28px;
-            color: var(--vermelho);
-            font-size: 23px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .timeline-item:last-child .timeline-icone {
-            background: var(--azul);
-            border-color: var(--azul);
-            color: white;
-        }
-
-        .timeline-item h3 {
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: .8px;
-            margin-bottom: 12px;
-        }
-
-        .timeline-item p {
-            font-size: 12px;
-            line-height: 1.8;
-        }
-
-        /* Estrutura industrial */
-
-        .diferenciais {
-            padding: 110px 0;
-            background: var(--cinza);
-        }
-
-        .diferenciais-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0,1fr));
-            gap: 35px;
-        }
-
-        .diferencial-imagem {
-            aspect-ratio: 4/3;
-            background: linear-gradient(145deg, #e5e8ed, #d5dae2);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 16px;
-            border-radius: 4px;
-        }
-
-        .diferencial-imagem i {
-            font-size: 36px;
-            color: #8b97a8;
-        }
-
-        .diferencial-imagem span {
-            color: #687383;
-            font-size: 11px;
-        }
-
-        .diferencial-texto {
-            padding: 28px 0 0;
-        }
-
-        .diferencial-numero {
-            display: block;
-            font-size: 11px;
-            color: var(--vermelho);
-            font-weight: 700;
-            letter-spacing: 2px;
-            margin-bottom: 12px;
-        }
-
-        .diferencial h3 {
-            font-size: 21px;
-            letter-spacing: -.6px;
-            line-height: 1.4;
-            margin-bottom: 14px;
-        }
-
-        .diferencial p {
-            font-size: 13px;
-        }
-
-        /* Compromisso */
-
-        .manifesto {
-            background: white;
-            padding: 100px 0;
-            text-align: center;
-        }
-
-        .manifesto-conteudo {
-            max-width: 850px;
-            margin: auto;
-        }
-
-        .manifesto h2 {
-            margin-bottom: 24px;
-        }
-
-        .manifesto p {
-            font-size: 17px;
-            line-height: 1.9;
-        }
-
-        .linha-vermelha {
-            width: 45px;
-            height: 3px;
-            background: var(--vermelho);
-            margin: 35px auto 0;
-        }
-
-        /* Presença nacional */
-
-        .presenca {
-            padding: 75px 0 90px;
-            background: white;
-        }
-
-        .presenca-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 1fr;
-            align-items: center;
-            gap: 8%;
-            padding: 65px;
-            border-top: 1px solid #e3e6eb;
-            border-bottom: 1px solid #e3e6eb;
-        }
-
-        .presenca h2 {
-            margin-bottom: 22px;
-        }
-
-        .presenca-visual {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .presenca-visual i {
-            font-size: 100px;
-            color: #d8dfe8;
-        }
-
-        .presenca-visual span {
-            font-size: 12px;
-            font-weight: 600;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        /* Contato */
-
-        .contato {
-            position: relative;
-            background: var(--azul);
-            color: white;
-            padding: 110px 20px;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .contato::before,
-        .contato::after {
-            content: '';
-            position: absolute;
-            width: 550px;
-            height: 550px;
-            border: 1px solid rgba(255,255,255,.06);
-            transform: rotate(45deg);
-            pointer-events: none;
-        }
-
-        .contato::before {
-            left: -350px;
-            top: -300px;
-        }
-
-        .contato::after {
-            right: -350px;
-            bottom: -300px;
-        }
-
-        .contato-conteudo {
-            position: relative;
-            z-index: 1;
-            max-width: 850px;
-            margin: auto;
-        }
-
-        .contato .sobretitulo {
-            color: #e3e8ef;
-            font-size: 10px;
-        }
-
-        .contato h2 {
-            color: white;
-            font-size: clamp(32px, 4vw, 56px);
-            margin-bottom: 22px;
-        }
-
-        .contato p {
-            color: #d9e1ed;
-            max-width: 680px;
-            margin: 0 auto 35px;
-        }
-
-        .botao-contato {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 22px;
-            background: var(--vermelho);
-            color: white;
-            padding: 18px 30px;
-            border-radius: 5px;
-            font-size: 13px;
-            font-weight: 600;
-            transition: background .3s, transform .3s;
-        }
-
-        .botao-contato:hover {
-            background: #bd0c16;
-            transform: translateY(-3px);
-        }
-
-        /* Rodapé */
-
-        footer {
-            background: var(--azul-escuro);
-            color: white;
-            padding: 65px 0 25px;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1.5fr 1fr 1fr 1fr;
-            gap: 40px;
-            padding-bottom: 45px;
-        }
-
-        .footer-logo {
-            width: 190px;
-            filter: brightness(0) invert(1);
-            margin-bottom: 20px;
-        }
-
-        footer p {
-            color: #aab6c8;
-            font-size: 12px;
-        }
-
-        footer h3 {
-            font-size: 13px;
-            font-weight: 600;
-            margin-bottom: 22px;
-        }
-
-        .footer-links {
-            display: flex;
-            flex-direction: column;
-            gap: 13px;
-        }
-
-        .footer-links a,
-        .footer-links span {
-            font-size: 12px;
-            color: #aab6c8;
-        }
-
-        .footer-links a:hover {
-            color: white;
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 12px;
-        }
-
-        .footer-social a {
-            width: 38px;
-            height: 38px;
-            border: 1px solid rgba(255,255,255,.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 15px;
-            transition: background .25s;
-        }
-
-        .footer-social a:hover {
-            background: var(--vermelho);
-            border-color: var(--vermelho);
-        }
-
-        .footer-final {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            border-top: 1px solid rgba(255,255,255,.12);
-            padding-top: 25px;
-        }
-
-        .footer-final span,
-        .footer-final a {
-            font-size: 10px;
-            color: #aab6c8;
-        }
-
-        /* WhatsApp */
-
-        .whatsapp {
-            position: fixed;
-            right: 28px;
-            bottom: 28px;
-            width: 62px;
-            height: 62px;
-            border-radius: 50%;
-            background: #25d366;
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 33px;
-            z-index: 999;
-            box-shadow: 0 5px 20px rgba(0,0,0,.17);
-            transition: transform .25s;
-        }
-
-        .whatsapp:hover {
-            transform: scale(1.07);
-        }
-
-        .whatsapp-tooltip {
-            position: absolute;
-            right: 75px;
-            background: white;
-            color: var(--azul);
-            padding: 12px 18px;
-            border-radius: 5px;
-            font-size: 12px;
-            font-weight: 600;
-            white-space: nowrap;
-            box-shadow: 0 5px 20px rgba(0,0,0,.1);
-            opacity: 0;
-            visibility: hidden;
-            transition: .25s;
-        }
-
-        .whatsapp:hover .whatsapp-tooltip {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* Animações e foco */
-
-        .js .reveal {
-            opacity: 0;
-            transform: translateY(18px);
-            transition: opacity .75s ease, transform .75s ease;
-        }
-
-        .js .reveal.visivel {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        a:focus-visible,
-        button:focus-visible,
-        input:focus-visible {
-            outline: 2px solid #ec9a37;
-            outline-offset: 4px;
-        }
-
-        @media (max-width: 1100px) {
-            .container {
-                width: 90%;
-            }
-
-            .segmentos-grid {
-                gap: 12px;
-            }
-
-            .segmento {
-                padding: 25px 16px 18px;
-            }
-
-            .sobre-grid {
-                gap: 5%;
-            }
-
-            .presenca-grid {
-                padding: 40px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .busca {
-                top: 12px;
-                right: 12px;
-                padding: 0 8px;
-            }
-
-            .busca input {
-                width: 58px;
-                font-size: 11px;
-            }
-
-            .banner {
-                min-height: 270px;
-            }
-
-            h2 {
-                letter-spacing: -.9px;
-            }
-
-            .segmentos {
-                padding: 15px 0 65px;
-            }
-
-            .cabecalho-secao {
-                margin-bottom: 32px;
-            }
-
-            .segmentos-grid {
-                grid-template-columns: repeat(2, minmax(0,1fr));
-                gap: 12px;
-            }
-
-            .segmento {
-                min-height: 230px;
-                padding: 22px 18px 18px;
-            }
-
-            .segmento-icone {
-                font-size: 30px;
-                margin: 5px 0 22px;
-            }
-
-            .segmento:last-child {
-                grid-column: 1/-1;
-                min-height: 200px;
-            }
-
-            .sobre,
-            .historia,
-            .diferenciais,
-            .manifesto {
-                padding: 65px 0;
-            }
-
-            .sobre-grid,
-            .presenca-grid {
-                grid-template-columns: 1fr;
-                gap: 35px;
-            }
-
-            .timeline {
-                grid-template-columns: 1fr;
-                gap: 30px;
-                margin-top: 40px;
-            }
-
-            .timeline::before {
-                top: 30px;
-                bottom: 30px;
-                left: 28px;
-                right: auto;
-                width: 1px;
-                height: auto;
-            }
-
-            .timeline-item {
-                display: grid;
-                grid-template-columns: 56px 1fr;
-                column-gap: 20px;
-                text-align: left;
-            }
-
-            .timeline-icone {
-                width: 56px;
-                height: 56px;
-                font-size: 20px;
-                margin: 0;
-                grid-row: span 2;
-            }
-
-            .timeline-item h3 {
-                margin-top: 5px;
-                margin-bottom: 8px;
-            }
-
-            .diferenciais-grid {
-                grid-template-columns: 1fr;
-                gap: 45px;
-            }
-
-            .diferencial-texto {
-                padding-top: 20px;
-            }
-
-            .manifesto p {
-                font-size: 15px;
-            }
-
-            .presenca {
-                padding: 0 0 65px;
-            }
-
-            .presenca-grid {
-                padding: 40px 10px;
-            }
-
-            .presenca-visual i {
-                font-size: 75px;
-            }
-
-            .contato {
-                padding: 75px 22px;
-            }
-
-            .footer-grid {
-                grid-template-columns: repeat(2, minmax(0,1fr));
-                gap: 35px 20px;
-            }
-
-            .footer-logo {
-                width: 150px;
-            }
-
-            .footer-final {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 12px;
-            }
-
-            .whatsapp {
-                width: 54px;
-                height: 54px;
-                font-size: 29px;
-                bottom: 18px;
-                right: 18px;
-            }
-
-            .whatsapp-tooltip {
-                display: none;
-            }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            *, *::before, *::after {
-                transition: none !important;
-                animation: none !important;
-            }
-
-            .js .reveal {
-                opacity: 1;
-                transform: none;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Gondopar | Soluções e mobiliários especiais</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+    --vermelho: #df101b;
+    --azul: #142d52;
+    --azul-escuro: #0c1c35;
+    --cinza: #f5f6f8;
+    --texto: #555b64;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: var(--azul);
+    background: white;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input {
+    font-family: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 88%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+section {
+    scroll-margin-top: 30px;
+}
+
+.sobretitulo {
+    display: block;
+    color: var(--vermelho);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.8px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: clamp(28px, 3.1vw, 46px);
+    font-weight: 700;
+    letter-spacing: -1.6px;
+    line-height: 1.2;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--texto);
+}
+
+.cabecalho-secao {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 55px;
+}
+
+.cabecalho-secao p {
+    margin-top: 18px;
+}
+
+/* Banner e pesquisa */
+
+.banner {
+    position: relative;
+    width: 100%;
+    height: 52.16vw;
+    max-height: 760px;
+    background: white;
+}
+
+.banner-imagem {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.banner-degrade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(255,255,255,.22) 0%,
+        transparent 34%,
+        transparent 80%,
+        white 100%
+    );
+}
+
+.banner-logo {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(124px, 19vw, 265px);
+}
+
+.busca {
+    position: absolute;
+    z-index: 3;
+    top: 20px;
+    right: 2.5%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    border: 1px solid #e1e5eb;
+    border-radius: 999px;
+    padding: 0 12px;
+    background: white;
+    color: var(--azul);
+}
+
+.busca input {
+    background: transparent;
+    border: none;
+    color: inherit;
+    width: 94px;
+    font-size: 12px;
+}
+
+.busca input::placeholder {
+    color: var(--texto);
+}
+
+.busca button {
+    border: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.resultados-busca {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: min(260px, 88vw);
+    background: white;
+    color: var(--azul);
+    box-shadow: 0 10px 30px rgba(0,0,0,.12);
+    border-radius: 6px;
+    z-index: 100;
+    overflow: hidden;
+}
+
+.resultados-busca a,
+.resultados-busca span {
+    display: block;
+    padding: 14px 18px;
+    font-size: 13px;
+    border-bottom: 1px solid #eee;
+}
+
+.resultados-busca a:hover {
+    background: var(--cinza);
+}
+
+.banner-segmentos {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: clamp(16px, 1.5vw, 24px);
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 1px solid #e3e6eb;
+    border-radius: 999px;
+    background: var(--azul);
+    color: white;
+    box-shadow: 0 6px 20px rgba(20,45,82,.12);
+    font-size: clamp(12px, 1.2vw, 15px);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.banner-segmentos:hover {
+    background: var(--azul-escuro);
+}
+
+/* Segmentos */
+
+.segmentos {
+    padding: 10px 0 110px;
+    background: white;
+}
+
+.segmentos-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.segmento {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 280px;
+    padding: 34px 24px 24px;
+    background: var(--cinza);
+    border: 1px solid #edf0f3;
+    border-radius: 6px;
+    transition: transform .35s, background .35s, box-shadow .35s;
+}
+
+.segmento.ativo:hover {
+    transform: translateY(-7px);
+    background: white;
+    box-shadow: 0 16px 40px rgba(20,45,82,.09);
+}
+
+.segmento-icone {
+    font-size: 37px;
+    color: var(--azul);
+    margin: 10px 0 35px;
+}
+
+.segmento h3 {
+    font-size: clamp(15px, 1.4vw, 20px);
+    font-weight: 700;
+    letter-spacing: -.5px;
+    margin-bottom: 12px;
+}
+
+.segmento p {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.segmento-rodape {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #dce1e7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #7b828b;
+}
+
+.segmento.ativo .segmento-rodape {
+    color: var(--vermelho);
+}
+
+.segmento-rodape i {
+    font-size: 15px;
+}
+
+.novidade {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--vermelho);
+}
+
+/* Sobre a empresa */
+
+.sobre {
+    padding: 115px 0;
+    background: var(--cinza);
+}
+
+.sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: center;
+}
+
+.sobre h2 {
+    margin-bottom: 28px;
+}
+
+.sobre p {
+    margin-bottom: 18px;
+}
+
+.frase-destaque {
+    margin-top: 28px;
+    border-left: 3px solid var(--vermelho);
+    padding-left: 22px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.8;
+}
+
+.video-placeholder {
+    position: relative;
+    aspect-ratio: 16/11;
+    background: linear-gradient(145deg, #e5e8ed, #d5dae2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    text-align: center;
+    padding: 30px;
+    border-radius: 4px;
+}
+
+.video-placeholder i {
+    font-size: 40px;
+    color: #8b97a8;
+}
+
+.video-placeholder span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.video-placeholder small {
+    font-size: 11px;
+    color: #687383;
+}
+
+.legenda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    font-size: 10px;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: #79818d;
+}
+
+/* Trajetória */
+
+.historia {
+    padding: 110px 0;
+    background: white;
+}
+
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 25px;
+    position: relative;
+    margin-top: 65px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    height: 1px;
+    background: #d8dfe8;
+    left: 10%;
+    right: 10%;
+    top: 33px;
+}
+
+.timeline-item {
+    position: relative;
+    text-align: center;
+}
+
+.timeline-icone {
+    width: 68px;
+    height: 68px;
+    border: 1px solid #dce2e9;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 28px;
+    color: var(--vermelho);
+    font-size: 23px;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-item:last-child .timeline-icone {
+    background: var(--azul);
+    border-color: var(--azul);
+    color: white;
+}
+
+.timeline-item h3 {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    margin-bottom: 12px;
+}
+
+.timeline-item p {
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Estrutura industrial */
+
+.diferenciais {
+    padding: 110px 0;
+    background: var(--cinza);
+}
+
+.diferenciais-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px;
+}
+
+.diferencial-imagem {
+    aspect-ratio: 4/3;
+    background: linear-gradient(145deg, #e5e8ed, #d5dae2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    border-radius: 4px;
+}
+
+.diferencial-imagem i {
+    font-size: 36px;
+    color: #8b97a8;
+}
+
+.diferencial-imagem span {
+    color: #687383;
+    font-size: 11px;
+}
+
+.diferencial-texto {
+    padding: 28px 0 0;
+}
+
+.diferencial-numero {
+    display: block;
+    font-size: 11px;
+    color: var(--vermelho);
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.diferencial h3 {
+    font-size: 21px;
+    letter-spacing: -.6px;
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+.diferencial p {
+    font-size: 13px;
+}
+
+/* Compromisso */
+
+.manifesto {
+    background: white;
+    padding: 100px 0;
+    text-align: center;
+}
+
+.manifesto-conteudo {
+    max-width: 850px;
+    margin: auto;
+}
+
+.manifesto h2 {
+    margin-bottom: 24px;
+}
+
+.manifesto p {
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+.linha-vermelha {
+    width: 45px;
+    height: 3px;
+    background: var(--vermelho);
+    margin: 35px auto 0;
+}
+
+/* Presença nacional */
+
+.presenca {
+    padding: 75px 0 90px;
+    background: white;
+}
+
+.presenca-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 8%;
+    padding: 65px;
+    border-top: 1px solid #e3e6eb;
+    border-bottom: 1px solid #e3e6eb;
+}
+
+.presenca h2 {
+    margin-bottom: 22px;
+}
+
+.presenca-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.presenca-visual i {
+    font-size: 100px;
+    color: #d8dfe8;
+}
+
+.presenca-visual span {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Contato */
+
+.contato {
+    position: relative;
+    background: var(--azul);
+    color: white;
+    padding: 110px 20px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.contato::before,
+.contato::after {
+    content: '';
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border: 1px solid rgba(255,255,255,.06);
+    transform: rotate(45deg);
+    pointer-events: none;
+}
+
+.contato::before {
+    left: -350px;
+    top: -300px;
+}
+
+.contato::after {
+    right: -350px;
+    bottom: -300px;
+}
+
+.contato-conteudo {
+    position: relative;
+    z-index: 1;
+    max-width: 850px;
+    margin: auto;
+}
+
+.contato .sobretitulo {
+    color: #e3e8ef;
+    font-size: 10px;
+}
+
+.contato h2 {
+    color: white;
+    font-size: clamp(32px, 4vw, 56px);
+    margin-bottom: 22px;
+}
+
+.contato p {
+    color: #d9e1ed;
+    max-width: 680px;
+    margin: 0 auto 35px;
+}
+
+.botao-contato {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    background: var(--vermelho);
+    color: white;
+    padding: 18px 30px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background .3s, transform .3s;
+}
+
+.botao-contato:hover {
+    background: #bd0c16;
+    transform: translateY(-3px);
+}
+
+/* Rodapé */
+
+footer {
+    background: var(--azul-escuro);
+    color: white;
+    padding: 65px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+.footer-logo {
+    width: 190px;
+    filter: brightness(0) invert(1);
+    margin-bottom: 20px;
+}
+
+footer h3 {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 22px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-links a,
+.footer-links span {
+    font-size: 12px;
+    color: #aab6c8;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-social {
+    display: flex;
+    gap: 12px;
+}
+
+.footer-social a {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: background .25s;
+}
+
+.footer-social a:hover {
+    background: var(--vermelho);
+    border-color: var(--vermelho);
+}
+
+.footer-final {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 25px;
+}
+
+.footer-final span,
+.footer-final a {
+    font-size: 10px;
+    color: #aab6c8;
+}
+
+/* WhatsApp */
+
+.whatsapp {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: #25d366;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 33px;
+    z-index: 999;
+    box-shadow: 0 5px 20px rgba(0,0,0,.17);
+    transition: transform .25s;
+}
+
+.whatsapp:hover {
+    transform: scale(1.07);
+}
+
+.whatsapp-tooltip {
+    position: absolute;
+    right: 75px;
+    background: white;
+    color: var(--azul);
+    padding: 12px 18px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 5px 20px rgba(0,0,0,.1);
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s;
+}
+
+.whatsapp:hover .whatsapp-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Animações e foco */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .75s ease, transform .75s ease;
+}
+
+.js .reveal.visivel {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #ec9a37;
+    outline-offset: 4px;
+}
+
+@media (max-width: 1100px) {
+    .container { width: 90%; }
+    .segmentos-grid { gap: 12px; }
+    .segmento { padding: 25px 16px 18px; }
+    .sobre-grid { gap: 5%; }
+    .presenca-grid { padding: 40px; }
+}
+
+@media (max-width: 768px) {
+    .busca {
+        top: 12px;
+        right: 12px;
+        padding: 0 8px;
+    }
+
+    .busca input {
+        width: 58px;
+        font-size: 11px;
+    }
+
+    .banner {
+        min-height: 270px;
+    }
+
+    .banner-logo {
+        width: clamp(120px, 32vw, 196px);
+    }
+
+    h2 { letter-spacing: -.9px; }
+    .segmentos { padding: 15px 0 65px; }
+    .cabecalho-secao { margin-bottom: 32px; }
+
+    .segmentos-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .segmento {
+        min-height: 230px;
+        padding: 22px 18px 18px;
+    }
+
+    .segmento-icone {
+        font-size: 30px;
+        margin: 5px 0 22px;
+    }
+
+    .segmento:last-child {
+        grid-column: 1/-1;
+        min-height: 200px;
+    }
+
+    .sobre,
+    .historia,
+    .diferenciais,
+    .manifesto {
+        padding: 65px 0;
+    }
+
+    .sobre-grid,
+    .presenca-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .timeline {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .timeline::before {
+        top: 30px;
+        bottom: 30px;
+        left: 28px;
+        right: auto;
+        width: 1px;
+        height: auto;
+    }
+
+    .timeline-item {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        column-gap: 20px;
+        text-align: left;
+    }
+
+    .timeline-icone {
+        width: 56px;
+        height: 56px;
+        font-size: 20px;
+        margin: 0;
+        grid-row: span 2;
+    }
+
+    .timeline-item h3 {
+        margin-top: 5px;
+        margin-bottom: 8px;
+    }
+
+    .diferenciais-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .diferencial-texto { padding-top: 20px; }
+    .manifesto p { font-size: 15px; }
+    .presenca { padding: 0 0 65px; }
+    .presenca-grid { padding: 40px 10px; }
+    .presenca-visual i { font-size: 75px; }
+    .contato { padding: 75px 22px; }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px 20px;
+    }
+
+    .footer-logo { width: 150px; }
+
+    .footer-final {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .whatsapp {
+        width: 54px;
+        height: 54px;
+        font-size: 29px;
+        bottom: 18px;
+        right: 18px;
+    }
+
+    .whatsapp-tooltip { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+
+    *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
 </head>
 
 <body>
