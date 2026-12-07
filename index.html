@@ -133,7 +133,7 @@ p {
     top: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: clamp(124px, 19vw, 265px);
+    width: min(26vw, 360px);
 }
 
 .busca {
@@ -812,7 +812,7 @@ input:focus-visible {
     }
 
     .banner-logo {
-        width: clamp(120px, 32vw, 196px);
+        width: min(42vw, 230px);
     }
 
     h2 { letter-spacing: -.9px; }
@@ -921,6 +921,12 @@ input:focus-visible {
     }
 
     .whatsapp-tooltip { display: none; }
+}
+
+@media (max-width: 400px) {
+    .busca {
+        top: calc(24vw + 8px);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
