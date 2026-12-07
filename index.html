@@ -312,7 +312,7 @@ p {
 
 .sobre-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8%;
     align-items: center;
 }
@@ -334,33 +334,13 @@ p {
     line-height: 1.8;
 }
 
-.video-placeholder {
-    position: relative;
+.foto-fachada {
+    width: 100%;
     aspect-ratio: 16/11;
-    background: linear-gradient(145deg, #e5e8ed, #d5dae2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    text-align: center;
-    padding: 30px;
+    object-fit: cover;
+    object-position: center;
     border-radius: 4px;
-}
-
-.video-placeholder i {
-    font-size: 40px;
-    color: #8b97a8;
-}
-
-.video-placeholder span {
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.video-placeholder small {
-    font-size: 11px;
-    color: #687383;
+    background: #e5e8ed;
 }
 
 .legenda {
@@ -453,24 +433,12 @@ p {
 }
 
 .diferencial-imagem {
+    width: 100%;
     aspect-ratio: 4/3;
-    background: linear-gradient(145deg, #e5e8ed, #d5dae2);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
+    object-fit: cover;
+    object-position: center;
     border-radius: 4px;
-}
-
-.diferencial-imagem i {
-    font-size: 36px;
-    color: #8b97a8;
-}
-
-.diferencial-imagem span {
-    color: #687383;
-    font-size: 11px;
+    background: #e5e8ed;
 }
 
 .diferencial-texto {
@@ -1070,18 +1038,18 @@ input:focus-visible {
                     </div>
                 </div>
 
-                <div class="reveal">
-                    <div class="video-placeholder">
-                        <i class="fa-solid fa-film"></i>
-                        <span>Vídeo institucional</span>
-                        <small>Espaço reservado para conteúdo audiovisual</small>
-                    </div>
+                <figure class="reveal">
+                    <img class="foto-fachada"
+                         src="imagens/imagem_fachada.png"
+                         alt="Fachada da Gondopar"
+                         loading="lazy"
+                         decoding="async">
 
-                    <div class="legenda">
+                    <figcaption class="legenda">
                         <span>Conheça a Gondopar</span>
                         <span>Institucional</span>
-                    </div>
-                </div>
+                    </figcaption>
+                </figure>
             </div>
         </section>
 
@@ -1137,10 +1105,11 @@ input:focus-visible {
 
                 <div class="diferenciais-grid">
                     <article class="diferencial reveal">
-                        <div class="diferencial-imagem">
-                            <i class="fa-solid fa-industry"></i>
-                            <span>Foto da estrutura fabril</span>
-                        </div>
+                        <img class="diferencial-imagem"
+                             src="imagens/imagem_tecnologia.png"
+                             alt="Estrutura e tecnologia de produção da Gondopar"
+                             loading="lazy"
+                             decoding="async">
 
                         <div class="diferencial-texto">
                             <span class="diferencial-numero">01</span>
@@ -1154,10 +1123,11 @@ input:focus-visible {
                     </article>
 
                     <article class="diferencial reveal">
-                        <div class="diferencial-imagem">
-                            <i class="fa-solid fa-people-group"></i>
-                            <span>Foto da equipe</span>
-                        </div>
+                        <img class="diferencial-imagem"
+                             src="imagens/imagem_funcionarios.png"
+                             alt="Equipe da Gondopar"
+                             loading="lazy"
+                             decoding="async">
 
                         <div class="diferencial-texto">
                             <span class="diferencial-numero">02</span>
@@ -1171,10 +1141,11 @@ input:focus-visible {
                     </article>
 
                     <article class="diferencial reveal">
-                        <div class="diferencial-imagem">
-                            <i class="fa-solid fa-compass-drafting"></i>
-                            <span>Foto de projetos e engenharia</span>
-                        </div>
+                        <img class="diferencial-imagem"
+                             src="imagens/imagem_projetos.png"
+                             alt="Projetos e engenharia da Gondopar"
+                             loading="lazy"
+                             decoding="async">
 
                         <div class="diferencial-texto">
                             <span class="diferencial-numero">03</span>
@@ -1303,7 +1274,6 @@ input:focus-visible {
 
                     <div class="footer-links" style="margin-top:22px">
                         <a href="#contato">Fale conosco</a>
-
                         <a href="https://www.gondopar.com.br/"
                            target="_blank"
                            rel="noopener noreferrer">
@@ -1333,145 +1303,145 @@ input:focus-visible {
         <span class="whatsapp-tooltip">Fale com a Gondopar</span>
     </a>
 
-    <script>
-        document.getElementById('ano').textContent = new Date().getFullYear();
+<script>
+document.getElementById('ano').textContent = new Date().getFullYear();
 
-        if ('IntersectionObserver' in window) {
-            document.documentElement.classList.add('js');
+if ('IntersectionObserver' in window) {
+    document.documentElement.classList.add('js');
 
-            const observer = new IntersectionObserver(
-                entries => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('visivel');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                },
-                { threshold: 0.08 }
-            );
-
-            document.querySelectorAll('.reveal').forEach(elemento => {
-                observer.observe(elemento);
+    const observer = new IntersectionObserver(
+        entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visivel');
+                    observer.unobserve(entry.target);
+                }
             });
-        }
+        },
+        { threshold: 0.08 }
+    );
 
-        const paginas = [
-            {
-                nome: 'Farmácia — FLEXPRO',
-                termos: 'farmacia dermo gondolas balcao catalogo produtos',
-                url: 'https://mkt-gond.github.io/FLEXPRO/index.html'
-            },
-            {
-                nome: 'Mercado',
-                termos: 'mercado supermercado alimentar',
-                url: '#segmentos'
-            },
-            {
-                nome: 'Home Center',
-                termos: 'home center ferramentas construcao',
-                url: '#segmentos'
-            },
-            {
-                nome: 'Variedades',
-                termos: 'variedades comercio loja',
-                url: '#segmentos'
-            },
-            {
-                nome: 'Self Checkout',
-                termos: 'self checkout caixa tecnologia',
-                url: '#segmentos'
-            },
-            {
-                nome: 'Sobre a Gondopar',
-                termos: 'empresa gondopar institucional quem somos',
-                url: '#sobre'
-            },
-            {
-                nome: 'Nossa trajetória',
-                termos: 'historia fundacao expansao',
-                url: '#historia'
-            },
-            {
-                nome: 'Estrutura industrial',
-                termos: 'industria fabrica equipe engenharia projetos',
-                url: '#estrutura'
-            },
-            {
-                nome: 'Presença nacional',
-                termos: 'brasil nacional atendimento',
-                url: '#presenca'
-            },
-            {
-                nome: 'Contato e orçamento',
-                termos: 'contato telefone whatsapp orcamento comercial',
-                url: '#contato'
-            }
-        ];
+    document.querySelectorAll('.reveal').forEach(elemento => {
+        observer.observe(elemento);
+    });
+}
 
-        const campoBusca = document.getElementById('campoBusca');
-        const resultadosBusca = document.getElementById('resultadosBusca');
-        const formBusca = document.getElementById('formBusca');
+const paginas = [
+    {
+        nome: 'Farmácia — FLEXPRO',
+        termos: 'farmacia dermo gondolas balcao catalogo produtos',
+        url: 'https://mkt-gond.github.io/FLEXPRO/index.html'
+    },
+    {
+        nome: 'Mercado',
+        termos: 'mercado supermercado alimentar',
+        url: '#segmentos'
+    },
+    {
+        nome: 'Home Center',
+        termos: 'home center ferramentas construcao',
+        url: '#segmentos'
+    },
+    {
+        nome: 'Variedades',
+        termos: 'variedades comercio loja',
+        url: '#segmentos'
+    },
+    {
+        nome: 'Self Checkout',
+        termos: 'self checkout caixa tecnologia',
+        url: '#segmentos'
+    },
+    {
+        nome: 'Sobre a Gondopar',
+        termos: 'empresa gondopar institucional quem somos',
+        url: '#sobre'
+    },
+    {
+        nome: 'Nossa trajetória',
+        termos: 'historia fundacao expansao',
+        url: '#historia'
+    },
+    {
+        nome: 'Estrutura industrial',
+        termos: 'industria fabrica equipe engenharia projetos',
+        url: '#estrutura'
+    },
+    {
+        nome: 'Presença nacional',
+        termos: 'brasil nacional atendimento',
+        url: '#presenca'
+    },
+    {
+        nome: 'Contato e orçamento',
+        termos: 'contato telefone whatsapp orcamento comercial',
+        url: '#contato'
+    }
+];
 
-        function normalizar(texto) {
-            return texto.toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '');
-        }
+const campoBusca = document.getElementById('campoBusca');
+const resultadosBusca = document.getElementById('resultadosBusca');
+const formBusca = document.getElementById('formBusca');
 
-        function pesquisar() {
-            const termo = normalizar(campoBusca.value.trim());
-            resultadosBusca.replaceChildren();
+function normalizar(texto) {
+    return texto.toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+}
 
-            if (!termo) {
+function pesquisar() {
+    const termo = normalizar(campoBusca.value.trim());
+    resultadosBusca.replaceChildren();
+
+    if (!termo) {
+        resultadosBusca.style.display = 'none';
+        return;
+    }
+
+    const encontrados = paginas.filter(pagina =>
+        normalizar(pagina.nome + ' ' + pagina.termos).includes(termo)
+    );
+
+    if (encontrados.length === 0) {
+        const aviso = document.createElement('span');
+        aviso.textContent = 'Nenhum resultado encontrado.';
+        resultadosBusca.appendChild(aviso);
+    } else {
+        encontrados.forEach(pagina => {
+            const link = document.createElement('a');
+            link.href = pagina.url;
+            link.textContent = pagina.nome;
+
+            link.addEventListener('click', () => {
                 resultadosBusca.style.display = 'none';
-                return;
-            }
+                campoBusca.value = '';
+            });
 
-            const encontrados = paginas.filter(pagina =>
-                normalizar(pagina.nome + ' ' + pagina.termos).includes(termo)
-            );
-
-            if (encontrados.length === 0) {
-                const aviso = document.createElement('span');
-                aviso.textContent = 'Nenhum resultado encontrado.';
-                resultadosBusca.appendChild(aviso);
-            } else {
-                encontrados.forEach(pagina => {
-                    const link = document.createElement('a');
-                    link.href = pagina.url;
-                    link.textContent = pagina.nome;
-
-                    link.addEventListener('click', () => {
-                        resultadosBusca.style.display = 'none';
-                        campoBusca.value = '';
-                    });
-
-                    resultadosBusca.appendChild(link);
-                });
-            }
-
-            resultadosBusca.style.display = 'block';
-        }
-
-        campoBusca.addEventListener('input', pesquisar);
-
-        formBusca.addEventListener('submit', evento => {
-            evento.preventDefault();
-            pesquisar();
+            resultadosBusca.appendChild(link);
         });
+    }
 
-        document.addEventListener('click', evento => {
-            if (!formBusca.contains(evento.target)) {
-                resultadosBusca.style.display = 'none';
-            }
-        });
+    resultadosBusca.style.display = 'block';
+}
 
-        document.addEventListener('keydown', evento => {
-            if (evento.key === 'Escape') {
-                resultadosBusca.style.display = 'none';
-            }
-        });
-    </script>
+campoBusca.addEventListener('input', pesquisar);
+
+formBusca.addEventListener('submit', evento => {
+    evento.preventDefault();
+    pesquisar();
+});
+
+document.addEventListener('click', evento => {
+    if (!formBusca.contains(evento.target)) {
+        resultadosBusca.style.display = 'none';
+    }
+});
+
+document.addEventListener('keydown', evento => {
+    if (evento.key === 'Escape') {
+        resultadosBusca.style.display = 'none';
+    }
+});
+</script>
 </body>
 </html>
