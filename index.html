@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <title>Gondopar | Soluções e mobiliários especiais</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,14 +42,12 @@ section { scroll-margin-top: 30px; }
     letter-spacing: 2.8px;
     text-transform: uppercase;
 }
-
 h2 {
     font-size: clamp(28px, 3.1vw, 46px);
     font-weight: 700;
     letter-spacing: -1.6px;
     line-height: 1.2;
 }
-
 p { color: var(--texto); font-size: 15px; line-height: 1.9; }
 .cabecalho-secao { max-width: 800px; margin: 0 auto 55px; text-align: center; }
 .cabecalho-secao p { margin-top: 18px; }
@@ -74,7 +71,6 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
         white 100%
     );
 }
-
 .banner-logo {
     position: absolute;
     z-index: 2;
@@ -83,7 +79,46 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     width: min(26vw, 360px);
     transform: translateX(-50%);
 }
-
+.busca {
+    position: absolute;
+    z-index: 3;
+    top: 20px;
+    right: 2.5%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid #e1e5eb;
+    border-radius: 999px;
+    background: white;
+}
+.busca input {
+    width: 94px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+}
+.busca input::placeholder { color: var(--texto); }
+.busca button { border: none; background: none; color: inherit; cursor: pointer; }
+.resultados-busca {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: min(260px, 88vw);
+    overflow: hidden;
+    border-radius: 6px;
+    background: white;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+}
+.resultados-busca a, .resultados-busca span {
+    display: block;
+    padding: 14px 18px;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+}
+.resultados-busca a:hover { background: var(--cinza); }
 .banner-segmentos {
     position: absolute;
     z-index: 2;
@@ -271,7 +306,6 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     line-height: 1.4;
 }
 .diferencial p { font-size: 13px; }
-
 .processos { margin-top: 65px; padding-top: 36px; border-top: 1px solid #dce2e9; }
 .processos h3 {
     margin-bottom: 24px;
@@ -330,7 +364,6 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     font-weight: 700;
     line-height: 1.45;
 }
-
 .video-dialog {
     position: fixed;
     inset: 0;
@@ -389,7 +422,6 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     border-bottom: 1px solid #e3e6eb;
 }
 .presenca h2 { margin-bottom: 22px; }
-
 .presenca-visual {
     display: flex;
     flex-direction: column;
@@ -397,29 +429,44 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     gap: 20px;
     text-align: center;
 }
-
 .presenca-mapa {
     position: relative;
     width: 100%;
     max-width: 480px;
     background: white;
 }
+.presenca-mapa img { width: 100%; height: auto; }
 
-.presenca-mapa img {
-    width: 100%;
-    height: auto;
-}
-
+/* Branco nas quatro bordas, com transição gradual para o centro. */
 .presenca-mapa::after {
     position: absolute;
     inset: 0;
     background:
-        linear-gradient(to right, white, transparent 13%, transparent 87%, white),
-        linear-gradient(to bottom, white, transparent 13%, transparent 87%, white);
+        linear-gradient(
+            to right,
+            white 0%,
+            rgba(255, 255, 255, .95) 3%,
+            rgba(255, 255, 255, .5) 10%,
+            transparent 21%,
+            transparent 79%,
+            rgba(255, 255, 255, .5) 90%,
+            rgba(255, 255, 255, .95) 97%,
+            white 100%
+        ),
+        linear-gradient(
+            to bottom,
+            white 0%,
+            rgba(255, 255, 255, .95) 3%,
+            rgba(255, 255, 255, .5) 11%,
+            transparent 23%,
+            transparent 77%,
+            rgba(255, 255, 255, .5) 89%,
+            rgba(255, 255, 255, .95) 97%,
+            white 100%
+        );
     content: '';
     pointer-events: none;
 }
-
 .presenca-visual figcaption {
     font-size: 12px;
     font-weight: 600;
@@ -468,7 +515,6 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     color: white;
 }
 .clientes-setas button:disabled { opacity: .4; cursor: default; }
-
 .clientes-lista {
     display: grid;
     grid-auto-flow: column;
@@ -567,7 +613,6 @@ footer h3 { margin-bottom: 22px; font-size: 13px; font-weight: 600; }
     transition: background .25s;
 }
 .footer-social a:hover { border-color: var(--vermelho); background: var(--vermelho); }
-
 .footer-final {
     display: flex;
     align-items: center;
@@ -578,7 +623,6 @@ footer h3 { margin-bottom: 22px; font-size: 13px; font-weight: 600; }
     color: #aab6c8;
     font-size: 10px;
 }
-
 .whatsapp {
     position: fixed;
     z-index: 999;
@@ -619,7 +663,6 @@ footer h3 { margin-bottom: 22px; font-size: 13px; font-weight: 600; }
     transition: opacity .75s ease, transform .75s ease;
 }
 .js .reveal.visivel { transform: translateY(0); opacity: 1; }
-
 a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
     outline: 2px solid #ec9a37;
     outline-offset: 4px;
@@ -642,18 +685,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     h2 { letter-spacing: -.9px; }
     .segmentos { padding: 15px 0 65px; }
     .cabecalho-secao { margin-bottom: 32px; }
-
     .segmentos-grid, .processos-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px 12px;
     }
-
     .segmento { min-height: 230px; padding: 22px 18px 18px; }
     .segmento-icone { margin: 5px 0 22px; font-size: 30px; }
     .segmento:last-child { grid-column: 1 / -1; min-height: 200px; }
     .sobre, .historia, .diferenciais, .manifesto { padding: 65px 0; }
     .sobre-grid, .presenca-grid { grid-template-columns: 1fr; gap: 35px; }
-
     .timeline { grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
     .timeline::before {
         top: 30px;
@@ -677,14 +717,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     .manifesto p { font-size: 15px; }
     .presenca { padding: 0 0 65px; }
     .presenca-grid { padding: 40px 10px; }
-
     .clientes { padding: 16px 0; }
     .clientes-painel { padding-top: 22px; padding-bottom: 20px; }
     .clientes-cabecalho { padding-bottom: 15px; }
     .clientes-lista { grid-auto-columns: 50%; margin-top: 8px; }
     .cliente { height: 86px; }
     .cliente img { height: 56px; }
-
     .contato { padding: 75px 22px; }
     .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px 20px; }
     .footer-logo { width: 150px; }
@@ -716,7 +754,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
     <div class="banner-degrade"></div>
     <img class="banner-logo" src="imagens/Logo%20Gondopar%20com%20fundo%20transparente.png"
          alt="Gondopar">
-
     <form class="busca" id="formBusca" role="search">
         <input type="search" id="campoBusca" placeholder="Pesquisar"
                aria-label="Pesquisar no site" autocomplete="off">
@@ -725,7 +762,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
         </button>
         <div class="resultados-busca" id="resultadosBusca" aria-live="polite" hidden></div>
     </form>
-
     <a class="banner-segmentos" href="#segmentos">
         Escolha seu segmento <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
     </a>
@@ -738,7 +774,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                 <h2>Nossos segmentos</h2>
                 <p>Diferentes mercados, soluções desenvolvidas para cada tipo de negócio.</p>
             </div>
-
             <div class="segmentos-grid reveal">
                 <a class="segmento ativo" href="https://mkt-gond.github.io/FLEXPRO/index.html">
                     <i class="fa-solid fa-pills segmento-icone"></i>
@@ -748,28 +783,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                         Conheça as soluções <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </div>
                 </a>
-
                 <article class="segmento">
                     <i class="fa-solid fa-cart-shopping segmento-icone"></i>
                     <h3>Mercado</h3>
                     <p>Soluções para organização e exposição no varejo alimentar.</p>
                     <div class="segmento-rodape">Em breve <i class="fa-solid fa-arrow-right"></i></div>
                 </article>
-
                 <article class="segmento">
                     <i class="fa-solid fa-hammer segmento-icone"></i>
                     <h3>Home Center</h3>
                     <p>Estruturas funcionais para diferentes categorias de produtos.</p>
                     <div class="segmento-rodape">Em breve <i class="fa-solid fa-arrow-right"></i></div>
                 </article>
-
                 <article class="segmento">
                     <i class="fa-solid fa-store segmento-icone"></i>
                     <h3>Variedades</h3>
                     <p>Versatilidade para diferentes formatos de comércio.</p>
                     <div class="segmento-rodape">Em breve <i class="fa-solid fa-arrow-right"></i></div>
                 </article>
-
                 <article class="segmento">
                     <span class="novidade">NOVIDADE</span>
                     <i class="fa-solid fa-barcode segmento-icone"></i>
@@ -803,7 +834,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                     Entendemos o seu negócio e transformamos necessidades em soluções que geram valor.
                 </div>
             </div>
-
             <figure class="reveal">
                 <img class="foto-fachada" src="imagens/imagem_fachada.png"
                      alt="Fachada da Gondopar" loading="lazy" decoding="async">
@@ -822,7 +852,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                 <h2>Uma história de evolução.</h2>
                 <p>Uma trajetória construída com trabalho, conhecimento e compromisso com nossos clientes.</p>
             </div>
-
             <div class="timeline reveal">
                 <article class="timeline-item">
                     <div class="timeline-icone"><i class="fa-solid fa-flag"></i></div>
@@ -874,7 +903,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                         </p>
                     </div>
                 </article>
-
                 <article class="diferencial reveal">
                     <img class="diferencial-imagem" src="imagens/imagem_funcionarios.png"
                          alt="Equipe da Gondopar" loading="lazy" decoding="async">
@@ -887,7 +915,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                         </p>
                     </div>
                 </article>
-
                 <article class="diferencial reveal">
                     <img class="diferencial-imagem" src="imagens/imagem_projetos.png"
                          alt="Projetos e engenharia da Gondopar" loading="lazy" decoding="async">
@@ -913,7 +940,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                         </span>
                         <span class="processo-titulo">Projeto e engenharia</span>
                     </button>
-
                     <button class="processo-video" type="button" data-video="videos/video_producao.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
@@ -922,7 +948,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                         </span>
                         <span class="processo-titulo">Produção</span>
                     </button>
-
                     <button class="processo-video" type="button" data-video="videos/video_acabamento.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
@@ -931,7 +956,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                         </span>
                         <span class="processo-titulo">Acabamento</span>
                     </button>
-
                     <button class="processo-video" type="button" data-video="videos/video_expedicao.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
@@ -968,7 +992,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                         particularidades de cada projeto e acompanhando a evolução do varejo brasileiro.
                     </p>
                 </div>
-
                 <figure class="presenca-visual">
                     <div class="presenca-mapa">
                         <img src="imagens/mapa.png"
@@ -996,7 +1019,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                     </button>
                 </div>
             </div>
-
             <ul class="clientes-lista" id="listaClientes" aria-labelledby="tituloClientes" tabindex="0">
                 <li class="cliente"><img src="imagens/LOGO_FARMARCAS-02.png" alt="Farmarcas" loading="lazy"></li>
                 <li class="cliente"><img src="imagens/LOGO_CLAMED.png" alt="Clamed" loading="lazy"></li>
@@ -1020,7 +1042,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                 <li class="cliente"><img src="imagens/LOGO_RIHAPPY.webp" alt="Ri Happy" loading="lazy"></li>
                 <li class="cliente"><img src="imagens/LOGO_KALUNGA.webp" alt="Kalunga" loading="lazy"></li>
             </ul>
-
             <div class="clientes-progresso" id="clientesProgresso" aria-hidden="true"></div>
         </div>
     </section>
@@ -1094,7 +1115,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
                 </div>
             </div>
         </div>
-
         <div class="footer-final">
             <span>© <span id="ano"></span> Gondopar. Todos os direitos reservados.</span>
             <a href="#inicio">Voltar ao topo <i class="fa-solid fa-arrow-up"></i></a>
@@ -1194,7 +1214,6 @@ function pesquisar() {
 }
 
 campoBusca.addEventListener('input', pesquisar);
-
 formBusca.addEventListener('submit', evento => {
     evento.preventDefault();
     pesquisar();
@@ -1207,8 +1226,6 @@ document.addEventListener('click', evento => {
 document.addEventListener('keydown', evento => {
     if (evento.key === 'Escape') resultadosBusca.hidden = true;
 });
-
-/* Carrossel de clientes */
 
 const listaClientes = document.getElementById('listaClientes');
 const clientesAnterior = document.getElementById('clientesAnterior');
@@ -1223,9 +1240,7 @@ function atualizarClientes() {
     const limite = listaClientes.scrollWidth - largura;
     const posicao = listaClientes.scrollLeft;
     const totalGrupos = Math.max(1, Math.ceil((limite - 1) / largura) + 1);
-    const grupoAtual = posicao >= limite - 2
-        ? totalGrupos - 1
-        : Math.round(posicao / largura);
+    const grupoAtual = posicao >= limite - 2 ? totalGrupos - 1 : Math.round(posicao / largura);
 
     clientesAnterior.disabled = posicao <= 2;
     clientesProximo.disabled = posicao >= limite - 2;
@@ -1243,7 +1258,7 @@ function atualizarClientes() {
 function moverClientes(direcao) {
     listaClientes.scrollBy({
         left: direcao * listaClientes.clientWidth,
-        behavior: reduzirMovimento.matches ? 'instant' : 'smooth'
+        behavior: reduzirMovimento.matches ? 'auto' : 'smooth'
     });
 }
 
@@ -1273,8 +1288,6 @@ listaClientes.querySelectorAll('img').forEach(imagem => {
 });
 
 atualizarClientes();
-
-/* Reprodução dos vídeos */
 
 const videoDialog = document.getElementById('videoDialog');
 const videoEtapa = document.getElementById('videoEtapa');
