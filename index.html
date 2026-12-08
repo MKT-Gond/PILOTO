@@ -59,7 +59,11 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
 
 /* Banner */
 
-.banner { position: relative; height: 52.16vw; max-height: 760px; }
+.banner {
+    --altura-banner: min(52.16vw, 760px);
+    position: relative;
+    height: var(--altura-banner);
+}
 
 .banner-imagem, .banner-degrade {
     position: absolute;
@@ -93,6 +97,10 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     position: absolute;
     z-index: 2;
     bottom: clamp(16px, 1.5vw, 24px);
+    bottom: max(
+        clamp(16px, 1.5vw, 24px),
+        calc(var(--altura-banner) - 100dvh + 32px)
+    );
     left: 50%;
     display: inline-flex;
     align-items: center;
@@ -725,7 +733,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 }
 
 @media (max-width: 768px) {
-    .banner { min-height: 270px; }
+    .banner { --altura-banner: clamp(270px, 52.16vw, 760px); }
     .banner-logo { width: min(42vw, 230px); }
     h2 { letter-spacing: -.9px; }
     .segmentos { padding: 15px 0 65px; }
