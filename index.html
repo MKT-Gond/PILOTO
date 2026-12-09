@@ -189,7 +189,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     border-radius: 8px;
     background-color: var(--azul-escuro);
     background-image:
-        linear-gradient(to bottom, transparent 26%, rgba(12, 28, 53, .86) 61%, #0c1c35 89%),
+        linear-gradient(to bottom, transparent 44%, rgba(12, 28, 53, .86) 70%, #0c1c35 95%),
         var(--foto-segmento);
     background-position: center, center top;
     background-size: cover;
@@ -200,14 +200,6 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     margin-bottom: 8px;
     font-size: clamp(16px, 1.22vw, 20px);
     line-height: 1.2;
-}
-
-.segmento p {
-    min-height: 4.5em;
-    margin-bottom: 12px;
-    color: #edf2f7;
-    font-size: 12px;
-    line-height: 1.5;
 }
 
 .segmento-opcoes {
@@ -853,8 +845,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 }
 </style>
 </head>
-
 <body>
+
 <details class="menu-piloto" id="menuPiloto">
     <summary aria-label="Menu principal">
         <i class="fa-solid fa-bars menu-abrir" aria-hidden="true"></i>
@@ -893,7 +885,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 <article class="segmento" id="farmacias"
                          style="--foto-segmento: url('imagens/imagem_segmento_farmacia.png'), url('imagens/Banner%20inicial%20site.png')">
                     <h3>Farmácias e Drogarias</h3>
-                    <p>Mobiliários para o varejo farmacêutico.</p>
                     <div class="segmento-opcoes">
                         <button type="button" disabled aria-describedby="farmacias-status">Ver cases</button>
                         <a class="segmento-catalogo" href="https://mkt-gond.github.io/FLEXPRO/index.html">Ver catálogo</a>
@@ -904,7 +895,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 <article class="segmento" id="supermercados"
                          style="--foto-segmento: url('imagens/imagem_segmento_mercado.png')">
                     <h3>Supermercados</h3>
-                    <p>Gôndolas e expositores para o varejo alimentar.</p>
                     <div class="segmento-opcoes">
                         <button type="button" disabled aria-describedby="supermercados-status">Ver cases</button>
                         <button class="segmento-catalogo" type="button" disabled aria-describedby="supermercados-status">Ver catálogo</button>
@@ -915,7 +905,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 <article class="segmento" id="home-centers"
                          style="--foto-segmento: url('imagens/semento_home%20center.jpg')">
                     <h3>Home Centers</h3>
-                    <p>Estruturas para exposição de ferramentas e materiais.</p>
                     <div class="segmento-opcoes">
                         <button type="button" disabled aria-describedby="home-centers-status">Ver cases</button>
                         <button class="segmento-catalogo" type="button" disabled aria-describedby="home-centers-status">Ver catálogo</button>
@@ -926,7 +915,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 <article class="segmento" id="pet-shop"
                          style="--foto-segmento: url('imagens/imagem_segmento_pet%20shop.jpg')">
                     <h3>Pet Shop</h3>
-                    <p>Mobiliários para exposição de produtos pet.</p>
                     <div class="segmento-opcoes">
                         <button type="button" disabled aria-describedby="pet-shop-status">Ver cases</button>
                         <button class="segmento-catalogo" type="button" disabled aria-describedby="pet-shop-status">Ver catálogo</button>
@@ -935,9 +923,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 </article>
 
                 <article class="segmento" id="utilidades"
-                         style="--foto-segmento: url('imagens/segmento-utilidades.jpg')">
+                         style="--foto-segmento: url('imagens/imagem_segmento_utilidades.jpeg')">
                     <h3>Utilidades</h3>
-                    <p>Mobiliários para lojas de utilidades.</p>
                     <div class="segmento-opcoes">
                         <button type="button" disabled aria-describedby="utilidades-status">Ver cases</button>
                         <button class="segmento-catalogo" type="button" disabled aria-describedby="utilidades-status">Ver catálogo</button>
@@ -948,7 +935,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 <article class="segmento" id="self-checkout"
                          style="--foto-segmento: url('imagens/imagem_segmento_self%20checkout.png')">
                     <h3>Self Checkout</h3>
-                    <p>Mobiliários para áreas de autoatendimento.</p>
                     <div class="segmento-opcoes">
                         <button type="button" disabled aria-describedby="self-checkout-status">Ver cases</button>
                         <button class="segmento-catalogo" type="button" disabled aria-describedby="self-checkout-status">Ver catálogo</button>
@@ -981,7 +967,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                     Entendemos o seu negócio e transformamos necessidades em soluções que geram valor.
                 </div>
             </div>
-
             <figure class="reveal">
                 <img class="foto-fachada" src="imagens/imagem_fachada.png"
                      alt="Fachada da Gondopar" loading="lazy" decoding="async">
@@ -1000,7 +985,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 <h2>Uma história de evolução.</h2>
                 <p>Uma trajetória construída com trabalho, conhecimento e compromisso com nossos clientes.</p>
             </div>
-
             <div class="timeline reveal">
                 <article class="timeline-item">
                     <div class="timeline-icone"><i class="fa-solid fa-flag"></i></div>
@@ -1052,7 +1036,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                         </p>
                     </div>
                 </article>
-
                 <article class="diferencial reveal">
                     <img class="diferencial-imagem" src="imagens/imagem_funcionarios.png"
                          alt="Equipe da Gondopar" loading="lazy" decoding="async">
@@ -1065,7 +1048,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                         </p>
                     </div>
                 </article>
-
                 <article class="diferencial reveal">
                     <img class="diferencial-imagem" src="imagens/imagem_projetos.png"
                          alt="Projetos e engenharia da Gondopar" loading="lazy" decoding="async">
@@ -1091,7 +1073,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                         </span>
                         <span class="processo-titulo">Projeto e engenharia</span>
                     </button>
-
                     <button class="processo-video" type="button" data-video="videos/video_producao.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
@@ -1100,7 +1081,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                         </span>
                         <span class="processo-titulo">Produção</span>
                     </button>
-
                     <button class="processo-video" type="button" data-video="videos/video_acabamento.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
@@ -1109,7 +1089,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                         </span>
                         <span class="processo-titulo">Acabamento</span>
                     </button>
-
                     <button class="processo-video" type="button" data-video="videos/video_expedicao.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
@@ -1173,7 +1152,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                     </button>
                 </div>
             </div>
-
             <ul class="clientes-lista" id="listaClientes" aria-labelledby="tituloClientes" tabindex="0">
                 <li class="cliente"><img src="imagens/LOGO_FARMARCAS-02.png" alt="Farmarcas" loading="lazy"></li>
                 <li class="cliente"><img src="imagens/LOGO_CLAMED.png" alt="Clamed" loading="lazy"></li>
@@ -1197,7 +1175,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 <li class="cliente"><img src="imagens/LOGO_RIHAPPY.webp" alt="Ri Happy" loading="lazy"></li>
                 <li class="cliente"><img src="imagens/LOGO_KALUNGA.webp" alt="Kalunga" loading="lazy"></li>
             </ul>
-
             <div class="clientes-progresso" id="clientesProgresso" aria-hidden="true"></div>
         </div>
     </section>
@@ -1228,7 +1205,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                          alt="Gondopar">
                 </a>
             </div>
-
             <div>
                 <h3>Institucional</h3>
                 <div class="footer-links">
@@ -1239,7 +1215,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                     <a href="#clientes">Nossos clientes</a>
                 </div>
             </div>
-
             <div>
                 <h3>Segmentos</h3>
                 <div class="footer-links">
@@ -1251,7 +1226,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                     <a href="#self-checkout">Self Checkout</a>
                 </div>
             </div>
-
             <div>
                 <h3>Conecte-se</h3>
                 <div class="footer-social">
@@ -1275,7 +1249,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 </div>
             </div>
         </div>
-
         <div class="footer-final">
             <span>© <span id="ano"></span> Gondopar. Todos os direitos reservados.</span>
             <a href="#inicio">Voltar ao topo <i class="fa-solid fa-arrow-up"></i></a>
