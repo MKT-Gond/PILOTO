@@ -22,12 +22,14 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 58px; }
+
 body {
     background: white;
     color: var(--azul);
     font-family: 'Montserrat', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
 }
+
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 img { display: block; max-width: 100%; }
@@ -42,12 +44,14 @@ img { display: block; max-width: 100%; }
     letter-spacing: 2.8px;
     text-transform: uppercase;
 }
+
 h2 {
     font-size: clamp(28px, 3.1vw, 46px);
     font-weight: 700;
     letter-spacing: -1.6px;
     line-height: 1.2;
 }
+
 p { color: var(--texto); font-size: 15px; line-height: 1.9; }
 .cabecalho-secao { max-width: 800px; margin: 0 auto 55px; text-align: center; }
 .cabecalho-secao p { margin-top: 18px; }
@@ -60,6 +64,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     top: 14px;
     right: 18px;
 }
+
 .menu-piloto summary {
     display: grid;
     place-items: center;
@@ -72,6 +77,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     cursor: pointer;
     list-style: none;
 }
+
 .menu-piloto summary::-webkit-details-marker { display: none; }
 .menu-piloto .menu-fechar { display: none; }
 .menu-piloto[open] .menu-abrir { display: none; }
@@ -88,6 +94,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     background: white;
     box-shadow: 0 8px 26px rgba(20, 45, 82, .12);
 }
+
 .menu-piloto nav a {
     display: flex;
     align-items: center;
@@ -97,6 +104,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     font-size: 13px;
     font-weight: 600;
 }
+
 .menu-piloto nav a:hover { background: var(--cinza); }
 
 /* Banner */
@@ -106,13 +114,16 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     position: relative;
     height: var(--altura-banner);
 }
+
 .banner-imagem, .banner-degrade {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
 }
+
 .banner-imagem { object-fit: cover; object-position: center top; }
+
 .banner-degrade {
     background: linear-gradient(
         to bottom,
@@ -122,6 +133,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
         white 100%
     );
 }
+
 .banner-logo {
     position: absolute;
     z-index: 2;
@@ -130,6 +142,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     width: min(26vw, 360px);
     transform: translateX(-50%);
 }
+
 .banner-segmentos {
     position: absolute;
     z-index: 2;
@@ -154,16 +167,19 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     font-weight: 700;
     white-space: nowrap;
 }
+
 .banner-segmentos:hover { background: var(--azul-escuro); }
 
 /* Segmentos */
 
 .segmentos { padding: 10px 0 110px; }
+
 .segmentos-grid {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 12px;
 }
+
 .segmento {
     display: flex;
     flex-direction: column;
@@ -179,11 +195,13 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     background-size: cover;
     color: white;
 }
+
 .segmento h3 {
     margin-bottom: 8px;
     font-size: clamp(16px, 1.22vw, 20px);
     line-height: 1.2;
 }
+
 .segmento p {
     min-height: 4.5em;
     margin-bottom: 12px;
@@ -191,11 +209,13 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     font-size: 12px;
     line-height: 1.5;
 }
+
 .segmento-opcoes {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
 }
+
 .segmento-opcoes a, .segmento-opcoes button {
     display: grid;
     place-items: center;
@@ -209,8 +229,10 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     font-weight: 700;
     text-align: center;
 }
+
 .segmento-opcoes .segmento-catalogo { background: white; color: var(--azul); }
 .segmento-opcoes button:disabled { opacity: .7; cursor: default; }
+
 .segmento-status {
     min-height: 1.4em;
     margin-top: 5px;
@@ -221,14 +243,17 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
 /* Sobre a empresa */
 
 .sobre { padding: 115px 0; background: var(--cinza); }
+
 .sobre-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: center;
     gap: 8%;
 }
+
 .sobre h2 { margin-bottom: 28px; }
 .sobre p { margin-bottom: 18px; }
+
 .frase-destaque {
     margin-top: 28px;
     padding-left: 22px;
@@ -237,6 +262,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     font-weight: 600;
     line-height: 1.8;
 }
+
 .foto-fachada, .diferencial-imagem {
     width: 100%;
     border-radius: 4px;
@@ -244,8 +270,10 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     object-fit: cover;
     object-position: center;
 }
+
 .foto-fachada { aspect-ratio: 16 / 11; }
 .diferencial-imagem { aspect-ratio: 4 / 3; }
+
 .legenda {
     display: flex;
     justify-content: space-between;
@@ -260,6 +288,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
 /* Trajetória */
 
 .historia { padding: 110px 0; }
+
 .timeline {
     position: relative;
     display: grid;
@@ -267,6 +296,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     gap: 25px;
     margin-top: 65px;
 }
+
 .timeline::before {
     position: absolute;
     top: 33px;
@@ -276,7 +306,9 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     background: #d8dfe8;
     content: '';
 }
+
 .timeline-item { position: relative; text-align: center; }
+
 .timeline-icone {
     position: relative;
     z-index: 1;
@@ -291,28 +323,34 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     color: var(--vermelho);
     font-size: 23px;
 }
+
 .timeline-item:last-child .timeline-icone {
     border-color: var(--azul);
     background: var(--azul);
     color: white;
 }
+
 .timeline-item h3 {
     margin-bottom: 12px;
     font-size: 13px;
     letter-spacing: .8px;
     text-transform: uppercase;
 }
+
 .timeline-item p { font-size: 12px; line-height: 1.8; }
 
 /* Estrutura e vídeos */
 
 .diferenciais { padding: 110px 0; background: var(--cinza); }
+
 .diferenciais-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 35px;
 }
+
 .diferencial-texto { padding-top: 28px; }
+
 .diferencial-numero {
     display: block;
     margin-bottom: 12px;
@@ -321,24 +359,29 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     font-weight: 700;
     letter-spacing: 2px;
 }
+
 .diferencial h3 {
     margin-bottom: 14px;
     font-size: 21px;
     letter-spacing: -.6px;
     line-height: 1.4;
 }
+
 .diferencial p { font-size: 13px; }
 .processos { margin-top: 65px; padding-top: 36px; border-top: 1px solid #dce2e9; }
+
 .processos h3 {
     margin-bottom: 24px;
     font-size: clamp(22px, 2.5vw, 32px);
     letter-spacing: -.7px;
 }
+
 .processos-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
 }
+
 .processo-video {
     display: block;
     width: 100%;
@@ -348,6 +391,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     cursor: pointer;
     text-align: left;
 }
+
 .processo-capa {
     position: relative;
     display: block;
@@ -356,13 +400,16 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     border-radius: 6px;
     background: var(--azul);
 }
+
 .processo-capa img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform .35s;
 }
+
 .processo-video:hover img { transform: scale(1.05); }
+
 .processo-play {
     position: absolute;
     top: 50%;
@@ -378,7 +425,9 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     color: white;
     font-size: 14px;
 }
+
 .processo-video:hover .processo-play { background: var(--vermelho); }
+
 .processo-titulo {
     display: block;
     margin-top: 12px;
@@ -386,6 +435,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     font-weight: 700;
     line-height: 1.45;
 }
+
 .video-dialog {
     position: fixed;
     inset: 0;
@@ -398,7 +448,9 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     background: var(--azul-escuro);
     color: white;
 }
+
 .video-dialog::backdrop { background: rgba(8, 17, 32, .8); }
+
 .video-dialog-cabecalho {
     display: flex;
     align-items: center;
@@ -406,7 +458,9 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     gap: 16px;
     margin-bottom: 12px;
 }
+
 .video-dialog-cabecalho h2 { font-size: clamp(17px, 2.5vw, 24px); letter-spacing: -.3px; }
+
 .video-fechar {
     width: 44px;
     height: 44px;
@@ -416,6 +470,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     color: white;
     cursor: pointer;
 }
+
 .video-dialog video {
     display: block;
     width: 100%;
@@ -423,6 +478,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     border-radius: 4px;
     background: black;
 }
+
 .video-aviso { margin-top: 12px; color: white; font-size: 13px; }
 
 /* Compromisso e presença nacional */
@@ -434,6 +490,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
 .linha-vermelha { width: 45px; height: 3px; margin: 35px auto 0; background: var(--vermelho); }
 
 .presenca { padding: 75px 0 90px; background: white; }
+
 .presenca-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -443,7 +500,9 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     border-top: 1px solid #e3e6eb;
     border-bottom: 1px solid #e3e6eb;
 }
+
 .presenca h2 { margin-bottom: 22px; }
+
 .presenca-visual {
     display: flex;
     flex-direction: column;
@@ -451,13 +510,16 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     gap: 20px;
     text-align: center;
 }
+
 .presenca-mapa {
     position: relative;
     width: 100%;
     max-width: 480px;
     background: white;
 }
+
 .presenca-mapa img { width: 100%; height: auto; }
+
 .presenca-mapa::after {
     position: absolute;
     inset: 0;
@@ -479,6 +541,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     content: '';
     pointer-events: none;
 }
+
 .presenca-visual figcaption {
     font-size: 12px;
     font-weight: 600;
@@ -489,11 +552,13 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
 /* Clientes */
 
 .clientes { padding: 24px 0; background: var(--cinza); }
+
 .clientes-painel {
     padding: 36px clamp(18px, 4vw, 50px) 30px;
     border-radius: 10px;
     background: white;
 }
+
 .clientes-cabecalho {
     display: flex;
     align-items: center;
@@ -502,13 +567,16 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     padding-bottom: 20px;
     border-bottom: 1px solid #e9edf2;
 }
+
 .clientes-cabecalho h2 {
     padding-left: 14px;
     border-left: 4px solid var(--vermelho);
     font-size: clamp(23px, 2.6vw, 36px);
     letter-spacing: -.8px;
 }
+
 .clientes-setas { display: flex; flex-shrink: 0; gap: 8px; }
+
 .clientes-setas button {
     display: grid;
     place-items: center;
@@ -521,12 +589,15 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     font-size: 13px;
     cursor: pointer;
 }
+
 .clientes-setas button:hover:not(:disabled) {
     border-color: var(--azul);
     background: var(--azul);
     color: white;
 }
+
 .clientes-setas button:disabled { opacity: .4; cursor: default; }
+
 .clientes-lista {
     display: grid;
     grid-auto-flow: column;
@@ -538,7 +609,9 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
 }
+
 .clientes-lista::-webkit-scrollbar { display: none; }
+
 .cliente {
     display: grid;
     place-items: center;
@@ -548,15 +621,18 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     text-align: center;
     scroll-snap-align: start;
 }
+
 .cliente img { width: 100%; height: 66px; object-fit: contain; }
 .cliente-nome { font-size: 12px; font-weight: 600; }
 .clientes-progresso { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+
 .clientes-progresso span {
     width: 14px;
     height: 3px;
     border-radius: 999px;
     background: #dce2eb;
 }
+
 .clientes-progresso .ativo { background: var(--vermelho); }
 
 /* Contato */
@@ -569,6 +645,7 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     color: white;
     text-align: center;
 }
+
 .contato::before, .contato::after {
     position: absolute;
     width: 550px;
@@ -578,12 +655,14 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     content: '';
     pointer-events: none;
 }
+
 .contato::before { top: -300px; left: -350px; }
 .contato::after { right: -350px; bottom: -300px; }
 .contato-conteudo { position: relative; z-index: 1; max-width: 850px; margin: auto; }
 .contato .sobretitulo { color: #e3e8ef; font-size: 10px; }
 .contato h2 { margin-bottom: 22px; font-size: clamp(32px, 4vw, 56px); }
 .contato p { max-width: 680px; margin: 0 auto 35px; color: #d9e1ed; }
+
 .botao-contato {
     display: inline-flex;
     align-items: center;
@@ -597,23 +676,27 @@ p { color: var(--texto); font-size: 15px; line-height: 1.9; }
     font-weight: 600;
     transition: background .3s, transform .3s;
 }
+
 .botao-contato:hover { transform: translateY(-3px); background: #bd0c16; }
 
 /* Rodapé e WhatsApp */
 
 footer { padding: 65px 0 25px; background: var(--azul-escuro); color: white; }
+
 .footer-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr 1fr;
     gap: 40px;
     padding-bottom: 45px;
 }
+
 .footer-logo { width: 190px; margin-bottom: 20px; filter: brightness(0) invert(1); }
 footer h3 { margin-bottom: 22px; font-size: 13px; font-weight: 600; }
 .footer-links { display: flex; flex-direction: column; gap: 13px; }
 .footer-links a { color: #aab6c8; font-size: 12px; }
 .footer-links a:hover { color: white; }
 .footer-social { display: flex; gap: 12px; }
+
 .footer-social a {
     display: grid;
     place-items: center;
@@ -624,7 +707,9 @@ footer h3 { margin-bottom: 22px; font-size: 13px; font-weight: 600; }
     font-size: 15px;
     transition: background .25s;
 }
+
 .footer-social a:hover { border-color: var(--vermelho); background: var(--vermelho); }
+
 .footer-final {
     display: flex;
     align-items: center;
@@ -635,6 +720,7 @@ footer h3 { margin-bottom: 22px; font-size: 13px; font-weight: 600; }
     color: #aab6c8;
     font-size: 10px;
 }
+
 .whatsapp {
     position: fixed;
     z-index: 999;
@@ -651,7 +737,9 @@ footer h3 { margin-bottom: 22px; font-size: 13px; font-weight: 600; }
     font-size: 33px;
     transition: transform .25s;
 }
+
 .whatsapp:hover { transform: scale(1.07); }
+
 .whatsapp-tooltip {
     position: absolute;
     right: 75px;
@@ -667,6 +755,7 @@ footer h3 { margin-bottom: 22px; font-size: 13px; font-weight: 600; }
     opacity: 0;
     transition: .25s;
 }
+
 .whatsapp:hover .whatsapp-tooltip { visibility: visible; opacity: 1; }
 
 .js .reveal {
@@ -674,6 +763,7 @@ footer h3 { margin-bottom: 22px; font-size: 13px; font-weight: 600; }
     opacity: 0;
     transition: opacity .75s ease, transform .75s ease;
 }
+
 .js .reveal.visivel { transform: translateY(0); opacity: 1; }
 
 a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
@@ -684,25 +774,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
 @media (max-width: 1350px) {
     .segmentos-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
 @media (max-width: 1100px) {
     .container { width: 90%; }
     .sobre-grid { gap: 5%; }
     .presenca-grid { padding: 40px; }
     .clientes-lista { grid-auto-columns: 25%; }
 }
+
 @media (max-width: 768px) {
     .banner { --altura-banner: clamp(270px, 52.16vw, 760px); }
     .banner-logo { width: min(42vw, 230px); }
     h2 { letter-spacing: -.9px; }
     .segmentos { padding: 15px 0 65px; }
     .cabecalho-secao { margin-bottom: 32px; }
+
     .segmentos-grid, .processos-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 16px 12px;
     }
+
     .sobre, .historia, .diferenciais, .manifesto { padding: 65px 0; }
     .sobre-grid, .presenca-grid { grid-template-columns: 1fr; gap: 35px; }
     .timeline { grid-template-columns: 1fr; gap: 30px; margin-top: 40px; }
+
     .timeline::before {
         top: 30px;
         right: auto;
@@ -711,12 +806,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
         width: 1px;
         height: auto;
     }
+
     .timeline-item {
         display: grid;
         grid-template-columns: 56px 1fr;
         column-gap: 20px;
         text-align: left;
     }
+
     .timeline-icone { grid-row: span 2; width: 56px; height: 56px; margin: 0; font-size: 20px; }
     .timeline-item h3 { margin-top: 5px; margin-bottom: 8px; }
     .diferenciais-grid { grid-template-columns: 1fr; gap: 45px; }
@@ -738,16 +835,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
     .whatsapp { right: 18px; bottom: 18px; width: 54px; height: 54px; font-size: 29px; }
     .whatsapp-tooltip { display: none; }
 }
+
 @media (max-width: 400px) {
     .segmento-opcoes { grid-template-columns: 1fr; }
     .clientes-setas { gap: 4px; }
 }
+
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
+
     *, *::before, *::after {
         transition: none !important;
         animation: none !important;
     }
+
     .js .reveal { transform: none; opacity: 1; }
 }
 </style>
@@ -812,7 +913,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 </article>
 
                 <article class="segmento" id="home-centers"
-                         style="--foto-segmento: url('imagens/segmento-home-centers.jpg')">
+                         style="--foto-segmento: url('imagens/semento_home%20center.png')">
                     <h3>Home Centers</h3>
                     <p>Estruturas para exposição de ferramentas e materiais.</p>
                     <div class="segmento-opcoes">
@@ -823,7 +924,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 </article>
 
                 <article class="segmento" id="pet-shop"
-                         style="--foto-segmento: url('imagens/segmento-pet-shop.jpg')">
+                         style="--foto-segmento: url('imagens/imagem_segmento_pet%20shop.png')">
                     <h3>Pet Shop</h3>
                     <p>Mobiliários para exposição de produtos pet.</p>
                     <div class="segmento-opcoes">
@@ -845,7 +946,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 </article>
 
                 <article class="segmento" id="self-checkout"
-                         style="--foto-segmento: url('imagens/segmento-self-checkout.jpg')">
+                         style="--foto-segmento: url('imagens/imagem_segmento_self%20checkout.png')">
                     <h3>Self Checkout</h3>
                     <p>Mobiliários para áreas de autoatendimento.</p>
                     <div class="segmento-opcoes">
@@ -880,6 +981,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                     Entendemos o seu negócio e transformamos necessidades em soluções que geram valor.
                 </div>
             </div>
+
             <figure class="reveal">
                 <img class="foto-fachada" src="imagens/imagem_fachada.png"
                      alt="Fachada da Gondopar" loading="lazy" decoding="async">
@@ -898,6 +1000,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 <h2>Uma história de evolução.</h2>
                 <p>Uma trajetória construída com trabalho, conhecimento e compromisso com nossos clientes.</p>
             </div>
+
             <div class="timeline reveal">
                 <article class="timeline-item">
                     <div class="timeline-icone"><i class="fa-solid fa-flag"></i></div>
@@ -935,6 +1038,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 <h2>Tecnologia, processos e pessoas.</h2>
                 <p>O conhecimento e a dedicação que estão por trás de cada solução Gondopar.</p>
             </div>
+
             <div class="diferenciais-grid">
                 <article class="diferencial reveal">
                     <img class="diferencial-imagem" src="imagens/imagem_tecnologia.png"
@@ -948,6 +1052,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                         </p>
                     </div>
                 </article>
+
                 <article class="diferencial reveal">
                     <img class="diferencial-imagem" src="imagens/imagem_funcionarios.png"
                          alt="Equipe da Gondopar" loading="lazy" decoding="async">
@@ -960,6 +1065,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                         </p>
                     </div>
                 </article>
+
                 <article class="diferencial reveal">
                     <img class="diferencial-imagem" src="imagens/imagem_projetos.png"
                          alt="Projetos e engenharia da Gondopar" loading="lazy" decoding="async">
@@ -985,6 +1091,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                         </span>
                         <span class="processo-titulo">Projeto e engenharia</span>
                     </button>
+
                     <button class="processo-video" type="button" data-video="videos/video_producao.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
@@ -993,6 +1100,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                         </span>
                         <span class="processo-titulo">Produção</span>
                     </button>
+
                     <button class="processo-video" type="button" data-video="videos/video_acabamento.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
@@ -1001,6 +1109,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                         </span>
                         <span class="processo-titulo">Acabamento</span>
                     </button>
+
                     <button class="processo-video" type="button" data-video="videos/video_expedicao.mp4"
                             aria-haspopup="dialog" aria-controls="videoDialog">
                         <span class="processo-capa">
@@ -1064,6 +1173,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                     </button>
                 </div>
             </div>
+
             <ul class="clientes-lista" id="listaClientes" aria-labelledby="tituloClientes" tabindex="0">
                 <li class="cliente"><img src="imagens/LOGO_FARMARCAS-02.png" alt="Farmarcas" loading="lazy"></li>
                 <li class="cliente"><img src="imagens/LOGO_CLAMED.png" alt="Clamed" loading="lazy"></li>
@@ -1087,6 +1197,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 <li class="cliente"><img src="imagens/LOGO_RIHAPPY.webp" alt="Ri Happy" loading="lazy"></li>
                 <li class="cliente"><img src="imagens/LOGO_KALUNGA.webp" alt="Kalunga" loading="lazy"></li>
             </ul>
+
             <div class="clientes-progresso" id="clientesProgresso" aria-hidden="true"></div>
         </div>
     </section>
@@ -1117,6 +1228,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                          alt="Gondopar">
                 </a>
             </div>
+
             <div>
                 <h3>Institucional</h3>
                 <div class="footer-links">
@@ -1127,6 +1239,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                     <a href="#clientes">Nossos clientes</a>
                 </div>
             </div>
+
             <div>
                 <h3>Segmentos</h3>
                 <div class="footer-links">
@@ -1138,6 +1251,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                     <a href="#self-checkout">Self Checkout</a>
                 </div>
             </div>
+
             <div>
                 <h3>Conecte-se</h3>
                 <div class="footer-social">
@@ -1161,6 +1275,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-v
                 </div>
             </div>
         </div>
+
         <div class="footer-final">
             <span>© <span id="ano"></span> Gondopar. Todos os direitos reservados.</span>
             <a href="#inicio">Voltar ao topo <i class="fa-solid fa-arrow-up"></i></a>
